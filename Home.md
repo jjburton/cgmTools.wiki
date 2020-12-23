@@ -14,7 +14,7 @@ The **Morpheus Rigging System (MRS)** is a core part of a open content developme
 # User Supported
 ===============
 
-<img src="http://mrsdocs.cgmonastery.com/_images/mrs_patron_x400.png" alt="drawing" align="right">
+<img src="http://mrsdocs.cgmonastery.com/_images/mrs_patron_x400.png" alt="drawing" align="right" width = 50>
 
     
 The **cgmToolbox** is free to use for both commercial and personal projects. For now consider it as attribution share alike. You can't resell our code nor call any of it your own. You're free to modify it however you like.
@@ -24,10 +24,8 @@ We chose not to put a license on it because we wanted others to be able to exper
 * We currently have video [on demand class with our friends at Rigging Dojo available here.](https://ondemand.riggingdojo.com/offers/kh2JuFCw/checkout). 
 * If you like our tools, `please consider supporting us on [Patreon.](https://www.patreon.com/mrsmakers/)
 
----
-**NOTE**
-A discount on the class is available to patrons on Patreon.
----
+
+> **_NOTE:_**A discount on the class is available to patrons on Patreon.
 
 
 # License
