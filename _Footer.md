@@ -1,1 +1,1 @@
-![](https://www.cgmonastery.com/wp-content/uploads/2018/06/cgmLogo_darkback.png)
+![](https://www.cgmonastery.com/wp-content/uploads/2018/06/cgmLogo_darkback.png = 50x)
