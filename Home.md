@@ -11,30 +11,28 @@ The **Morpheus Rigging System (MRS)** is a core part of a open content developme
 <img src="http://mrsdocs.cgmonastery.com/_images/mHorseTest_gallop.gif" alt="drawing">
 
 
-------------
-
-User Supported
+# User Supported
 ===============
 
-.. figure::  _static/img/mrs_patron_x400.png
-    :width: 200
-    :align: right
-    :figclass: align-right
+<img src="http://mrsdocs.cgmonastery.com/_images/mrs_patron_x400.png" alt="drawing" align="right">
+
     
 The **cgmToolbox** is free to use for both commercial and personal projects. For now consider it as attribution share alike. You can't resell our code nor call any of it your own. You're free to modify it however you like.
 
 We chose not to put a license on it because we wanted others to be able to experiment and collaborate with us to make it better. However, development takes time and resources so we will offer ways to use donate or support the platform more as the sytem expands.
 
-* We currently have video `on demand class with our friends at Rigging Dojo available here. <https://ondemand.riggingdojo.com/offers/kh2JuFCw/checkout>`_
-* If you like our tools, `please consider supporting us on Patreon. <https://www.patreon.com/mrsmakers/>`_
+* We currently have video [on demand class with our friends at Rigging Dojo available here.](https://ondemand.riggingdojo.com/offers/kh2JuFCw/checkout). 
+* If you like our tools, `please consider supporting us on [Patreon.](https://www.patreon.com/mrsmakers/)
 
-.. note:: A discount on the class is availble to patrons on Patreon.
+---
+**NOTE**
+A discount on the class is available to patrons on Patreon.
+---
 
-----------
 
-License
+# License
 =========
-The **cgmToolbox** and **Morpheus Rigging System (MRS)** specifically are free to use for both commercial and personal projects. For now consider it as `attribution share alike <https://creativecommons.org/licenses/by-sa/4.0/legalcode>`_. You can't resell our code nor call any of it your own. You're free to modify it however you like.
+The **cgmToolbox** and **Morpheus Rigging System (MRS)** specifically are free to use for both commercial and personal projects. For now consider it as [attribution share alike](https://creativecommons.org/licenses/by-sa/4.0/legalcode). You can't resell our code nor call any of it your own. You're free to modify it however you like.
 
 More specific legalese shall follow when we get around to it.
 
