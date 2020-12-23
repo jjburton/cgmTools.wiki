@@ -1,4 +1,4 @@
-We're evaluating this for a replacement for Sphinx
+**We're evaluating this for a replacement for Sphinx**
 
 Welcome to cgmTools User Guide!
 
