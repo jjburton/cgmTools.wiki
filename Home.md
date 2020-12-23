@@ -37,9 +37,9 @@ More specific legalese shall follow when we get around to it.
 
 ## Connect
 
-* `CG Monastery <http://www.cgmonastery.com/>`_
-* `Patreon <https://www.patreon.com/mrsmakers/>`_
-* `Github <https://github.com/jjburton/cgmTools/>`_
+* [CG Monastery](http://www.cgmonastery.com/)
+* [Patreon](https://www.patreon.com/mrsmakers/)
+* [Github](https://github.com/jjburton/cgmTools/)
 
 ## Contributors
 
