@@ -1,1 +1,1 @@
-![](https://www.cgmonastery.com/wp-content/uploads/2018/06/cgm_textOnly_web_white.png)
+![](https://www.cgmonastery.com/wp-content/uploads/2018/06/cgmLogo_darkback.png)
