@@ -2,16 +2,14 @@ We're evaluating this for a replacement for Sphinx
 
 Welcome to cgmTools User Guide!
 ================================================
-.. image:: _static/img/mrs_indexArt.png
-   :align: center
-   :width: 100%
+![](http://mrsdocs.cgmonastery.com/_images/mrs_indexArt.png)
 
 The cgmToolbox is a collection of tools we write, share, and use to do our work. Because we don't charge for the toolbox, others allow us to share their work as well.
 
 The **Morpheus Rigging System (MRS)** is a core part of a open content development platform for Autodesk Maya. These docs are for the core of the content development system. Other tools in the cgm library may be found here.
 
 
-.. image:: _static/img/mrs/mHorseTest_gallop.gif
+.. image:: http://mrsdocs.cgmonastery.com/_images/mHorseTest_gallop.gif
     :align: center
     :width: 100%
 
