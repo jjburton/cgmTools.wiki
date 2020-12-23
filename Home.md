@@ -23,6 +23,7 @@ We chose not to put a license on it because we wanted others to be able to exper
 * We currently have video [on demand class with our friends at Rigging Dojo available here.](https://ondemand.riggingdojo.com/offers/kh2JuFCw/checkout). 
 * If you like our tools, `please consider supporting us on [Patreon.](https://www.patreon.com/mrsmakers/)
 
+----------
 
 > **_NOTE:_** A discount on the class is available to patrons on Patreon.
 
