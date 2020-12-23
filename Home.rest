@@ -1,8 +1,4 @@
-.. cgmTools documentation master file, created by
-   sphinx-quickstart on Wed Aug  2 15:17:01 2017.
-   You can adapt this file completely to your liking, but it should at least
-   contain the root `toctree` directive.
-
+We're evaluating this for a replacement for Sphinx
 
 Welcome to cgmTools User Guide!
 ================================================
