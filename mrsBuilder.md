@@ -49,7 +49,7 @@ Those items along the top of the ui. Exciting!
 * Most Menus can be torn off 
 ----------
 
-> ℹ️: | Most menus can be torn off
+ℹ️: | Most menus can be torn off
 :---: | :---
 
 ## Options
