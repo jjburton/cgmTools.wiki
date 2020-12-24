@@ -48,7 +48,7 @@ Those items along the top of the ui. Exciting!
 
 ## Options
 
-* ``Profiles`` | Assign a particular build profile to the selected asset.For more information on the different block profiles, `see core concept <coreconcepts.html#build-profiles>`_.
+* `Profiles` | Assign a particular build profile to the selected asset.For more information on the different block profiles, `see core concept <coreconcepts.html#build-profiles>`_.
 * ``Dev Mode`` | Way for us to flag extra stuff when we're testing. Should be off for most users.
 * ``Dock`` | Dock the ui to the side of the maya ui
 * ``Reload`` | Reload and reopen the ui
