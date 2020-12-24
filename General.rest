@@ -41,10 +41,6 @@ MRS uses a template system under which small rig modules are snapped together an
 
 Every rig created with MRS is fully integrated into the a wider toolset to provide a full rigging and animation pipeline for studios of any size.
 
-.. image:: _static/img/mrs/mHorseTest_gallop.gif
-    :align: center
-    :width: 100%
-
 --------
 
 What can you use it for?
@@ -183,7 +179,7 @@ Requirements
 .. warning::
     If you connect to cgmTools via our github repos with sourceTree or something like that, don't use this method. It'll overwrite it depending on where your repos is. If you don't, ignore this.
 
-.. image:: _static/img/here_confirm.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/here_confirm.png
     :align: center
 
 #. `Download this file <https://www.cgmonastery.com/wp-content/uploads/2020/10/cgmUpdate_10092020.zip>`_ and put it it in your scripts folder.
