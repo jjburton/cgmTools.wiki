@@ -1,9 +1,4 @@
-********************
-General
-********************
-
-
-**Maya Compatibility**
+Maya Compatibility
 
 Some versions of Maya play better than others. Here's our current list.
 
