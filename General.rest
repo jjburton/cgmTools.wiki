@@ -1,15 +1,11 @@
-.. toctree::
-
 ********************
 General
 ********************
 
-Last Updated: 10.17.2020
-
 
 **Maya Compatibility**
 
-Some versions of maya play better than others. Here's our current list.
+Some versions of Maya play better than others. Here's our current list.
 
 .. list-table::
    :widths: 15 10 30
@@ -74,8 +70,8 @@ What makes it special?
 * **Animator Friendly Rigs** | We're animators and we make rigs we want to use
 * **Rapid Iteration** | Ability to quickly try new ideas once you have the fundamentals down
 * **Built for keeping rigs up to date** | Scarecrow setup lets us easily roll in new rig features
-* **Easy to Integrate Into Any Pipeline** | Clean heirarchies and a wide array of tools means our clients rarely have issue getting our assets into their pipelines
-* **Game Engine Ready** | We're building to be Unity complient and doing some Unreal work as well
+* **Easy to Integrate Into Any Pipeline** | Clean hierarchies and a wide array of tools means our clients rarely have issue getting our assets into their pipelines
+* **Game Engine Ready** | We're building to be Unity compliant and doing some Unreal work as well
 * **Maya nodes** | Not using custom nodes means our rigs open and work without special setups
 * **Modular Design For Easy Extensibility** | We want the system to expand so we've designed it to be as open as possible
 
