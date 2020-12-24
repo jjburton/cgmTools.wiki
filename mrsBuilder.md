@@ -48,8 +48,26 @@ Those items along the top of the ui. Exciting!
 
 ## Options
 
-* `Profiles` | Assign a particular build profile to the selected asset.For more information on the different block profiles, `see core concept <coreconcepts.html#build-profiles>`_.
+* ``Profiles`` | Assign a particular build profile to the selected asset.For more information on the different block profiles, `see core concept <coreconcepts.html#build-profiles>`_.
 * ``Dev Mode`` | Way for us to flag extra stuff when we're testing. Should be off for most users.
 * ``Dock`` | Dock the ui to the side of the maya ui
 * ``Reload`` | Reload and reopen the ui
 * ``Reset`` | Reset ui
+
+## Add Block
+<img src="http://mrsdocs.cgmonastery.com/_images/builder/mrsBuilder_addBlock.png" alt="drawing" align="right" width = 200>
+
+The add block menu has a few points of interest
+
+* Builds dynamically by walking our block modules to get blocks
+* Then walks those blocks to find the profiles available per block
+
+As we add more blocks we'll probably look at organization again. At one point we had an organic category but we don't really any rigBlocks other than organic right now so it didn't make sense.
+
+* Clicking any of the profiles or rigBlocks will create a rigBlock using the settings specified
+* ``Create Mode`` | The mode by which you want blocks created
+    * ``Selection`` | First attempts to find a bounding box size by selected object(s)
+    * ``Default`` | Use the modules's default size
+* ``Rebuild`` | Rebuild the menu. Most often used during dev when we add new profiles or blocks.
+
+
