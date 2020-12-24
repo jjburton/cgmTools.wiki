@@ -55,7 +55,7 @@ Those items along the top of the ui. Exciting!
 * ``Reset`` | Reset ui
 
 ## Add Block
-<img src="http://mrsdocs.cgmonastery.com/_images/builder/mrsBuilder_addBlock.png" alt="drawing" align="right" width = 200>
+<img src="http://mrsdocs.cgmonastery.com/_images/mrsBuilder_addBlock.png" alt="drawing" align="right" width = 200>
 
 The add block menu has a few points of interest
 
