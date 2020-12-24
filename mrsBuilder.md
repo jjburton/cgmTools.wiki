@@ -49,6 +49,10 @@ Those items along the top of the ui. Exciting!
 * Most Menus can be torn off 
 ----------
 
+ℹ️: | * multiselect works
+* Most Menus can be torn off 
+:---: | :---
+
 ## Options
 
 * ``Profiles`` | Assign a particular build profile to the selected asset.For more information on the different block profiles, `see core concept <coreconcepts.html#build-profiles>`_.
