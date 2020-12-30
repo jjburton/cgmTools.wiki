@@ -372,18 +372,76 @@ Generally speaking these things are for after you've completed a rig build. For 
 
 * **``Puppet Mesh``** | [See Post process](https://www.cgmonastery.com/2018/12/post-processes/) .
 
-============
+----------------
 # Setup Tab
 
 The setup tab is divided into three main parts.
 
 * **BlockList** | This is the black window on the left where we can select blocks to work with and access popup menus
-* **Contextual Push** | This The section on the top of the right that has the colored state change buttons
-
-
+* **Push/Context** | This The section on the top of the right that has the colored state change buttons
+* **Active block editor** | This section gives us access to necessary block settings of the active block
 
 ----------------
 ## BlockList
+<img src="http://mrsdocs.cgmonastery.com/_images/mrsBuilder_rigblock_list.png" alt="drawing" align="right" width = 200>
+
+This ui element is a scroll list for selecting rigBlocks and access some other functions.
+
+You can multi select this list | right click multi selection isn't currently done
+Right click menu is only built when a single rigBlock is selected
+
+The format is as follows: blocknameBlocktype - ``STATE``. If there is a side it will be appended to the front as R - blocknameBlocktype - ``STATE``. The ticks in front are to denote depth in a limited format we have with scroll lists in the ui.
+
+I mess with this every now and then trying to find the best way to display the most info in the space and limitations for the format. Open to suggestion.
+
+* ``Block Filter`` | Type to look for specific blocks. String search.
+
+![](http://mrsdocs.cgmonastery.com/_images/blockFilter.gif)
+
+* ``Refresh`` | Refreshes the list if you've been messing with stuff manually or if you've reopened your file or opened a new one.
+
+---------------------
+### Right Click Menu
+<img src="http://mrsdocs.cgmonastery.com/_images/mrsBuilder_rightClick_single.png" alt="drawing" align="right" width = 200>
+
+Only built when a rigBlock(s) is/are selected.
+
+----------
+> ℹ️   | **Doubleclick** | When you do this it makes that block the active block which loads the block editor on the right
+----------
+
+* **``Edit rollCount``** | Edit the roll count via a new pop up ui
+* **``To active``** | Set the selected to the active rigBlock
+* **``Select``** | Select the rigBlock
+* **``Parent``** |
+    * **``To Selected``** | Set the viewport selected rigBlock
+    * **``To Active``** | Set the active rigBlock as the blockParent
+    * **``Clear``** | Clear the blockParent
+* **``Mirror``** |
+    * **``Verify``** | Verify the rigBlock has a blockMirror
+    * **``Rebuild``** | Rebuild the blockMirror
+    * **``Push``** | Push blockDat to the blockMirror
+    * **``Pull``** | Pull blockDat from the blockMirror
+* **``Size``** | IN TESTING
+* **``Set Name``** | Set the name tag of the rigBlock by uiPrompt
+* **``Edit NameList``** | Edit the nameList of the rigBlock by uiPrompt
+
+* **``Recolor``** | Recolor the rigBlock
+* **``Verify``** | Verify the rigBlock
+* **``Delete``** | Delete the rigBlock
+* **``Duplicate``** | Duplicate the rigBlock
+
+* **``To ScriptEditor``** | Send the block to the script editor as ``mBlock``
+* **``To ScriptEditor as RigFac``** | Send the block to the script editor in a RigBlocks.rigFactory as ``mRigFac``
+* **``Step Build``** | See `the ui documenation <#step-build>`_
+
+----------
+> ℹ️   | Single select pop ups have more options than multi. Many block types have custom pop ups when selected.
+----------
+
+----------------
+## Push/Context
+
 
 
 ---------
