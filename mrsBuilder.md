@@ -20,7 +20,7 @@ The UI is divided into 2 parts
   * **``Setup``** | This is our main rig building tab and had a few areas we'll look at
   * **``Utils``** | This builds from the cgmToolbox to have those tools easily ready
 
-#Dependencies
+## Dependencies
 * **``zooBaseMelUI``**
 * **``cgm.core.mrs``**
 * **``cgm.core``**
@@ -35,7 +35,7 @@ There's some important things to consider before pushing the build button- knowi
 2. Run a precheck on all blocks. ``Block>Rig>Prechecks`` to look for bad settings that will make your build fail.
 3. Only build in scene when you're messing around or troubleshooting. Otherwise use the Maya standalone method as it frees Maya and is actually faster.
 
-### Accessing
+## Accessing
 
 1. UI | Top cgm menu - ``CGM> MRS > mrsBuilder``
 2. Python
@@ -45,13 +45,13 @@ import cgm
 cgm.core.mrs.Builder.ui()
 ```
 
-# Concepts
+## Concepts
 
 A few important things going in:
 * Rigblocks - see the section on them
 * Context - general context info
 
-##Context
+### Context
 
 This is an important concept with our system in general. In this case context means what blocks actions will happen to.
 
@@ -61,10 +61,10 @@ In the context section of the ui you can specify to main things:
 * Active
 
 Context from there
-* ``Self`` | just the block in context. Selected mode defaults to this
-* ``Below`` | all blocks below
-* ``Root`` | from the root block of the selected or active block below
-* ``Scene`` | all blocks in scene
+* **``Self``** | just the block in context. Selected mode defaults to this
+* **``Below``** | all blocks below
+* **``Root``** | from the root block of the selected or active block below
+* **``Scene``** | all blocks in scene
 
 
 ***
@@ -78,11 +78,11 @@ Those items along the top of the ui. Exciting!
 
 ## Options
 
-* ``Profiles`` | Assign a particular build profile to the selected asset.For more information on the different block profiles, `see core concept <coreconcepts.html#build-profiles>`_.
-* ``Dev Mode`` | Way for us to flag extra stuff when we're testing. Should be off for most users.
-* ``Dock`` | Dock the ui to the side of the maya ui
-* ``Reload`` | Reload and reopen the ui
-* ``Reset`` | Reset ui
+* **``Profiles`` | Assign a particular build profile to the selected asset.For more information on the different block profiles, `see core concept <coreconcepts.html#build-profiles>`_.
+* **``Dev Mode``** | Way for us to flag extra stuff when we're testing. Should be off for most users.
+* **``Dock``** | Dock the ui to the side of the maya ui
+* **``Reload``** | Reload and reopen the ui
+* **``Reset``** | Reset ui
 
 ## Add Block
 <img src="http://mrsdocs.cgmonastery.com/_images/mrsBuilder_addBlock.png" alt="drawing" align="right" width = 200>
@@ -95,9 +95,9 @@ The add block menu has a few points of interest
 As we add more blocks we'll probably look at organization again. At one point we had an organic category but we don't really any rigBlocks other than organic right now so it didn't make sense.
 
 * Clicking any of the profiles or rigBlocks will create a rigBlock using the settings specified
-* ``Create Mode`` | The mode by which you want blocks created
-    * ``Selection`` | First attempts to find a bounding box size by selected object(s)
-    * ``Default`` | Use the modules's default size
-* ``Rebuild`` | Rebuild the menu. Most often used during dev when we add new profiles or blocks.
+* **``Create Mode``** | The mode by which you want blocks created
+    * **``Selection``** | First attempts to find a bounding box size by selected object(s)
+    * **``Default``** | Use the modules's default size
+* **``Rebuild``** | Rebuild the menu. Most often used during dev when we add new profiles or blocks.
 
 
