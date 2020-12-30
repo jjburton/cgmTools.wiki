@@ -22,6 +22,17 @@ Version | Status | Notes
 :---: | :---
 
 
+----------
+> ℹ️   | A discount on the class is available to patrons on [Patron](https://www.patreon.com/mrsmakers).
+----------
+
+----------
+> ⚠️   | A discount on the class is available to patrons on [Patron](https://www.patreon.com/mrsmakers).
+----------
+
+----------
+> 🆕  | A discount on the class is available to patrons on [Patron](https://www.patreon.com/mrsmakers).
+----------
 
 ## Options
 
