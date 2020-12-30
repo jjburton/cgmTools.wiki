@@ -8,10 +8,17 @@ WIP
 
 **What can I do with it?**
 
-* Create rigBlocks
-* Connect, change options and more
-* Mirror blocks
-* Post Processes
+Builder is where we build rigs with the Morpheus Rig System. We can
+* Create Blocks
+* Edit and wire Block structure
+* Build puppet mesh
+* Send rigs to build
+
+The UI is divided into 2 parts
+* ``Top Menu`` | This is where we do general contextual and utilities on our rig building
+* ``Tabs`` | We currently have two tabs
+  * ``Setup`` | This is our main rig building tab and had a few areas we'll look at
+  * ``Utils`` | This builds from the cgmToolbox to have those tools easily ready
 
 **Tool specs**
 * Python
@@ -19,7 +26,7 @@ WIP
 
 Some content is easier to put up on articles on CG Monastery so you'll find a lot more information there.
 
-## Prebuild Notes
+## Before you build
 
 There's some important things to consider before pushing the build button- knowing which build method to use is also important.
 
@@ -36,6 +43,28 @@ There's some important things to consider before pushing the build button- knowi
 import cgm
 cgm.core.mrs.Builder.ui()
 ```
+
+# Concepts
+
+A few important things going in:
+* Rigblocks - see the section on them
+* Context - general context info
+
+##Context
+
+This is an important concept with our system in general. In this case context means what blocks actions will happen to.
+
+In the context section of the ui you can specify to main things:
+* Start with
+  * Selective
+* Active
+
+Context from there
+* ``Self`` | just the block in context. Selected mode defaults to this
+* ``Below`` | all blocks below
+* ``Root`` | from the root block of the selected or active block below
+* ``Scene`` | all blocks in scene
+
 
 ***
 
