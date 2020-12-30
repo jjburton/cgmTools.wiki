@@ -1,14 +1,3 @@
-.. toctree::
-
-********************
-Toolbox
-********************
-
-Status: Alpha release - August 2017
-
-Last Updated: 09.05.2017
-
-
 The cgmToolbox is a collection of many tools that may be accessed in a several ways:
 
 * **Tool Window** - The easiest way to access most of the tools is through the main window and be the main part of what we'll be talking about.
