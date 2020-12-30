@@ -33,6 +33,9 @@ We chose not to put a license on it because we wanted others to be able to exper
 > **_NOTE:_** A discount on the class is available to patrons on Patreon.
 ----------
 
+----------
+ℹ️ | A discount on the class is available to patrons on Patreon
+:---: | :---
 
 # License
 
