@@ -11,7 +11,7 @@ The **Morpheus Rigging System (MRS)** is a core part of a open content developme
 ![](http://cgmonastery.com/wp-content/uploads/2020/12/rael_proxy_02.gif)
 ![](http://www.cgmonastery.com/wp-content/uploads/2020/12/frog_rig_01.gif)
 
-<img src="https://cgmonastery.com/wp-content/uploads/2020/12/frog_rig_01.gif" alt="drawing">
+<img src="https://www.cgmonastery.com/wp-content/uploads/2020/12/frog_rig_01.gif" alt="drawing">
 <img src="http://mrsdocs.cgmonastery.com/_images/mHorseTest_gallop.gif" alt="drawing">
 
 
