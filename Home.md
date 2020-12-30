@@ -8,9 +8,9 @@ The cgmToolbox is a collection of tools we write, share, and use to do our work.
 
 The **Morpheus Rigging System (MRS)** is a core part of a open content development platform for Autodesk Maya. These docs are for the core of the content development system. Other tools in the cgm library may be found here.
 
-<img src="https://www.cgmonastery.com/wp-content/uploads/2020/12/rael_proxy_02.gif" alt="drawing">
+<img src="http://www.cgmonastery.com/wp-content/uploads/2020/12/rael_proxy_02.gif" alt="drawing">
 
-<img src="https://www.cgmonastery.com/wp-content/uploads/2020/12/frog_rig_01.gif" alt="drawing">
+<img src="http://www.cgmonastery.com/wp-content/uploads/2020/12/frog_rig_01.gif" alt="drawing">
 
 <img src="http://mrsdocs.cgmonastery.com/_images/mHorseTest_gallop.gif" alt="drawing">
 
