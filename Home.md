@@ -30,12 +30,8 @@ We chose not to put a license on it because we wanted others to be able to exper
 * If you like our tools, `please consider supporting us on [Patreon.](https://www.patreon.com/mrsmakers/)
 
 ----------
-> ℹ️  | A discount on the class is available to patrons on Patreon.
+> ℹ️  | A discount on the class is available to patrons on [Patron](https://www.patreon.com/mrsmakers).
 ----------
-
-----------
-ℹ️ | A discount on the class is available to patrons on Patreon
-:---: | :---
 
 # License
 
