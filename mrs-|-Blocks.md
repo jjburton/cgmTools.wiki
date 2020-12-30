@@ -1,3 +1,5 @@
+** This rst doc wouldn't transfer. We'll loop back and fix **
+
 --------
 
 General
