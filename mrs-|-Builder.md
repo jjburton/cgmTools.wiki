@@ -117,7 +117,6 @@ Rework of an old menu still in progress (Nov 2020). The purpose of this menu is 
 * **``Prerig| Indice``** | Specific indice
 * **``Prerig| Joint Helpers``** | ...
 
-
 ----------
 > ℹ️   | The old select menu or a semblance of it is accessible via the block list pop up.
 ----------
@@ -285,7 +284,7 @@ Some of these just toggle some attributes on the blocks in context
 * **``RotatePlane``** | For blocks that have a rotatePlane visualization 
 * **``Labels``** | Joint labels. You can turn them off when they get too busy.
 * **``ProximityMode``** | Most blocks have the ability to turn off/on proximity mode to help keep things cleaner
-:New * **``FormMesh``** | 
+* 🆕 **``FormMesh``** | 
   * **``Reg``** | Normal mode
   * **``Template``** | Wireframe the form mesh for those blocks that have it
 * **``Measure``** | Most 
@@ -300,13 +299,76 @@ Some of these just toggle some attributes on the blocks in context
 ## Advanced
 <img src="https://www.cgmonastery.com/wp-content/uploads/2020/12/builder_menu_12292020_advanced.png" alt="drawing" align="right" width = 200>
 
+----------
+> ⚠️    | Dev Only for now
+----------
+
 ---------
-### Names
-* **``Name | Set tag``** | ...
+### Define
+* **``Load base size dat``** | Dev call for those making rigBlocks
+
+---------
+### Prerig
+* **``Query Indices``** | Get's the indexes for the start/end handles as the system sees it. For Dev work.
+
+---------
+### Batch
+These are general dev functions I don't know where else to put yet.
+
+* **``Old Method``** | Snap handles to the block Frame
+* **``Send File to Maya Py``** | Send a rig to build in maya stand alone so as not not take up your maya session.
+
+---------
+### Queries
+These are for dev queries I'm not sure where else to put yet.
+
+* **``Buildable?``** | Does the rigblock's module have all the information necessary to build its rig. Or at least the framework
+* **``Visualize``** | Script editor representation of the hierarchy of the rigBlocks in the current context
+* **``blockProfile Valid``** | Check to see if the blockProfile of blocks are still valid
+
+---------
+### Utilities
+These are general dev functions I don't know where else to put yet.
+
+* **``Block Current?``** | Snap handles to the block Frame
+* **``Block Rebuild``** | Rebuilds a block. Takes it back to define state, wipes most attributes and rebuilds with the blockDat 
+* **``Block Update``** | Probalbly depreciating this. Older version of Rebuild 
+* **``Joint Labels | wire``** | Dev call to rewire old blocks without having to rebuild them 
+* **``Reorder UD``** | Reorders the userDefined attributes alphabetically 
+* **``Root Shape | Update``** | Remakes the root shape size and form
+* **``Verify``** | Widely used call that's in the main utilities section for other users 
+* **``blockModule | debug``** | Turn debug on for the blockModules in context 
+* **``blockModule | info``** | Turn info on for the blockModules in context 
+* **``blockProfile | update``** | Check the blockProfile setting against the registered options 
+
+* **``Shape To``** | shape handles to the block Frame
+
+---------
+### AttrMask
+:war Deprecated
 
 ----------
 ## Post
 <img src="https://www.cgmonastery.com/wp-content/uploads/2020/12/builder_menu_12292020_post.png" alt="drawing" align="right" width = 200>
 
+----------
+> ℹ️   | Rig Prep has mainly been replaced now by the send to mayapy functionality
+----------
 
+Generally speaking these things are for after you've completed a rig build. For full breakdown on post processes, look at the `core concepts post on it  <https://www.cgmonastery.com/2018/12/post-processes/>`_ .
+
+* **``Rig Prep``** | Open a new ui to do rig cleaning functions. See `section below <#rig-prep>`_.
+* **``Gather Blocks``** | Collect our rigBlocks to a group
+* **``Up to Date?``** | Check our rigged blocks against module version
+* **``Calls``** | Sub menu for calls we pushed to the Rig Prep
+* **``Gather Space Drivers``** | Collect dynParent world space drivers
+   * **``Qss -Bake set``** | makes a bake set (currently targeting Unity workflow)
+   * **``Qss - Delete set``** | Same but for deleting stuff
+   * **``Qss - Export Set``** | Implemented in Dec 2018. This attempts to gather geo and joints in an export set
+   * **``Is Historically Interesting``** | Something we're trying out. [See Post process](https://www.cgmonastery.com/2018/12/post-processes/) .
+* **``Puppet Mesh``** | [See Post process](https://www.cgmonastery.com/2018/12/post-processes/) .
+
+---------
+### Names
+* **``Name | Set tag``** | ...
 
