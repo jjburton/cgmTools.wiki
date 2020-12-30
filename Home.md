@@ -1,4 +1,3 @@
-**We're evaluating this for a replacement for Sphinx**
 
 Welcome to cgmTools User Guide!
 
@@ -9,13 +8,15 @@ The cgmToolbox is a collection of tools we write, share, and use to do our work.
 The **Morpheus Rigging System (MRS)** is a core part of a open content development platform for Autodesk Maya. These docs are for the core of the content development system. Other tools in the cgm library may be found here.
 
 ---------------
-#MRS Examples
-Here's some work examples. This is a woody rig made by one of our talented users, Rodrigo Lopez.
+# MRS Examples
+Here's some work examples. These are a couple of full rigs made by one of our talented users, Rodrigo Lopez for personal tests [Available here!](https://agora.community/assets)
 
 [![IMAGE ALT TEXT](https://www.cgmonastery.com/wp-content/uploads/2020/12/woody_promo.png)](https://www.cgmonastery.com/wp-content/uploads/2020/12/woodypromo_1606451384785.mp4)
 
+[![IMAGE ALT TEXT](https://www.cgmonastery.com/wp-content/uploads/2020/12/buzz_pose.png)](https://www.cgmonastery.com/wp-content/uploads/2020/12/buzzpromo_1606453192831.mp4)
+
 ---------------
-#Proxy Rigs build just with MRS.
+# Proxy Rigs build just with MRS.
 
 
 ![](https://www.cgmonastery.com/wp-content/uploads/2020/12/rael_proxy_02.gif)
