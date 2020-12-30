@@ -1,9 +1,3 @@
-.. toctree::
-
-********************
-Pipeline Tools
-********************
-
 ---------
 
 Overview and Concepts
