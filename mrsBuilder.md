@@ -15,7 +15,7 @@ Builder is where we build rigs with the Morpheus Rig System. We can
 * Send rigs to build
 
 The UI is divided into 2 parts
-* ``Top Menu`` | This is where we do general contextual and utilities on our rig building
+* **``Top Menu``** | This is where we do general contextual and utilities on our rig building
 * ``Tabs`` | We currently have two tabs
   * ``Setup`` | This is our main rig building tab and had a few areas we'll look at
   * ``Utils`` | This builds from the cgmToolbox to have those tools easily ready
