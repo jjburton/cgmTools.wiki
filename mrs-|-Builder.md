@@ -171,11 +171,43 @@ Calls for the rig state
 * **``Delete``** | Delete block
 * **``Outliner Color``** | 🆕 | Outliner color the blocks. Testing this one.
 
+---------
+### Mirror
+
+MirrorBlocks 
+
+* **``Build``** | Build mirrorBlocks
+* **``Rebuild``** | Delete and rebuild the mirrorBlock
+* **``Push``** | Push config to the mirrorBlock
+* **``Pull``** | Pull...
+* **``Self | Left``** | Some blocks have both left/right handles. This will push to the opposite side relative to the selected control
+* **``Self | Right``** | ...pull
+* **``Settings| Push``** | Push settings only
+* **``Settings| Pull``** | Pull...
+* **``SubShapes| Push``** | Push the shaper handles (cvs)
+* **``SubShapes| Pull``** | Pull...
 
 
-----------
+---------
+### Blockdat
+* **``Save``** | ...
+* **``Load``** | ...
+* **``Load State``** | ...
+* **``Query``** | ...
+* **``Copy``** | ...
+**Specific**
+* **``Define``** | ...
+* **``Form``** | ...
+* **``Prerig``** | ...
+* **``Skeleton``** | ...
+
+
+
+---------
 ### Form
 * **``Roots``** | ...
+
+
 
 ----------
 ## Vis
