@@ -1,5 +1,7 @@
 WIP
 
+![](https://www.cgmonastery.com/wp-content/uploads/2020/12/builder_ui_12282020.png)
+
 # Overview
 
 
@@ -116,4 +118,16 @@ Rework of an old menu still in progress (Nov 2020). The purpose of this menu is 
 :---: | :---
 
 ## Block
-<img src="http://mrsdocs.cgmonastery.com/_images/mrsBuilder_addBlock.png" alt="drawing" align="right" width = 200>
+<img src="https://www.cgmonastery.com/wp-content/uploads/2020/12/builder_menu_12292020_add.png" alt="drawing" align="right" width = 200>
+
+
+<img src="https://www.cgmonastery.com/wp-content/uploads/2020/12/builder_menu_12292020_block.png" alt="drawing" align="right" width = 200>
+
+<img src="https://www.cgmonastery.com/wp-content/uploads/2020/12/builder_menu_12292020_vis.png" alt="drawing" align="right" width = 200>
+
+<img src="https://www.cgmonastery.com/wp-content/uploads/2020/12/builder_menu_12292020_advanced.png" alt="drawing" align="right" width = 200>
+
+<img src="https://www.cgmonastery.com/wp-content/uploads/2020/12/builder_menu_12292020_post.png" alt="drawing" align="right" width = 200>
+
+
+
