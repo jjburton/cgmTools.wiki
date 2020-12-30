@@ -361,14 +361,35 @@ Generally speaking these things are for after you've completed a rig build. For 
 * **``Gather Blocks``** | Collect our rigBlocks to a group
 * **``Up to Date?``** | Check our rigged blocks against module version
 * **``Calls``** | Sub menu for calls we pushed to the Rig Prep
-* **``Gather Space Drivers``** | Collect dynParent world space drivers
-   * **``Qss -Bake set``** | makes a bake set (currently targeting Unity workflow)
-   * **``Qss - Delete set``** | Same but for deleting stuff
-   * **``Qss - Export Set``** | Implemented in Dec 2018. This attempts to gather geo and joints in an export set
-   * **``Is Historically Interesting``** | Something we're trying out. [See Post process](https://www.cgmonastery.com/2018/12/post-processes/) .
+  * **``Gather Space Drivers``** | Collect dynParent world space drivers
+  * **``Qss -Bake set``** | makes a bake set (currently targeting Unity workflow)
+  * **``Qss - Delete set``** | Same but for deleting stuff
+  * **``Qss - Export Set``** | Implemented in Dec 2018. This attempts to gather geo and joints in an export set
+  * **``Is Historically Interesting``** | Something we're trying out. [See Post process](https://www.cgmonastery.com/2018/12/post-processes/) .
+  * **``Controllers | Verify``** | Wire pick walking (requires Maya 2018)
+  * **``Controllers | Purge``** | Remove pickwalking
+
+
 * **``Puppet Mesh``** | [See Post process](https://www.cgmonastery.com/2018/12/post-processes/) .
+
+============
+# Setup Tab
+
+The setup tab is divided into three main parts.
+
+* **BlockList** | This is the black window on the left where we can select blocks to work with and access popup menus
+* **Contextual Push** | This The section on the top of the right that has the colored state change buttons
+
+
+
+----------------
+## BlockList
+
 
 ---------
 ### Names
 * **``Name | Set tag``** | ...
 
+============
+# Utils
+See toolbox.
