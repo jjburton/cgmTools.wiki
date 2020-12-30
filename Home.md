@@ -9,6 +9,18 @@ The cgmToolbox is a collection of tools we write, share, and use to do our work.
 The **Morpheus Rigging System (MRS)** is a core part of a open content development platform for Autodesk Maya. These docs are for the core of the content development system. Other tools in the cgm library may be found here.
 
 
+Here's some work examples. This is a woody rig made by one of our talented users, Rodrigo Lopez.
+
+<iframe width="560" height="315"
+src="https://cdn-animation.artstation.com/p/video_sources/000/162/716/buzzy.mp4" 
+frameborder="0" 
+allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" 
+allowfullscreen></iframe>
+
+
+Proxy Rigs build just with MRS.
+
+
 ![](https://www.cgmonastery.com/wp-content/uploads/2020/12/rael_proxy_02.gif)
 
 
