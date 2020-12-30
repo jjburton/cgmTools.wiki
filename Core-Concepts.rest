@@ -177,7 +177,7 @@ A rigblock is our rigging guide. They are setup and controlled by mrsBuilder. Yo
 Template
 ------------
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/terminology/horse_02.png
+.. figure::  http://mrsdocs.cgmonastery.com/_images/horse_02.png
     :width: 250
     :align: center
     :figclass: align-right
@@ -418,7 +418,7 @@ Call to snap/shape rig blocks to the blockFrame.
 UI
 ----
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/coreconcepts/blockFrame_ui.png
+.. figure::  _static/img/coreconcepts/blockFrame_ui.png
     :width: 200
     :align: center
     :figclass: align-right
@@ -497,7 +497,7 @@ Most of what we do will be done via MRS Builder.
 Rig Prep
 ----------
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/builder/mrsBuilder_topPostMenu.png
+.. figure::  _static/img/builder/mrsBuilder_topPostMenu.png
     :width: 200
     :align: right
     :figclass: align-right
@@ -744,7 +744,7 @@ Things to remember:
 Define
 --------
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/coreconcepts/segment_define.PNG
+.. figure::  _static/img/coreconcepts/segment_define.PNG
     :width: 75%
     :align: center
     :figclass: align-center
@@ -758,7 +758,7 @@ The define state is the state of minimal information | **points in space, vector
 RigBlock Root
 ^^^^^^^^^^^^^^
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/coreconcepts/rigBlock_root.png
+.. figure::  _static/img/coreconcepts/rigBlock_root.png
     :width: 150
     :align: center
     :figclass: align-right
@@ -774,7 +774,7 @@ Define Handles
 
 Some rigBlock types have main handles ``2`` to define a few items.
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/coreconcepts/define_handle.png
+.. figure::  _static/img/coreconcepts/define_handle.png
     :width: 100%
     :align: center
     :figclass: align-center
@@ -800,7 +800,7 @@ At times we use special handles with define handles to help show more informatio
 **Vector**
 Vector helpers are cylinders you rotate - ``4`` and ``5``. They are to help see vectors in 3d when we start getting more complicated.
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/coreconcepts/vectorHandles.gif
+.. figure::  _static/img/coreconcepts/vectorHandles.gif
     :width: 100%
     :align: center
     :figclass: align-center
@@ -815,7 +815,7 @@ The bounding box ``3`` is simply to show a visual volume which is only there to 
 * They are usually hidden or template locked at the form state
 * If they prove cumbersome to users in time we may revisit.
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/coreconcepts/boundingBox_02282019.png
+.. figure::  _static/img/coreconcepts/boundingBox_02282019.png
     :width: 100%
     :align: center
     :figclass: align-center
@@ -834,7 +834,7 @@ Most main handles of our rigBlocks have jointLabels ``6`` to help you know what 
 Form
 -------
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/coreconcepts/segment_form.PNG
+.. figure::  _static/img/coreconcepts/segment_form.PNG
     :width: 75%
     :align: center
     :figclass: align-center
@@ -899,7 +899,7 @@ This surface is **really** important.
 Prerig
 --------
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/coreconcepts/segment_prerig.PNG
+.. figure::  _static/img/coreconcepts/segment_prerig.PNG
     :width: 75%
     :align: center
     :figclass: align-center
@@ -916,7 +916,7 @@ This is our segment in prerig state and I visually toggled ``.template`` mode on
 Prerig Handle
 ^^^^^^^^^^^^^^^^^^^^
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/coreconcepts/prerig_handles.PNG
+.. figure::  _static/img/coreconcepts/prerig_handles.PNG
     :width: 150
     :align: center
     :figclass: align-right
@@ -935,7 +935,7 @@ The locatorForm shape is the joint handle ``2``. The prerig joint loft runs thro
 
 **Prerig IK Orientation handle**
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/coreconcepts/prerig_specialHandle.png
+.. figure::  _static/img/coreconcepts/prerig_specialHandle.png
     :width: 200
     :align: center
     :figclass: align-right
@@ -958,7 +958,7 @@ The much thinner lofted surface ``2`` running through our joint handles is for v
 Face Handles
 ^^^^^^^^^^^^^^^^^^^^
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/coreconcepts/face_handles.gif
+.. figure::  _static/img/coreconcepts/face_handles.gif
     :width: 500
     :align: center
     :figclass: align-center
@@ -995,7 +995,7 @@ These are optional handles that only create under certain conditions
 
 Cog Helper
 ^^^^^^^^^^^^^^^^^^^^
-.. figure::  http://mrsdocs.cgmonastery.com/_images/coreconcepts/cog_helper.png
+.. figure::  _static/img/coreconcepts/cog_helper.png
     :width: 400
     :align: center
     :figclass: align-right
@@ -1028,7 +1028,7 @@ You can manually move joints at the skeleton state if you just want to move a ro
 Space Pivots
 ===================
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/coreconcepts/spacePivot_example.png
+.. figure::  _static/img/coreconcepts/spacePivot_example.png
     :width: 200
     :align: center
     :figclass: align-right
@@ -1096,7 +1096,7 @@ loftShape
 
 ``enum`` | What shape to use for our loft. We've got a number of options
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/coreconcepts/loftShapes_labeled_2.png
+.. figure::  _static/img/coreconcepts/loftShapes_labeled_2.png
     :width: 75%
     :align: center
     :figclass: align-center
@@ -1128,7 +1128,7 @@ loftShape
 * ``Diamond`` [23]
 * ``Square`` [24]
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/coreconcepts/limb_loftShapes.png
+.. figure::  _static/img/coreconcepts/limb_loftShapes.png
     :width: 450
     :align: center
     :figclass: align-center
@@ -1144,7 +1144,7 @@ loftShapeStart/End
 
 ``enum``  | Pick the start (lever) or end (foot/pad) loft shape.
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/coreconcepts/leg_loftSwap.gif
+.. figure::  _static/img/coreconcepts/leg_loftSwap.gif
     :width: 450
     :align: center
     :figclass: align-center
@@ -1157,7 +1157,7 @@ loftList
 
 ``enum datList`` | Option to set the loft shape per handle.
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/coreconcepts/arm_loftList.gif
+.. figure::  _static/img/coreconcepts/arm_loftList.gif
     :width: 450
     :align: center
     :figclass: align-center
@@ -1181,7 +1181,7 @@ loftDegree
 
 ``enum``  | Linear/cubic loft
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/coreconcepts/limb_degree.gif
+.. figure::  _static/img/coreconcepts/limb_degree.gif
     :width: 450
     :align: center
     :figclass: align-center
@@ -1193,7 +1193,7 @@ loftSides
 
 ``int`` | Number of sides for the loft. Only visible with cubic mode.
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/coreconcepts/limb_loftSides.gif
+.. figure::  _static/img/coreconcepts/limb_loftSides.gif
     :width: 450
     :align: center
     :figclass: align-center
@@ -1205,7 +1205,7 @@ loftSplit
 
 ``int`` | Sub split on the loft
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/coreconcepts/loftSplit.gif
+.. figure::  _static/img/coreconcepts/loftSplit.gif
     :width: 450
     :align: center
     :figclass: align-center
@@ -1219,7 +1219,7 @@ numShapers
 
 On Limb this acts as numSubShaper does on Segment
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/coreconcepts/limb_numControls.gif
+.. figure::  _static/img/coreconcepts/limb_numControls.gif
     :width: 450
     :align: center
     :figclass: align-center
@@ -1362,14 +1362,14 @@ ikEnd
 **foot**
 The foot setup can be done with  ``buildToe``
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/coreconcepts/limb_footToe.gif
+.. figure::  _static/img/coreconcepts/limb_footToe.gif
     :width: 450
     :align: center
     :figclass: align-center
 
 or not...
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/coreconcepts/limb_footNoToe.gif
+.. figure::  _static/img/coreconcepts/limb_footNoToe.gif
     :width: 450
     :align: center
     :figclass: align-center
@@ -1441,7 +1441,7 @@ settingsDirection
 * ``out``
 * ``in``
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/coreconcepts/limb_settingsDirection.png
+.. figure::  _static/img/coreconcepts/limb_settingsDirection.png
     :width: 450
     :align: center
     :figclass: align-center
@@ -1559,11 +1559,11 @@ proxyGeoRoot
 +-------------+-------------+-------------+
 
 
-.. |proxyNone| image::  http://mrsdocs.cgmonastery.com/_images/coreconcepts/proxyRoot_none.png
+.. |proxyNone| image::  _static/img/coreconcepts/proxyRoot_none.png
 
-.. |proxyBall| image::  http://mrsdocs.cgmonastery.com/_images/coreconcepts/proxyRoot_ball.png
+.. |proxyBall| image::  _static/img/coreconcepts/proxyRoot_ball.png
 
-.. |proxyLoft| image::  http://mrsdocs.cgmonastery.com/_images/coreconcepts/proxyRoot_loft.png
+.. |proxyLoft| image::  _static/img/coreconcepts/proxyRoot_loft.png
 
 --------
 
@@ -1814,7 +1814,7 @@ The mesh that is generated from our rigblock lofts to create approximated versio
 Rotate Plane
 --------------
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/terminology/prerig_snapHandlesToRotatePlane2.png
+.. figure::  http://mrsdocs.cgmonastery.com/_images/prerig_snapHandlesToRotatePlane2.png
     :width: 250
     :align: center
     :figclass: align-center
