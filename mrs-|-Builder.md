@@ -203,22 +203,68 @@ MirrorBlocks
 
 ---------
 ### Form
-* **``Block Mesh``** | ...
-* 🧪 **``Block Loft | Default``** | ...
+* **``Block Mesh``** | Geo from the contexual blocks
+* 🧪 **``Block Loft | Default``** | Lofted mesh from contextual blocks with channel history intact for custom needs
 * 🧪 **``Block Loft | Even``** | ...
+
 **Puppet Mesh**
-* **``Unified``** | ...
-* **``Unified [Skinned]``** | ...
-* **``Parts Mesh``** | ...
-* **``Parts Mesh[Skinned]``** | ...
-* **``Parts Mesh[Parented]``** | ...
-...
+We have a number of ways to get usable geo from our templates. For more information see the [Puppetmesh](https://www.cgmonastery.com/2018/12/puppetmesh/)
+
+* **``Unified``** | Unified mesh generated
+* **``Unified [Skinned]``** | .... skinned
+* **``Parts Mesh``** | Segmented mesh
+* **``Parts Mesh[Skinned]``** | ...skinned
+* **``Parts Mesh[Parented]``** | ...parented
+
 * **``Delete``** | ...
 
+---------
+### Names
+* **``Name | Set tag``** | Sets the name tag of the rigBlock and renames dags as appropriate.
+* **``Position| Set tag``** | Set the position name tag for the rigBlock
+* **``nameList| edit``** | Brings up an edit ui. See fig below.
+* **``nameList| iter baseName``** | Set the nameList of the rigBlock from the name. For example if the name is 'index', it would fill the nameList with that such ['index_1','index_2'...].
+* **``nameList| reset``** | Reset the nameList to the data found either in the blockProfile dict or the base blockModule defaults.
+
+**Edit nameList**
+
+We use nameLists to store and call the important strings for our builds. They are datList attribute setups which is a custom thing we do with series of attributes. More on that another time.
+
+* **``OK``**** | use what's typed in
+* **``Use Profile``** | Use the profile list shown in the ui if there is one detected
+* **``Iter Entry``** | Similar to iter above but iter a single string in the field
+* **``Iter cgmName``** | Iter the name tag like above
+* **``Cancel``** | don't do anything.
+
+---------
+### Parent
+* **``Clear``** | ...
+* **``To Active``** |  Set active rigblock as the blockParent of those rigblocks in context
+* **``To Selected``** | Set parent to rigBlock found from maya selected block.
+
+---------
+### Set Position
+Set the position tag
+* **``none``** | Clear it
+* **``...``** | read options...
+
+---------
+### Set Side
+Set the side tag
+* **``none``** | Clear it
+* **``...``** | read options...
+
+---------
+### Siblings
+* **``Form | Push Handles``** | Push form handles to siblings
+* **``Form | Push sub Handles``** | Push form sub handles to siblings
+* **``Prerig | Push Handles``** | Push prerig handles to siblings
 
 
 
-
+---------
+### Names
+* **``Name | Set tag``** | ...
 
 ----------
 ## Vis
