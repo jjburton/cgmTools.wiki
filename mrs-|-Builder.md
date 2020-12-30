@@ -261,18 +261,48 @@ Set the side tag
 * **``Prerig | Push Handles``** | Push prerig handles to siblings
 
 
-
----------
-### Names
-* **``Name | Set tag``** | ...
-
 ----------
 ## Vis
 <img src="https://www.cgmonastery.com/wp-content/uploads/2020/12/builder_menu_12292020_vis.png" alt="drawing" align="right" width = 200>
 
+This menu is for quickly accessing visibility functions to make working with blocks easier.
+
+---------
+### Focus
+This is for focusing a the blocks in context by doing something to all the blocks _not_ in context.
+
+* **``Clear``** | Clear the focus state so that everything is normal.
+* **``Template``** | Maya template (wireframe)the blocks out of context 
+* **``Vis``** | Hide the other blocks
+
+---------
+### Toggles
+Some of these just toggle some attributes on the blocks in context
+
+![FormMesh](https://www.cgmonastery.com/wp-content/uploads/2020/10/visFormMesh_v02.gif)
+
+* **``Measure``** | Most blocks have measure nodes to see their distances for those inclined.
+* **``RotatePlane``** | For blocks that have a rotatePlane visualization 
+* **``Labels``** | Joint labels. You can turn them off when they get too busy.
+* **``ProximityMode``** | Most blocks have the ability to turn off/on proximity mode to help keep things cleaner
+:New * **``FormMesh``** | 
+  * **``Reg``** | Normal mode
+  * **``Template``** | Wireframe the form mesh for those blocks that have it
+* **``Measure``** | Most 
+
+**rigBlock, formNull, prerigNull**
+* **``unlock``** | Visible, selectable
+* **``lock``** | Visible, locked
+* **``hide``** | Hidden
+* **``show``** | ...
+
 ----------
 ## Advanced
 <img src="https://www.cgmonastery.com/wp-content/uploads/2020/12/builder_menu_12292020_advanced.png" alt="drawing" align="right" width = 200>
+
+---------
+### Names
+* **``Name | Set tag``** | ...
 
 ----------
 ## Post
