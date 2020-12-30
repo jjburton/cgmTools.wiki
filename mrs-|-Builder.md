@@ -122,19 +122,56 @@ Rework of an old menu still in progress (Nov 2020). The purpose of this menu is 
 > ℹ️   | The old select menu or a semblance of it is accessible via the block list pop up.
 ----------
 
-
 ## Block
 <img src="https://www.cgmonastery.com/wp-content/uploads/2020/12/builder_menu_12292020_block.png" alt="drawing" align="right" width = 200>
-This is your main menu for working with blocks when you're doing normal actions. When you're starting out you'll mainly be doing stuff here.
+This is your **main menu** for working with blocks when you're doing normal actions. When you're starting out you'll mainly be doing stuff here. **Remember, menus tear off.**
 
+----------
 ### Form
-* **``Roots``** | ...
+* **``Snap to RP``** | Snap form handles to the rotate plane
 
+----------
 ### Prerig
-* **``Roots``** | ...
+* **``Arrange | Cubic Even``** | Arrange prerig handles with a cubic curve evenly
+* **``Arrange | Cubic Spaced``** | ... spaced to closest point on the cleaned curve
+* **``Arrange | Linear Even``** | Arrange prerig handles with a linear curve evenly
+* **``Arrange | Linear Spaced``** | ... spaced to closest point on the cleaned linear curve
+* **``Handles | Lock``** | Lock the prerig handles in space so the template handles no longer affect
+* **``Handles | Unlock``** | unlock the prerig handles in space so the template handles no longer affect
+* **``Snap RP to Orient``** | Snap the RP define handle to the orient handle vector
+* **``Snap to RP``** | Snap prerig handles to the rotate plane
 
+* **``Visualize | RP Pos``** | Visualize the RP pos as the build understands it
+* **``Visualize | Up Vector``** | Visualize the up vector as the build understands it
+
+----------
 ### Skeleton
-* **``Roots``** | ...
+* **``Joints | get bind``** | Select the bind joints. Used for skinning work
+* **``Joints | tag``** | Tag the skin joints with maya's tagging system
+
+----------
+### Rig
+Calls for the rig state
+
+* **``Prechecks``** | Run a block's prechecks before trying to rig to check for bad settings and head off issues.
+* **``Proxy | Verify``** | Create proxy mesh for rigBlocks
+* **``Proxy | Delete``** | Delete the proxy mesh
+* **``Query Nodes``** | Query the rigNodes of the blocks. See the terminology section for more info 
+* **``Reset Controls`` | Reset animation controls
+* **``Rig Connect``** | Calls for connecting/disconnecting the bind skeleton to the rig skeleton
+* **``Rig Disconnect``** | ...
+* **``Step Build``** | See the ui documenation 
+
+----------
+### General
+* **``Select``** | Select the roots
+* **``Verify``** | Make sure the blocks are up to date
+* **``Bake Scale``** | Bake the scale so that the blockScale is 1.0
+* **``Duplicate``** | Duplicate the block
+* **``Delete``** | Delete block
+* **``Outliner Color``** | 🆕 | Outliner color the blocks. Testing this one.
+
+
 
 ----------
 ### Form
