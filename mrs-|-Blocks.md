@@ -1,4 +1,4 @@
-** This rst doc wouldn't transfer. We'll loop back and fix **
+**This rst doc wouldn't transfer. We'll loop back and fix**
 
 --------
 
