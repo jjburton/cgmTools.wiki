@@ -1,7 +1,7 @@
 https://guides.github.com/features/mastering-markdown/
 
 Version | Status | Notes
------------- | ------------- | ------------|
+------------ | :---------: | ------------|
 **``2021``** | ⛔ | Anticipating major issues with Python we'll have to resolve
 **``2020.2``** | 🧪 | Initial release | Major issues
 
