@@ -86,7 +86,7 @@ Those items along the top of the ui. Exciting!
 * **``Reset``** | Reset ui
 
 ## Add Block
-<img src="http://mrsdocs.cgmonastery.com/_images/mrsBuilder_addBlock.png" alt="drawing" align="right" width = 200>
+<img src="https://www.cgmonastery.com/wp-content/uploads/2020/12/builder_menu_12292020_add.png" alt="drawing" align="right" width = 200>
 The add block menu has a few points of interest
 
 * Builds dynamically by walking our block modules to get blocks
@@ -114,19 +114,25 @@ Rework of an old menu still in progress (Nov 2020). The purpose of this menu is 
 * **``Prerig| Indice``** | Specific indice
 * **``Prerig| Joint Helpers``** | ...
 
-ℹ️ | The old select menu or a semblance of it is accessible via the block list pop up.
-:---: | :---
+
+----------
+> ℹ️   | The old select menu or a semblance of it is accessible via the block list pop up.
+----------
+
 
 ## Block
-<img src="https://www.cgmonastery.com/wp-content/uploads/2020/12/builder_menu_12292020_add.png" alt="drawing" align="right" width = 200>
-
-
 <img src="https://www.cgmonastery.com/wp-content/uploads/2020/12/builder_menu_12292020_block.png" alt="drawing" align="right" width = 200>
+This is your main menu for working with blocks when you're doing normal actions. When you're starting out you'll mainly be doing stuff here.
 
+### 
+
+## Vis
 <img src="https://www.cgmonastery.com/wp-content/uploads/2020/12/builder_menu_12292020_vis.png" alt="drawing" align="right" width = 200>
 
+## Advanced
 <img src="https://www.cgmonastery.com/wp-content/uploads/2020/12/builder_menu_12292020_advanced.png" alt="drawing" align="right" width = 200>
 
+## Post
 <img src="https://www.cgmonastery.com/wp-content/uploads/2020/12/builder_menu_12292020_post.png" alt="drawing" align="right" width = 200>
 
 
