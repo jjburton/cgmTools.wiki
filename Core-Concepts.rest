@@ -1,14 +1,6 @@
-.. toctree::
-
-********************
-Core Concepts
-********************
-
-Last Updated: 08.21.2020
-
 --------
 
-.. figure::  _static/img/mrs_x400.png
+.. figure::  http://mrsdocs.cgmonastery.com/_images/mrs_x400.png
     :width: 200
     :align: right
     :figclass: align-right
