@@ -45,6 +45,7 @@ There's some important things to consider before pushing the build button- knowi
 import cgm
 cgm.core.mrs.Builder.ui()
 ```
+----------
 
 ## Concepts
 
@@ -67,6 +68,7 @@ Context from there
 * **``Root``** | from the root block of the selected or active block below
 * **``Scene``** | all blocks in scene
 
+----------
 
 ***
 
@@ -74,8 +76,9 @@ Context from there
 
 Those items along the top of the ui. Exciting!
 
-ℹ️ | Most menus can be torn off
-:---: | :---
+----------
+> ℹ️   | **Most menus can be torn off**
+----------
 
 ## Options
 
@@ -124,14 +127,28 @@ Rework of an old menu still in progress (Nov 2020). The purpose of this menu is 
 <img src="https://www.cgmonastery.com/wp-content/uploads/2020/12/builder_menu_12292020_block.png" alt="drawing" align="right" width = 200>
 This is your main menu for working with blocks when you're doing normal actions. When you're starting out you'll mainly be doing stuff here.
 
-### 
+### Form
+* **``Roots``** | ...
 
+### Prerig
+* **``Roots``** | ...
+
+### Skeleton
+* **``Roots``** | ...
+
+----------
+### Form
+* **``Roots``** | ...
+
+----------
 ## Vis
 <img src="https://www.cgmonastery.com/wp-content/uploads/2020/12/builder_menu_12292020_vis.png" alt="drawing" align="right" width = 200>
 
+----------
 ## Advanced
 <img src="https://www.cgmonastery.com/wp-content/uploads/2020/12/builder_menu_12292020_advanced.png" alt="drawing" align="right" width = 200>
 
+----------
 ## Post
 <img src="https://www.cgmonastery.com/wp-content/uploads/2020/12/builder_menu_12292020_post.png" alt="drawing" align="right" width = 200>
 
