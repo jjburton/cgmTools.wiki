@@ -1,6 +1,7 @@
 Version | Status | Notes
-1 | 2 | 3
-:---: | :---: | :---:
+------------ | -------------
+**``2021``** | Planning | Anticipating major issues with Python we'll have to resolve
+**``2020.2``** | Testing | Initial release | Major issues
 
 
 ℹ️ | info
