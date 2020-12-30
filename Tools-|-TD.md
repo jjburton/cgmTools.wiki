@@ -1,9 +1,3 @@
-.. toctree::
-
-********************
-TD Tools
-********************
-
 ---------
 
 AttrTools
@@ -34,15 +28,15 @@ Accessing
 #. Toolbox - ``TD Tab> Rigging > AttrRow > cgmAttrTools``
 #. MarkingMenu - ``TD Mode > Utils (NW) > Attr (SW) > attrTools 2.0 (SW)``
 #. Python
-    
+
 .. code-block:: guess
 
     import cgm.core.tools.attrTools as ATTRTOOLS
     ATTRTOOLS.ui()
- 
+
 If you open the ui, you should see something like this:
 
-.. image:: _static/img/attrtools/attrtools_base.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/attrtools_base.png
     :align: center
 
 The UI has two main parts. The top menu and body.
@@ -55,7 +49,7 @@ Context
 ^^^^^^^^^^^^^
 Introduced this concept with our 2.0 rewrite and the marking menu. In short, it is an easy way to work on numerous items at once in a clear manner. Not every function in the ui is contextual.
 
-.. image:: _static/img/attrtools/attrtools_menu_context.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/attrtools_menu_context.png
     :align: center
 
 * ``loaded`` - Any objects loaded in the tool will be acted on
@@ -69,7 +63,7 @@ Values
 ^^^^^^^^
 For value pushing. What values will be pushed in selection and key context
 
-.. image:: _static/img/attrtools/attrtools_menu_values.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/attrtools_menu_values.png
     :align: center
 
 * ``primeAttr`` - The current values of the first attribute in your ui selection will be pushed
@@ -83,9 +77,9 @@ Keys
 ^^^^^^^^^
 For value pushing as well. Specify how key data is understood and combined by the tool.
 
-.. image:: _static/img/attrtools/attrtools_menu_keys.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/attrtools_menu_keys.png
     :align: center
-    
+
 * ``primeNode`` - The keys of the primeNode will be used
 * ``each`` - Each object's keys will be used for their respective value pushes
 * ``combined`` - The keys of all contextual nodes are combined and each object will be value pushed on each of those keys
@@ -94,9 +88,9 @@ For value pushing as well. Specify how key data is understood and combined by th
 Body
 ------
 
-.. image:: _static/img/attrtools/attrtools_base.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/attrtools_base.png
     :align: center
-    
+
 
 Objects
 ^^^^^^^^^^
@@ -108,9 +102,9 @@ At the top of the body is a mel label which will update to let us know informati
 
 When you load mulple objects...
 
-.. image:: _static/img/attrtools/attrtools_objects_multi.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/attrtools_objects_multi.png
     :align: center
-    
+
 The prime node is the first in the selection and represented by the ``<nurbsSphere1>``.
 
 **Sort Row**
@@ -132,16 +126,16 @@ This may seem overwhelming at first but it's not too bad once we break it down. 
 
 Here's a loaded list:
 
-.. image:: _static/img/attrtools/attrtools_loaded.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/attrtools_loaded.png
     :align: center
 
 To get a better idea of what we're looking at let's look at a couple examples:
 
 Example 1:
 
-.. image:: _static/img/attrtools/attrtools_attrrow_ex1.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/attrtools_attrrow_ex1.png
     :align: center
-    
+
 * ``settings`` - Attribute long name
 * ``enum`` - Attr type
 * ``u`` - User defined
@@ -151,9 +145,9 @@ Example 1:
 
 Example 2:
 
-.. image:: _static/img/attrtools/attrtools_attrrow_ex2.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/attrtools_attrrow_ex2.png
     :align: center
-    
+
 * ``rotateX`` - The attribute long name
 * ``alias(hi)`` - This attribute it aliased with a name of ``hi``
 * ``da`` - doubleAngle attr type
@@ -167,13 +161,13 @@ Popup menu
 ^^^^^^^^^^^^
 Right clicking any of the attribute rows will bring up a pop up menu...
 
-.. image:: _static/img/attrtools/attrtools_pop_base.png
-    :align: center
-    
+.. image:: http://mrsdocs.cgmonastery.com/_images/attrtools_pop_base.png
+:align: center
+
 Most of these functions are multiset. Meaning any selected attributes on loaded objects will be modified. .
 
 .. note::
-    You must reselect the attributes if you make selection changes and in selection context so the menu can rebuild. It rebuilds on ui selection.
+You must reselect the attributes if you make selection changes and in selection context so the menu can rebuild. It rebuilds on ui selection.
 
 **Set Value**
 
@@ -183,24 +177,24 @@ Most of these functions are multiset. Meaning any selected attributes on loaded 
 * enums may be set by index or string
 * list values are accepted via comma split for vector type attributes
 * bool accepts ``1/0`` , ``t/f`` , ``true/false`` , ``y/n`` , ``yes/no``
-    
-.. image:: _static/img/attrtools/attrtools_pop_standard.png
-    :align: center
-    
+
+.. image:: http://mrsdocs.cgmonastery.com/_images/attrtools_pop_standard.png
+:align: center
+
 **Standard Flags**
 
 * ``Lock and Hide`` - both at once
 * ``Unlock and Show`` - both at once
 * ``Keyable/Locked/Hidden`` - Bool options to change values
-    
+
 **Connections**
 
 This one is a lot packed into a single section. Let's dig in.
 
 **In**
 
-.. image:: _static/img/attrtools/attrtools_pop_connections.png
-    :align: center
+.. image:: http://mrsdocs.cgmonastery.com/_images/attrtools_pop_connections.png
+:align: center
 
 * ``obj.attr`` - If connected, name of driver
 * ``Select`` - Select the connection
@@ -210,30 +204,30 @@ This one is a lot packed into a single section. Let's dig in.
 * ``From Channelbox`` - Only enabled if there are channelbox selected attributes AND the len of channelbox attrs match that of the prime attrs. Uses the channelbox attrs to drive from our specified object
 * List of attributes of our driven
 
-    * List of objects we can connect in
-    
-        * List of attributes to connect in
+* List of objects we can connect in
+
+    * List of attributes to connect in
 
 **Out**
 
-.. image:: _static/img/attrtools/attrtools_pop_connections_out.png
-    :align: center
+.. image:: http://mrsdocs.cgmonastery.com/_images/attrtools_pop_connections_out.png
+:align: center
 
 * List of driven attributes
 
-    * ``Select`` - Select the connection
+* ``Select`` - Select the connection
     * ``Load`` - Load the driver to the ui
     * ``Break`` - Break connection
-    
+
 * ``To All`` - Only enabled with multiple selected objects. If enabled, connects all the prime attributes from prime to selected objects or all others
 * ``To Channelbox`` - Only enabled if there are channelbox selected attributes AND the len of channelbox attrs match that of the prime attrs. Uses the channelbox attrs to drive from our specified object
 
 **Name**
 
 
-.. image:: _static/img/attrtools/attrtools_pop_name.png
-    :align: center
-    
+.. image:: http://mrsdocs.cgmonastery.com/_images/attrtools_pop_name.png
+:align: center
+
 * ``Rename`` - Only userDefined attribute may be renamed
 * ``Nice`` - Set the nice name of an attribute
 * ``Alias`` - Set an alias of an attribute
@@ -242,8 +236,8 @@ This one is a lot packed into a single section. Let's dig in.
 
 Set and clear values via promptDialog.
 
-.. image:: _static/img/attrtools/attrtools_pop_numeric.png
-    :align: center
+.. image:: http://mrsdocs.cgmonastery.com/_images/attrtools_pop_numeric.png
+:align: center
 
 * ``Default``
 * ``Min``
@@ -253,25 +247,25 @@ Set and clear values via promptDialog.
 
 **Utilities**
 
-.. image:: _static/img/attrtools/attrtools_pop_utilities.png
-    :align: center
-    
+.. image:: http://mrsdocs.cgmonastery.com/_images/attrtools_pop_utilities.png
+:align: center
+
 * ``Add`` - add a new attribute from a selection of types. A promptDialog is provided to name it.
 * ``Convert`` - Convert a userDefined attr to another type
 * ``Copy`` - Copy the selected attributes in context to other targets. A promptDialoge is provided to get a name
 
-    * ``To`` - Copy from the primeNode to other targets
+* ``To`` - Copy from the primeNode to other targets
     * ``ConnectBack`` - Copy and connect back to the primeNode. Driving the primeNode
     * ``ConnectTo`` - Copy and connect to the other nodes. Driving the new attributes.
-    
+
 * ``Duplicate`` - Duplicate an existing attribute on the loaded objects. A promptDialog is provided to name it.
 * ``Delete`` - Only userDefined attributes may be deleted.
 
 Move Row
 ^^^^^^^^^
 
-.. image:: _static/img/attrtools/attrtools_moverow.png
-    :align: center
+.. image:: http://mrsdocs.cgmonastery.com/_images/attrtools_moverow.png
+:align: center
 
 Move buttons only show up when user defined attributes are visible. The let you move attributes in the channel box that are visible.
 
@@ -283,8 +277,8 @@ Push Values
 
 Values are pushed on nodes by their context, values and key options in the menu at the top of the ui.
 
-.. image:: _static/img/attrtools/attrtools_pushrow.png
-    :align: center
+.. image:: http://mrsdocs.cgmonastery.com/_images/attrtools_pushrow.png
+:align: center
 
 * ``Current`` - Push the current values to contextual nodes. If only one node is loaded if you're not in primeAttr or primeAttr per node, it's not gonna do anything.
 * ``<<Back`` -Push to all previous keys from the current time
@@ -304,8 +298,8 @@ Last Updated: 16 October 2017
 Overview
 ------------
 
-.. image:: _static/img/toolbox/toolbox_joint.png
-    :align: center
+.. image:: http://mrsdocs.cgmonastery.com/_images/toolbox_joint.png
+:align: center
 
 cgmJointTools is our attempt at an all in one joint creation and orienting tool for our own purposes. We hope you find it useful as well.
 
@@ -324,29 +318,29 @@ Accessing
 
 #. UI - standalone
 
-    * Top cgm menu - ``CGM> TD/Rigging> > Joints > cgmJointTools``
+* Top cgm menu - ``CGM> TD/Rigging> > Joints > cgmJointTools``
     * Marking menu (several of them) -  ``cgmJointTools``
-    
+
 #. UI - Nested
 
-    * You can find most of the tools nested in the `cgmToolbox <toolbox.html>`_
-    
+* You can find most of the tools nested in the `cgmToolbox <toolbox.html>`_
+
 #. Python
-    
+
 .. code-block:: guess
 
     import cgm
     cgm.core.tools.jointTools.ui()
-    
+
 -----------
 
 UI
 --------
 If you open the stand alone ui, you should see something like this:
 
-.. image:: _static/img/jointtools/main.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/main.png
     :align: center
-    
+
 
 .. note::
     When you load it as a standalone, RayCast create options are availabe as well. Seemed overkill to have that in the Toolbox version as well.
@@ -358,7 +352,7 @@ Tweak
 ^^^^^^^^^^^
 Full props to Michael Comet for the logic on this one in his fantastic cometJO.
 
-.. image:: _static/img/jointtools/orient_tweak.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/orient_tweak.png
     :align: center
 
 Change the current jointOrient values on selected joints by provided amounts in a relative manner.
@@ -374,7 +368,7 @@ Vector/Aim
 ^^^^^^^^^^^^^^
 With orientation we're talking about the up vector for aiming for the orientation processes. We have a couple of ways of defining it.
 
-.. image:: _static/img/jointtools/orient_vector.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/orient_vector.png
     :align: center
 
 * ``World`` - You can set to standard axis by the ``X``, ``Y`` , ``Z`` buttons or manually input values.
@@ -393,15 +387,15 @@ Aim/up axis directions are how joints will be aimed and oriented. Aim is from on
 
 Functions
 ^^^^^^^^^^^^^
-.. image:: _static/img/jointtools/orient_functions.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/orient_functions.png
     :align: center
-    
+
 * ``Orient Selected`` - Orient selected joints following the user's settings
 
     * ``[]Relative`` - Affects orientation. Relative mode reevaulates the up vector from the parent. This supports better orientation for twisting joint segments.
 
 * ``Plane Up/Out`` - Planar orientation creates a snap plane to help fingers and limbs for examples all be on the same rotation plane.
-    
+
     * 3 joints are required
     * Up/Out defines which axis the plane will be cast through - the joints up or out axis. For fingers, you probably want up. For an arm out would probably make more sense.
 
@@ -412,7 +406,7 @@ Create
 -----------
 Joint creation is based on selection. There are several main methods. When we resplit, it can be by the selection generated curve or an existing one.
 
-.. image:: _static/img/jointtools/create.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/create.png
     :align: center
 
 * ``From Selected`` - Create new joints based on selection. Can be transforms or components
@@ -430,7 +424,7 @@ What follows are the options that each mode can use.
     * ``Linear`` - Linear curve
     * ``Curve`` - Cubic curve
     * ``Sub`` - Resplit between each root. Only supported in ``from selected`` mode
-    
+
 * ``[5]#`` Set the number of joints for resplit
 
 * ``[] Orient`` -  Whether to orient created joints
@@ -452,9 +446,9 @@ Axis
 
 Radius
 ---------
-.. image:: _static/img/jointtools/radius.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/radius.png
     :align: center
-    
+
 Contextual radius editing.
 
     * ``/2`` -  In this case take current, then divide by 2.
@@ -500,7 +494,7 @@ Overview
 The dynamic parent tool is for setting up and managing dynamic parent setups for controls in rigs. Underlying tech
 was creating during Morpheus 2 development. Acknowlegments to our friend John Doublestein for the initial seed of how to do this.
 
-.. image:: _static/img/dynparenttool/dynparenttool_vid_1.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/dynparenttool_vid_1.png
     :align: center
 
 Until we get embeded video sorted. Please use this link: https://player.vimeo.com/video/220053622 
@@ -534,7 +528,7 @@ Accessing
 
 Regardless of how you got there, you should see something like this:
 
-.. image:: _static/img/dynparenttool/dynparenttool_win.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/dynparenttool_win.png
     :align: center
 
 
@@ -566,7 +560,7 @@ Menu
 
 **Switch**
 
-.. image:: _static/img/dynparenttool/dynparenttool_switchSingle.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/dynparenttool_switchSingle.png
     :align: center
 
 
@@ -582,7 +576,7 @@ Contextual menu that builds a switcher based on item selection regardless of wha
 
 Menu for adding/editing space pivots. Currently it only works off of loaded objects and not selection. For best use, your source control should be zeroed out.
 
-.. image:: _static/img/dynparenttool/dynparenttool_pivot.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/dynparenttool_pivot.png
     :align: center
 
 
@@ -597,25 +591,25 @@ cgmDynParentGroup
 
 The top section is divided into a couple of parts. Let's take a look one by one. Here's a basic ui window again.
 
-.. image:: _static/img/dynparenttool/dynparenttool_win.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/dynparenttool_win.png
     :align: center
-    
+
 **DynChild**
 
 This section is for loading an object to the tool. With a given transform selected. Hit the ``<<`` button to load it. The tool will populate with what it finds. If a dynParentGroup is detected it will load the rest of the ui with that information.
 
-.. image:: _static/img/dynparenttool/dynparenttool_win.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/dynparenttool_win.png
     :align: center
-    
+
 ---------------
 
 **Popup**
 
 There is a left click pop up menu on any loaded object.
 
-.. image:: _static/img/dynparenttool/dynparenttool_childPop.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/dynparenttool_childPop.png
     :align: center
-    
+
 * **Select Loaded** - Select the loaded dynChild
 * **Select dynGroup** - Select the dynGroup
 * **Select dynParents** - Select the dynParents of the loaded dynChild
@@ -636,7 +630,7 @@ This lets you change the mode for the next rebuild of the dynParentGroup.
 
 .. tip::   
     Your mode will not change until your build your dyn group again.
-    
+
 **Buttons**
 
 * ``Rebuild`` - If dynParentGroup exists, make one. If one exists, rebuild it (taking into account new mode for example).
@@ -650,9 +644,9 @@ Parents Scroll List
 
 Here you will find a list of parents connected to the dynParentGroup. Let us look at the ui again.
 
-.. image:: _static/img/dynparenttool/dynparenttool_win.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/dynparenttool_win.png
     :align: center
-    
+
 Here is a line we'll break down: ``0 \ cat(cat_jnt) \ ((Space))``
 
 * ``0`` - The index of the dynParent
@@ -671,9 +665,9 @@ The scroll list items have right click menu and double click functionality.
 
 **Single**
 
-.. image:: _static/img/dynparenttool/dynparenttool_parentPopSingle.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/dynparenttool_parentPopSingle.png
     :align: center
-    
+
 * ``Alias`` - Add or change the alias of a given parent
 * ``Clear Alias`` - Clear the alias attribute
 * ``Select`` - Select the parents in maya
@@ -683,9 +677,9 @@ The scroll list items have right click menu and double click functionality.
 
 **Multi**
 
-.. image:: _static/img/dynparenttool/dynparenttool_parentPopMulti.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/dynparenttool_parentPopMulti.png
     :align: center
-    
+
 * ``Select`` - Select the parents in maya
 * ``Move Up`` - Move selected up in the list
 * ``Move Down`` - Move selected down in the list
@@ -755,7 +749,7 @@ In your module, you'll need to import the tool.
 Where you want it in your ui you'd use this call.
 
 .. code-block:: guess
-    
+
     DYNPARENTTOOL.uiMenu_changeSpace(self,parent,False)  
 
 
@@ -784,7 +778,7 @@ Overview
 
 cgmSnap is a new tool that refactors some functions we had around the toolbox as well as a fresh push of new features in November 2017. You can access features by our marking menu, a standalone ui and the top cgm menu.
 
-.. image:: _static/img/snaptools/snaptools_vid_snapMM.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/snaptools_vid_snapMM.png
     :align: center
 Until we get embeded video sorted. Please use this link: https://vimeo.com/205492894 to see the marking menu implementation.
 
@@ -875,36 +869,36 @@ Accessing
 
     * Top cgm menu - ``CGM > Snap > Snap UI``
     * Marking menu (several of them) -  ``SnapThat``
-    
+
 #. UI - Nested
 
     * You can find most of the tools nested in the `cgmToolbox <toolbox.html>`_
-    
+
 #. Python
-    
+
 .. code-block:: guess
 
     import cgm
     cgm.core.tools.lib.tool_calls.cgmSnapTools()
-    
+
 ------------
 
 UI
 ----------
 If you open the stand alone ui, you should see something like this image below. When seen from the cgmToolbox it'll just look like the fly out sections in that ui.
 
-.. image:: _static/img/snaptools/snaptools_base.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/snaptools_base.png
     :align: center
-    
+
 ------------
 
 Snap
 -----------
 Functions for snapping items around. In general, they function on a selection basis with all targeting the last.
 
-.. image:: _static/img/toolbox/toolbox_snap.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/toolbox_snap.png
     :align: center
-    
+
 
 * ``Point`` - To the last selected object
 * ``Point - Closest`` - To the closest point on the last surface,curve,shape
@@ -947,9 +941,9 @@ Aim
 --------
 Functions for aiming items around. In general, they function on a selection basis with all targeting the last.
 
-.. image:: _static/img/toolbox/toolbox_aim.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/toolbox_aim.png
     :align: center
-    
+
 * ``Aim`` - Currently uses object defaults from Menu. Will take into account object tagging in future.
 * ``Sel Order`` - Aim all selected objects in selection order with the last aiming back at the previous one
 * ``First to Mid`` - First object aims at the midpoint of the rest of the selection
@@ -981,16 +975,16 @@ Because assumptions are often wrong.
 Advanced
 ------------
 
-.. image:: _static/img/snaptools/snaptools_vid_advancedSnap.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/snaptools_vid_advancedSnap.png
     :align: center
 
 Until we get embeded video sorted. Please use this link: https://vimeo.com/244879615 
 
 Advanced snapping functions to access more pivotal data options.
 
-.. image:: _static/img/snaptools/snaptools_snapAdvanced.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/snaptools_snapAdvanced.png
     :align: center
-    
+
 In general with advanced snapping we have our object which is what we want to snap and any targets there after in our selection which are where we will get or target position from. 
 
 .. note:: 
@@ -1060,15 +1054,15 @@ Accessing
 #. Toolbox>TD>Rigging
 #. Toolbox>Anim
 #. Python
-    
+
 .. code-block:: guess
 
     import cgm.core.tools.setTools as setTools
     setTools.ui()
- 
+
 If you open the ui, you should see something like this:
 
-.. image:: _static/img/settools/settools_base.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/settools_base.png
     :align: center
 
 The UI has two main parts. The top menu and body.
@@ -1080,14 +1074,14 @@ Menu
 
 The top menu is where we set our options.
 
-.. image:: _static/img/settools/settools_options.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/settools_options.png
     :align: center
-    
+
 Force Update
 ^^^^^^^^^^^^^^
 
 Necessary when reloading the scene or if you made changes outside the tool and want to see those changes represented.
-    
+
 Modes
 ^^^^^^^^
 The tool allows for the user to specify which options they want displayed during use.
@@ -1096,9 +1090,9 @@ The tool allows for the user to specify which options they want displayed during
 
 When active new options will show up in the ui. Both the muliset function bar and the left options on the row per objectSet.
 
-.. image:: _static/img/settools/settools_anim.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/settools_anim.png
     :align: center
-    
+
 * ``s`` - Always visible. Select the items of the objectSet.
 
 * ``k`` - Key the items of the objectSet
@@ -1109,17 +1103,17 @@ When active new options will show up in the ui. Both the muliset function bar an
 
 **Setup**
 
-.. image:: _static/img/settools/settools_setup.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/settools_setup.png
     :align: center
-    
-    
+
+
 * ``+`` - Add selected items to this objectSet
 * ``-`` - Remove selected items from this objectSet
 * ``e`` - Edit mode. When toggled, an additional scrollList is generated below the row's objectSet which offers options on a per item level.
-    
-.. image:: _static/img/settools/settools_edit.png
+
+.. image:: http://mrsdocs.cgmonastery.com/_images/settools_edit.png
     :align: center
-    
+
 * Currently left clicking any item in the list will select it. Looking into more options. Open to suggestions
 
 ---------
@@ -1127,9 +1121,9 @@ When active new options will show up in the ui. Both the muliset function bar an
 Autohide
 ^^^^^^^^^
 
-.. image:: _static/img/settools/settools_autohide.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/settools_autohide.png
     :align: center
-    
+
 * ``[] Anim Layersets`` - Hide anim layerset sets
 * ``[] non Qss`` - Hide non qss sets
 * ``[] Maya Sets`` - Hide default maya sets
@@ -1139,9 +1133,9 @@ Autohide
 Load Refs
 ^^^^^^^^^^
 
-.. image:: _static/img/settools/settools_ref.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/settools_ref.png
     :align: center
-    
+
 You have the ability to only load the referenced sets you want. By default they aren't loaded. This is most handy with animation sets and multiple assets. The menu is split by:
 
 * ``All`` - This will activate all reference prefixes
@@ -1153,9 +1147,9 @@ You have the ability to only load the referenced sets you want. By default they 
 Load Types
 ^^^^^^^^^^^^
 
-.. image:: _static/img/settools/settools_types.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/settools_types.png
     :align: center
-    
+
 In the same way that you can filter by references you can filter by types (so long as you flag them - best done in the setup files). It's an intelligent loader in that it only shows detected types so that if you don't have any flagged, you'll just see ``None``. 
 
 * ``All`` - This will activate all type flags
@@ -1167,14 +1161,14 @@ In the same way that you can filter by references you can filter by types (so lo
 Dock
 ^^^^^^^^
 
-.. image:: _static/img/settools/settools_options.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/settools_options.png
     :align: center
 
 You can dock the tool with the ``dock`` button. Pressing when docked will undock it. Docked it looks something like this...
 
-.. image:: _static/img/settools/settools_dock.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/settools_dock.png
     :align: center
-    
+
 ---------
 
 Body
@@ -1185,9 +1179,9 @@ MultiSet Row
 
 Only available with `anim mode <settools.html#anim>`_
 
-.. image:: _static/img/settools/settools_multiset.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/settools_multiset.png
     :align: center
-    
+
 * ``[]`` - When checked or unchecked all of the checkboxes on all loaded objectSet rows will toggle to match
 * ``[<<< Active Sets>>>]`` - Toggle for two different multimodes.
 
@@ -1202,19 +1196,19 @@ Only available with `anim mode <settools.html#anim>`_
 ObjectSet Row
 ^^^^^^^^^^^^^^^^^
 
-.. image:: _static/img/settools/settools_setrow.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/settools_setrow.png
     :align: center
 
 * As previously discussed, certain modes have more options: 
 
     * `Anim <settools.html#anim>`_
     * `Setup <settools.html#setup>`_
-    
+
 * ``s`` - Always visible. Select the items of the objectSet.
 * ``+`` - Add selected items to this objectSet
 * ``-`` - Remove selected items from this objectSet
 * ``e`` - Edit mode. When toggled, an additional scrollList is generated below the row's objectSet which offers options on a per item level.
-    
+
     * Currently left clicking any item in the list will select it. Looking into more options. Open to suggestions
 * ``[ nameOfASet ]`` - Textfield that displays the name of the set's base name. Each has an annotation with the set's full name. Additionally, each has a `right click menu <settools.html#Popup>`_.
 * ``k`` - Key the items of the objectSet
@@ -1228,9 +1222,9 @@ Popup
 
 Right click menu on the objectSet row textfield. 
 
-.. image:: _static/img/settools/settools_setpopup.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/settools_setpopup.png
     :align: center
-    
+
 * ``[] Qss`` - Qss state. Check to change.
 * ``Make Type:`` - Tag as a specific type. Unsure if we're keeping this. It's intended as an additional way to flag sets for filtering.
 * ``Select set`` - Select the set itself.
@@ -1250,7 +1244,7 @@ Added in 2.1 in February 2018 during one of our production swings doing layout w
 The most important thing to remember with them is that for active sets, you currently set them in the ui. You also use the ui to flag the loaded sets to be working with.
 
 .. note::
-   Currently this marking menu shares the radial section with the animation marking menu's radial.
+    Currently this marking menu shares the radial section with the animation marking menu's radial.
 
 ---------
 
@@ -1259,7 +1253,7 @@ Activating
 
 If you have the `cgmMarkingMenu <markingmenu.html>`_ installed. Just change the mode to sets.
 
-.. image:: _static/img/settools/settools_mm.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/settools_mm.png
     :align: center
 
 ---------
@@ -1322,15 +1316,15 @@ Accessing
 #. Top cgm menu - ``CGM > TD > Mesh > cgmMeshTools``
 #. Toolbox - ``TD Tab> Rigging > Mesh > MeshTools``
 #. Python
-    
+
 .. code-block:: guess
 
     import cgm.core.tools.meshTools as MESHTOOLS
     MESHTOOLS.go()
- 
+
 If you open the ui, you should see something like this:
 
-.. image:: _static/img/meshtools/meshtools_base.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/meshtools_base.png
     :align: center
 
 It's divided into three modes: Math, Cast, Utils
@@ -1348,9 +1342,9 @@ The top menu is where we set our options and get help
 Options
 ^^^^^^^^^^
 
-.. image:: _static/img/meshtools/meshtools_options.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/meshtools_options.png
     :align: center
-    
+
 * ``Space`` - xform space for mesh math functions
 * ``Create`` - click Mesh create options
 * ``Sym Axis`` - axis to measure symetry from
@@ -1358,16 +1352,16 @@ Options
 * ``Aim Axis`` - object aim axis for shooting rays
 * ``Obj Up Axis`` - object up axis for casting curves (lolipop for example)
 * ``Extend Mode`` - extend mode for how curves are wrapped
-    
+
 ---------
 
 Math
 -----------
 The math section is about using the positional data to do math functions similar to other deformers like blendshapes.
 
-.. image:: _static/img/meshtools/meshtools_vid_math.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/meshtools_vid_math.png
     :align: center
-    
+
 Until we get embeded video sorted. Please use this link: https://player.vimeo.com/video/183549761 
 
 
@@ -1375,7 +1369,7 @@ Until we get embeded video sorted. Please use this link: https://player.vimeo.co
     * Most math functions now work with soft selection evaluation
     * The `space section of the options menu <meshtools.html#Options>`_ affects math functions.
 
-.. image:: _static/img/meshtools/meshtools_base.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/meshtools_base.png
     :align: center
 
 ---------
@@ -1383,9 +1377,9 @@ Until we get embeded video sorted. Please use this link: https://player.vimeo.co
 Base Object
 ^^^^^^^^^^^^^
 
-.. image:: _static/img/meshtools/meshtools_baseobject.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/meshtools_baseobject.png
     :align: center
-    
+
 * ``Base [              ]`` - Text field that displays the base object when loaded
 * ``<<`` - Loads a selected mesh as a base. It is then processed for it's symmetry dict
 * ``Reprocess`` - Recheck the symmetry of a base object to see if you've resolved it
@@ -1407,9 +1401,9 @@ Base Select
 
 Various methods of selecting helpful bits on the base..
 
-.. image:: _static/img/meshtools/meshtools_baseselect.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/meshtools_baseselect.png
     :align: center
-    
+
 * ``Center`` - select the base center verts
 * ``Pos`` - select the base positive verts
 * ``Neg`` - select the base negative verts
@@ -1422,9 +1416,9 @@ Target Select
 
 Same as before but on selected target geo.
 
-.. image:: _static/img/meshtools/meshtools_targetselect.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/meshtools_targetselect.png
     :align: center
-    
+
 * ``Center`` - select a target's center verts
 * ``Pos`` - select the target's positive verts
 * ``Neg`` - select the targets negative verts
@@ -1439,12 +1433,12 @@ Targets To Base
 
 Functions cast in relation to the base on selected objects. Cumulative effect.
 
-.. image:: _static/img/meshtools/meshtools_targettobase.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/meshtools_targettobase.png
     :align: center
 
 .. note::
     ``*`` marks math functions that don't work with soft selection yet
-   
+
 * ``Add`` - base + target * multiplier
 * ``Subtract`` - base - target * multiplier
 * ``Average`` - average(base,target) * multiplier
@@ -1471,9 +1465,9 @@ Blend Slider - slider creation of blend
 Target Math
 ^^^^^^^^^^^^^^
 
-.. image:: _static/img/meshtools/meshtools_targetmath.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/meshtools_targetmath.png
     :align: center
-    
+
 Functions cast on selected objects. Cumulative effect. Last object is treated as the base (except for ``copyTo``). See previous section for more details.
 
 ---------
@@ -1482,12 +1476,12 @@ Cast
 ----------
 This was our intial pass on rayCasting with geo in a ui form. 
 
-.. image:: _static/img/meshtools/meshtools_vid_cast.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/meshtools_vid_cast.png
     :align: center
-    
+
 Until we get embeded video sorted. Please use this link: https://player.vimeo.com/video/183556460 
 
-.. image:: _static/img/meshtools/meshtools_cast.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/meshtools_cast.png
     :align: center
 
 ---------
@@ -1495,7 +1489,7 @@ Until we get embeded video sorted. Please use this link: https://player.vimeo.co
 Cast Targets
 ^^^^^^^^^^^^^^
 
-.. image:: _static/img/meshtools/meshtools_casttargets.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/meshtools_casttargets.png
     :align: center
 
 This is where we load our targets to cast if we want to be specific. If no targets are specified, all mesh and nurbs surface objects in scene will be used.
@@ -1503,7 +1497,7 @@ This is where we load our targets to cast if we want to be specific. If no targe
 * Load Field - Multi select ability enabled. Displays loaded names and mesh types.
 
     * Popup - loads on right click on an item
-    
+
         * ``Select`` - handy if you have a big scene and aren't sure where an item is
         * ``Remove Selected``
         * ``Remove Non-selected``
@@ -1518,7 +1512,7 @@ Click Mesh
 
 For most things `toolbox <toolbox.html#id3>`_ section is probably more intutive except for shapeCasting which it doesn't do.
 
-.. image:: _static/img/meshtools/meshtools_clickmesh.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/meshtools_clickmesh.png
     :align: center
 
 * Mode -
@@ -1544,7 +1538,7 @@ Object Cast
 This is a two part section. Most of the options in the slice section affect the wrap section as well. The general theory is that rays are cast from a given object in order to create curves. To my mind I think of the death blossom from the 80's flick the Last Starfighter spinning around around shooting rays.
 Works off a given selection of objects and uses the cast targets specified or all if none are.
 
-.. image:: _static/img/meshtools/meshtools_objectcast.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/meshtools_objectcast.png
     :align: center
 
 **Slice**
@@ -1598,12 +1592,12 @@ A wrap is a more complicated lathe often with more than one cast point.
 Utils
 --------
 
-.. image:: _static/img/meshtools/meshtools_vid_utils.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/meshtools_vid_utils.png
     :align: center
-    
+
 Until we get embeded video sorted. Please use this link: https://player.vimeo.com/video/183669485 
 
-.. image:: _static/img/meshtools/meshtools_utilities.png
+.. image:: http://mrsdocs.cgmonastery.com/_images/meshtools_utilities.png
     :align: center
 
 ---------
@@ -1617,7 +1611,7 @@ Create proxi geometry based on a from to selection.
     * ``None`` -
     * ``Grow`` - Grow selection by amount specified
     * ``Soft Select [0.0]`` - Use soft select to grow by amount specified
-    
+
 * ``Result``- What kind of data we want from our processing.
 
     * ``objs``
@@ -1625,10 +1619,10 @@ Create proxi geometry based on a from to selection.
     * ``edge``
     * ``vtx``
     * ``mesh`` - create a proximesh
-    
+
 * ``Mode`` -
 
     * ``Ray Cast`` - Use ray casting to check for precisness
     * ``Bounding Box`` - Use the much faster bounding box check
-    
+
 * ``Go`` - Process
