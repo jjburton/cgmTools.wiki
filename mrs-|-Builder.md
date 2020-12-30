@@ -2,7 +2,6 @@ WIP
 
 # Overview
 
-![](http://mrsdocs.cgmonastery.com/_images/ui_04302019.PNG)
 
 **mrsBuilder** is the UI for working with and creating Morpheus Rig System templates and rigs
 
@@ -31,8 +30,8 @@ Some content is easier to put up on articles on CG Monastery so you'll find a lo
 
 There's some important things to consider before pushing the build button- knowing which build method to use is also important.
 
-1. Make sure all blocks are at ``skeleton`` state.
-2. Run a precheck on all blocks. ``Block>Rig>Prechecks`` to look for bad settings that will make your build fail.
+1. Make sure all blocks are at **``skeleton``** state.
+2. Run a precheck on all blocks. **``Block>Rig>Prechecks``** to look for bad settings that will make your build fail.
 3. Only build in scene when you're messing around or troubleshooting. Otherwise use the Maya standalone method as it frees Maya and is actually faster.
 
 ## Accessing
@@ -78,7 +77,7 @@ Those items along the top of the ui. Exciting!
 
 ## Options
 
-* **``Profiles`` | Assign a particular build profile to the selected asset.For more information on the different block profiles, `see core concept <coreconcepts.html#build-profiles>`_.
+* **``Profiles``** | Assign a particular build profile to the selected asset.For more information on the different block profiles, `see core concept <coreconcepts.html#build-profiles>`_.
 * **``Dev Mode``** | Way for us to flag extra stuff when we're testing. Should be off for most users.
 * **``Dock``** | Dock the ui to the side of the maya ui
 * **``Reload``** | Reload and reopen the ui
@@ -86,7 +85,6 @@ Those items along the top of the ui. Exciting!
 
 ## Add Block
 <img src="http://mrsdocs.cgmonastery.com/_images/mrsBuilder_addBlock.png" alt="drawing" align="right" width = 200>
-
 The add block menu has a few points of interest
 
 * Builds dynamically by walking our block modules to get blocks
@@ -100,4 +98,22 @@ As we add more blocks we'll probably look at organization again. At one point we
     * **``Default``** | Use the modules's default size
 * **``Rebuild``** | Rebuild the menu. Most often used during dev when we add new profiles or blocks.
 
+## Select 
+![](https://www.cgmonastery.com/wp-content/uploads/2020/12/builder_newSelect_12102020.gif)
 
+Rework of an old menu still in progress (Nov 2020). The purpose of this menu is for contextually selecting things. 
+
+* **``Roots``** | ...
+* **``Settings``** | ...
+* **``Form | Orient Helper``** | ...
+* **``Form | Handles``** | ...
+* **``Form | Indice``** | Specific indice
+* **``Prerig| Handles``** | ...
+* **``Prerig| Indice``** | Specific indice
+* **``Prerig| Joint Helpers``** | ...
+
+ℹ️ | The old select menu or a semblance of it is accessible via the block list pop up.
+:---: | :---
+
+## Block
+<img src="http://mrsdocs.cgmonastery.com/_images/mrsBuilder_addBlock.png" alt="drawing" align="right" width = 200>
