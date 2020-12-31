@@ -1,5 +1,3 @@
-WIP
-
 ![](https://www.cgmonastery.com/wp-content/uploads/2020/12/builder_ui_12302020.png)
 
 # Overview
@@ -540,7 +538,7 @@ For full better break down on post processes, look at the `core concepts post on
 
 ----------------
 ## 🆕 | 🧪 Block Picker
-<img src="https://www.cgmonastery.com/wp-content/uploads/2020/12/builder_ui_12302020_picker.png" alt="drawing" align="right" width = 200>
+<img src="https://www.cgmonastery.com/wp-content/uploads/2020/12/builder_ui_12302020_picker.png" alt="drawing" align="center" width = 200>
 
 First pass on a picker for blocks repurposed from our block editor r&d. It builds by states. This is very much in progress and will continue to evolve.
 
