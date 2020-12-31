@@ -17,6 +17,7 @@ Contact
 =========
 
 * `Discord <https://discordapp.com/invite/bwzg7aV>`_ | Our preferred chatting site
+* `Twitter <https://twitter.com/CgMonastery>`_ | Posting snippets of what we're working on
 
 --------
 
@@ -47,7 +48,7 @@ We'll also want to know what versino of our tools you're on. You can check that 
 
 Once that opens you'll see the build you're on in the window.
 
-.. figure::  _static/img/support/whatVersionAmIOn.PNG
+.. figure::  http://mrsdocs.cgmonastery.com/_images/whatVersionAmIOn.PNG
     :width: 300
     :align: right
     :figclass: align-right
