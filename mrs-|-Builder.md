@@ -356,6 +356,7 @@ These are general dev functions I don't know where else to put yet.
 Generally speaking these things are for after you've completed a rig build.
 
 * **``Rig Prep``** | Open a new ui to do rig cleaning functions. See `section below <#rig-prep>`_.
+* 🧪 **``Report``** | First pass on post rig report. Walks nodes to figure out joint counts and much much more.
 * **``Gather Blocks``** | Collect our rigBlocks to a group
 * **``Up to Date?``** | Check our rigged blocks against module version
 * **``Calls``** | Sub menu for calls we pushed to the Rig Prep
