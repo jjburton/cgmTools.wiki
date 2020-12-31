@@ -1,6 +1,6 @@
 WIP
 
-![](https://www.cgmonastery.com/wp-content/uploads/2020/12/builder_ui_12282020.png)
+![](https://www.cgmonastery.com/wp-content/uploads/2020/12/builder_ui_12302020.png)
 
 # Overview
 
@@ -449,8 +449,6 @@ Set the context with three options currently.
 
 ![ContextUI](http://mrsdocs.cgmonastery.com/_images/builderUI_context_02272019.png)
 
-<img src="http://mrsdocs.cgmonastery.com/_images/builderUI_context_02272019.png" alt="drawing" align="center" width = 350>
-
   
 **First is the main context:**
 
@@ -476,18 +474,159 @@ Set the context with three options currently.
 ----------
 
 ###State Pushing
-<img src="http://mrsdocs.cgmonastery.com/_images/builderUI_cpush_02272019.png" alt="drawing" align="center" width = 350>
+![State Pushing](http://mrsdocs.cgmonastery.com/_images/builderUI_cpush_02272019.png)
     
 Main buttons for changing rigBlock states. Works off of what you have in context.
 
+----------------
+## Active Block
 
+![Active Block UI](https://www.cgmonastery.com/wp-content/uploads/2020/12/builder_menu_12292020_activeBlock.png)
 
+----------------
+### Display
+The top is the active block display.
 
+* **``...``** | String of the active block
+* **``<<``** | You can load the current block from the block list with the **``<<``** 
+* **``Clear``** | Clear the active block
 
----------
-### Names
-* **``Name | Set tag``** | ...
+----------------
+### :new Block Editor
 
-============
+The block editor is a way to organize the huge list of settings that can affect our block. This replaces the older attrMask tech attempt which though better still didn't let us access all attribute types. Strings for example can't be viewed in the channelbox list. So, this was our answer.
+
+You'll find every settings we want you touching broken down in sections by what section most connects to that setting. They are color coded to our state colors as well.
+
+----------------
+# Special UIs
+
+## 🆕  To Maya Standalone
+<img src="https://www.cgmonastery.com/wp-content/uploads/2020/12/builder_ui_12302020_toMayaPy.png" alt="drawing" align="right" width = 200>
+
+We don't really build in maya live anymore unless testing things. It's generally a much better workflow to prep something and send it to build rather than wait for live maya to build. That's what this ui is for. It's accessed via **``Top Menu>Advanced>Batch>To Maya Stand Alone``**
+
+This a way to toggle what post processes you want run on a build and send it off to build. You check what you want and then press build. If all is well a maya stand alone window will open and you're off to the races.
+
+For full better break down on post processes, look at the `core concepts post on it <https://www.cgmonastery.com/2018/12/post-processes/>`_.
+
+**Recommended**
+* **``Mirror Verify``** | Setup mirror wiring and functions on a puppet
+* **``Connect Rig``** | Connect the bind skeletons to the rig drivers
+* **``Controller Verify``** | Wire for proximity vis and pick walking (2018+)
+* **``Add Qss Sets``** | Setup standard qss sets
+
+**Cleanup**
+* **``Gather Space Drivers``** | Collect dynParent world space drivers
+* **``Gather Blocks``** | Gather blocks to a blocks group
+* **``Parent Block Group``** | Parent rig block group to the rig null
+* **``Gather World Dags``** | Gather all the extra stuff parented to the world to a group for easy clean up
+* **``Hide Joint Axis``** | Hide all the joint's axis handles in scene
+* **``Hide Vis Sub``** | Hide vis sub controls on all modules
+
+**Experimental**
+* **``IHI``** | Is Historically Interesting. Something we're trying out. See [Post Processes](https://www.cgmonastery.com/2018/12/post-processes/)
+:test * **``Blocks delete``** | Not functioning yet
+
+**Mesh**
+* **``Puppet Mesh``** | Build puppet mesh
+* **``Proxy Mesh``** | Verify proxy mesh setups per module
+
+**Delete**
+* **``Unused Shaders``** | Get rid of any extra shaders that aren't connected to anything
+* **``Unused Layers``** | Lose empty layers
+* **``Remove References``** | Get rid of references you might have used for aids for building
+* **``Delete cgmLightGroup``** | Lose the cgmLightGroup if you have one
+
+----------------
+## 🆕 | 🧪 Block Picker
+<img src="https://www.cgmonastery.com/wp-content/uploads/2020/12/builder_ui_12302020_picker.png" alt="drawing" align="right" width = 200>
+
+First pass on a picker for blocks repurposed from our block editor r&d. It builds by states. This is very much in progress and will continue to evolve.
+
+----------------
+## Step Build
+<img src="https://www.cgmonastery.com/wp-content/uploads/2020/12/builder_ui_12302020_stepBuild.png" alt="drawing" align="right" width = 200>
+
+Previously we had to process a rig build manually step by step when we wanted to check things. This is a simple ui which populates the rig steps and let us easily step through and undo steps while we're mucking about fixing stuff.
+
+ * **Header** | Name of the block loaded to the stepBuilder
+ * **``Reload``** | Reloads the block module to pull in updates when we're testing
+ * **``Log Self``** | Log the local data to the rigFactory.
+ * **``INFO``** | Set the block module to info logging
+ * **``DEBUG``** | ... enable debug mode. More Prints!
+ * **Build Order** |  important note is that these options will change by block type as they use that blocks rig order steps. It just takes each step and puts it on a button
+ * **Report** | Reports the last successful step in case you forget where you were testing things. Clicking it refreshes the data
+
+----------
 # Utils
 See toolbox.
+
+----------
+# Updates
+
+We try to keep this updated with big feature adds to see how it's changed over time.
+
+----------
+## 2020
+
+### Sping/Summer
+
+* **Maya py** | Implemented ability to build rigs via maya stand alone so as to not take control of your maya instance
+* **Prechecks** | Implemented prechecks to the batch build and menu
+* **Siblings** | Initial functionality for block siblings
+* **Vis Menu** | Added vis menu
+
+----------
+## 2019
+
+### April
+* **Select Menu** | First pass 
+* **Relayout** | Split the top contextual menu to 3 - Block, Vis, Advanced. Focused on simplification
+* **Dev mode** | First implementation currently only affects attrMasking.
+* **AttrMasking** | first pass
+* **Filtering** | added block filtering search bar
+* **Name Match** | added check for duplicate block naming dicts
+* **Color Coding** | Block list colorized by block state
+* **BlockList** | Rewrote the scroll list python object to get around maya being stupid
+ 
+----------
+### February
+* Hit on ui updates in general
+* Added new contextual menu options: Geo, mirror, blockFrame and new sub options
+* **Step Build** | initial documentation
+* Progress bar implemented
+* Context menu | made frame element with a context report similar to the mrsAnimate time context stuff I'd been messing with
+ 
+----------
+### January
+
+* Added Focus framework and functionality to UI
+* Added new Post Process UI
+* Added new RP Pos visualize button
+* Did a pass on making contextual functions that I can not clear the block list
+* Head | new right click menu
+* New contextual rows
+   * Name List
+   * Reset to Profile
+   * Iter from Base Name
+* Side | duplicated from right click menu
+ 
+----------
+## 2018
+
+### December
+
+* Minor bug fixes for MRS Makers Workshop
+* IsHistoricallyInteresting first pass
+* Began documentation for the tool
+
+----------
+
+### October
+* Major update with MRS workflow update
+* Added multi select to the rigblock scroll list
+* Added refresh button
+* Added Utilities-Contextual
+* Reworked Add menu
+
