@@ -447,9 +447,9 @@ Section for setting context settings and pushing states. It has two main parts -
 
 Set the context with three options currently.
 
-![ContextUI](https://www.cgmonastery.com/wp-content/uploads/2020/10/builderUI_context_02272019.png)
+![ContextUI](http://mrsdocs.cgmonastery.com/_images/builderUI_context_02272019.png)
 
-<img src="https://www.cgmonastery.com/wp-content/uploads/2020/10/builderUI_context_02272019.pn" alt="drawing" align="center" width = 350>
+<img src="http://mrsdocs.cgmonastery.com/_images/builderUI_context_02272019.png" alt="drawing" align="center" width = 350>
 
   
 **First is the main context:**
@@ -475,15 +475,12 @@ Set the context with three options currently.
 
 ----------
 
-State Pushing
-----------------
-
-.. figure::  _static/img/builder/builderUI_cpush_02272019.png
-    :width: 350
-    :align: center
-    :figclass: align-center
+###State Pushing
+<img src="http://mrsdocs.cgmonastery.com/_images/builderUI_cpush_02272019.png" alt="drawing" align="center" width = 350>
     
 Main buttons for changing rigBlock states. Works off of what you have in context.
+
+
 
 
 
