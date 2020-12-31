@@ -441,6 +441,49 @@ Only built when a rigBlock(s) is/are selected.
 
 ----------------
 ## Push/Context
+Section for setting context settings and pushing states. It has two main parts - context and state pushing
+
+### Context
+
+Set the context with three options currently.
+
+![ContextUI](https://www.cgmonastery.com/wp-content/uploads/2020/10/builderUI_context_02272019.png)
+
+<img src="https://www.cgmonastery.com/wp-content/uploads/2020/10/builderUI_context_02272019.pn" alt="drawing" align="center" width = 350>
+
+  
+**First is the main context:**
+
+* **``self``** | just the main rigblock
+* **``below``** | From the beginning
+* **``root``** | From the top most blockParent of the current context and below
+* 🧪 **``scene``** | All blocks. Don't use this for now. IN TESTING
+
+**Begin actions with:**
+
+* **``active``** | Start with the active block
+* **``selected``** | Start with selected
+
+**Force**
+
+* **``False``** | If the block is at the current state, let it be. Except in self mode.
+* **``True``** | Force means that even in the current state, it will rebuild that state. Normally you'll want this to be False
+
+----------
+> ℹ️   | **Self mode will push force to True.** 
+----------
+
+----------
+
+State Pushing
+----------------
+
+.. figure::  _static/img/builder/builderUI_cpush_02272019.png
+    :width: 350
+    :align: center
+    :figclass: align-center
+    
+Main buttons for changing rigBlock states. Works off of what you have in context.
 
 
 
