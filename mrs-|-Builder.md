@@ -353,7 +353,7 @@ These are general dev functions I don't know where else to put yet.
 > ℹ️   | Rig Prep has mainly been replaced now by the send to mayapy functionality
 ----------
 
-Generally speaking these things are for after you've completed a rig build. For full breakdown on post processes, look at the `core concepts post on it  <https://www.cgmonastery.com/2018/12/post-processes/>`_ .
+Generally speaking these things are for after you've completed a rig build.
 
 * **``Rig Prep``** | Open a new ui to do rig cleaning functions. See `section below <#rig-prep>`_.
 * **``Gather Blocks``** | Collect our rigBlocks to a group
@@ -366,7 +366,6 @@ Generally speaking these things are for after you've completed a rig build. For 
   * **``Is Historically Interesting``** | Something we're trying out. [See Post process](https://www.cgmonastery.com/2018/12/post-processes/) .
   * **``Controllers | Verify``** | Wire pick walking (requires Maya 2018)
   * **``Controllers | Purge``** | Remove pickwalking
-
 
 * **``Puppet Mesh``** | [See Post process](https://www.cgmonastery.com/2018/12/post-processes/) .
 
@@ -505,8 +504,6 @@ You'll find every settings we want you touching broken down in sections by what 
 We don't really build in maya live anymore unless testing things. It's generally a much better workflow to prep something and send it to build rather than wait for live maya to build. That's what this ui is for. It's accessed via **``Top Menu>Advanced>Batch>To Maya Stand Alone``**
 
 This a way to toggle what post processes you want run on a build and send it off to build. You check what you want and then press build. If all is well a maya stand alone window will open and you're off to the races.
-
-For full better break down on post processes, look at the `core concepts post on it <https://www.cgmonastery.com/2018/12/post-processes/>`_.
 
 **Recommended**
 * **``Mirror Verify``** | Setup mirror wiring and functions on a puppet
