@@ -566,7 +566,22 @@ We try to keep this updated with big feature adds to see how it's changed over t
 ----------
 ## 2020
 
-### Sping/Summer
+### 2020.4
+* **New Send to Maya Py UI** | New ui for this from the old no option method
+* **Bone tagging** | added
+* **Block Editor** | added. Replacing attrMask tech
+* **Select menu** | Reworked
+* **Picker** | First pass on picker using the old tech for the build on click menu
+* **Pickwalking** | Should be on all blocks now
+* **Vis Form Mesh** | Added calls and tech
+
+### 2020.3
+* **Report** | First pass
+* **Eye** | new clam lid
+* **Face blocks** | Interactive handle sizing
+* **Proxy Module Vis** | added feature and wiring
+
+### Spring/Summer
 
 * **Maya py** | Implemented ability to build rigs via maya stand alone so as to not take control of your maya instance
 * **Prechecks** | Implemented prechecks to the batch build and menu
