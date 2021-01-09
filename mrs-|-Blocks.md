@@ -1,1411 +1,1154 @@
-**This rst doc wouldn't transfer. We'll loop back and fix**
+## General
 
---------
-
-General
-===============
-
-Profiles
------------
+### Profiles
 
 Block profiles may have their settings changed at will. Profiles are simply presets.
 
 **General notes:**
 
-* Profiles are initially loaded at creation but they should be able to be safely loaded at ``define`` state
-* Distances are stored in ``cm`` (maya's base unit)
-* Some settings are overridden by the buildProfile settings. For example some game buildProfiles will have endJoints off.
+- Profiles are initially loaded at creation but they should be able to be safely loaded at `define` state
+- Distances are stored in `cm` (maya's base unit)
+- Some settings are overridden by the buildProfile settings. For example some game buildProfiles will have endJoints off.
 
---------
+---
 
-MASTER
-===============
+## MASTER
 
 Last Updated: 04.18.2019
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/master_rig.png
-    :width: 400
-    :align: center
-    :figclass: align-center
-    
+<img src="http://mrsdocs.cgmonastery.com/_images/master_rig.png" width="400px">
 
-The root `rigBlock <coreconcepts.html#rigblocks>`_ of our system.
-Not having one works for some setups but designed to be the root parent of any other rigBlock setup
+The root [rigBlock](coreconcepts.html#rigblocks) of our system. Not having one works for some setups but designed to be the root parent of any other rigBlock setup
 
---------
+---
 
-Profiles
------------
+### Profiles
 
 None
 
---------
+---
 
-Settings
-----------
+### Settings
 
---------
+---
 
-controlOffset
-^^^^^^^^^^^^^^^
+#### controlOffset
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/ui_controlOffset.gif
-    :width: 400
-    :align: center
-    :figclass: align-right
-    
-``Float``. This is a master only setting. This is a very important setting. This is our puppet's offset value for all of it's rigBlock shapes. It is used at many points during rig creation. The main effect is how far off of the proxy surface your control shapes will cast themselves for this master block controls as well as all sub modules.
+<img src="http://mrsdocs.cgmonastery.com/_images/ui_controlOffset.gif" width="400px">
 
---------
+`Float`. This is a master only setting. This is a very important setting. This is our puppet's offset value for all of it's rigBlock shapes. It is used at many points during rig creation. The main effect is how far off of the proxy surface your control shapes will cast themselves for this master block controls as well as all sub modules.
 
-addMotionJoint
-^^^^^^^^^^^^^^^
+---
 
-``Bool``. This designates if our master will have a motion joint which is an extra root joint to move an animated skeleton around in game engine.
+#### addMotionJoint
 
---------
+`Bool`. This designates if our master will have a motion joint which is an extra root joint to move an animated skeleton around in game engine.
 
-Shared
-^^^^^^^^^
+---
 
-See `shared settings <coreconcepts.html#shared-attributes>`_
+#### Shared
 
-* numSpacePivots
+See [shared settings](coreconcepts.html#shared-attributes)
 
---------
+- numSpacePivots
 
-Define
----------
+---
 
-The Master block skips the define state by default. The proper method for scaling the master block is to use the ``baseSize`` attribute to frame the object. Then rebuild the ``form`` state.
+### Define
 
---------
+The Master block skips the define state by default. The proper method for scaling the master block is to use the `baseSize` attribute to frame the object. Then rebuild the `form` state.
 
-Form
----------
+---
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/master_template.png
-    :width: 400
-    :align: center
-    :figclass: align-center
-    
-* ``rigBlock`` [1] | The darker yellow interior curve is our master rigBlock's shape. Select it to get the dag.
+### Form
 
-* ``Bounding Box Visualization`` [2] | This represents the bounding box as our rigBlock understands it's own space
+<img src="http://mrsdocs.cgmonastery.com/_images/master_template.png" width="400px">
 
-* ``Curve Offset Visualization``  [3] | This is to see how far off of our asset control curves will be set
+- `rigBlock` [1] | The darker yellow interior curve is our master rigBlock's shape. Select it to get the dag.
+- `Bounding Box Visualization` [2] | This represents the bounding box as our rigBlock understands it's own space
+- `Curve Offset Visualization` [3] | This is to see how far off of our asset control curves will be set
 
---------
+---
 
-Prerig
----------
+### Prerig
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/master_prerig.png
-    :width: 400
-    :align: center
-    :figclass: align-center
+<img src="http://mrsdocs.cgmonastery.com/_images/master_template.png" width="400px">
 
-* ``motionJoint Helper`` [1] | Arrow pointing down. The joint would be created at the dag of this prerig helpers.
+- `motionJoint Helper` [1] | Arrow pointing down. The joint would be created at the dag of this prerig helpers.
 
-.. tip::
-   Only builds when the ``addMotionJoint`` setting is ``True``
-   
---------
+> **tip**
+>
+> Only builds when the `addMotionJoint` setting is `True`
 
-Rig
----------
+---
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/master_rig.png
-    :width: 400
-    :align: center
-    :figclass: align-center
-    
+### Rig
 
-master
-^^^^^^^^
+<img src="http://mrsdocs.cgmonastery.com/_images/master_rig.png" width="400px">
 
-The master control [1]  is the large square/rectangle with lighter offset curve and curve text of our character name
+#### master
+
+The master control [1] is the large square/rectangle with lighter offset curve and curve text of our character name
 
 **Attributes**
 
-* ``visControl`` [bool]  | visibility of the vis control
-* ``settingsControl`` [bool] | visibility of the settings control
-* ``pivot_0`` ...  [enum] | visibility for each pivot as created by the setup
-* ``space`` [enum] | dynParent space toggle (when optioned)
+- `visControl` [bool] | visibility of the vis control
+- `settingsControl` [bool] | visibility of the settings control
+- `pivot_0` ... [enum] | visibility for each pivot as created by the setup
+- `space` [enum] | dynParent space toggle (when optioned)
 
---------
+---
 
-settingsControl
-^^^^^^^^^^^^^^^^^
+#### settingsControl
 
 Gear shape [2] at the base of our master. This is where we have some settings for our puppet. We plug in more items as we add sub modules.
 
 **Attributes**
 
+- `skeleton` [enum] | off:lock:on
+- `geo` [enum] | off:lock:on
+- `proxy` [enum] | off:lock:on
 
-* ``skeleton`` [enum] | off:lock:on
-* ``geo`` [enum] | off:lock:on
-* ``proxy`` [enum] | off:lock:on
+---
 
---------
-
-visControl
-^^^^^^^^^^^^
+#### visControl
 
 Eye shape [3] at the base of our master. Not really using this much now but it's a place to plug stuff.
 
 **Attributes**
 
-* rootMotionControl [bool] | visibility for the root motion control
+- rootMotionControl [bool] | visibility for the root motion control
 
---------
+---
 
-rootMotion
-^^^^^^^^^^^
+#### rootMotion
 
 Our same down arrow [4] as before. Used to move that joint.
 
---------
+---
 
-Dag Structure
----------------
+### Dag Structure
 
 This will be more important to some of you than others. But our structure for a rigged asset begins with our master. Our master rigBlock creates a lot of nodes which you should have some understanding of in order to amend and modify your setups. All our subsequent rigBlocks will put their guts in this structure.
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/master_dagStructure.png
-    :width: 400
-    :align: center
-    :figclass: align-center
+<img src="http://mrsdocs.cgmonastery.com/_images/master_dagStructure.png" width="400px">
 
 I'll lay them out and then discuss them briefly.
 
-* ``NAME_puppetNetwork`` (network | cgmRigPuppet[LINK THIS WHEN DONE])
-* ``master`` (dag)
-    * ``rig`` (dag)
-        * ``noTransform`` (dag)
-        * ``parts`` (dag)
-        * ``worldSpaceObjects`` (dag)
-    * ``geo`` (dag
-    * ``skeleton`` (dag)
-    * ``NAME_masterGroup`` (dag)
-        * ``NAME_anim`` (dag | cgmRigMaster[LINK THIS WHEN DONE])
-    * ``control_displayLayer`` (display layer)
-    * ``main_displayLayer`` (display layer)
-    * ``all_animSet`` (objectSet)
+- `NAME_puppetNetwork` (network | cgmRigPuppet[LINK THIS WHEN DONE])
+- `master` (dag)
 
---------
+  - `rig` (dag)
 
-PuppetNetwork
-^^^^^^^^^^^^^^^^
+    - `noTransform` (dag)
+    - `parts` (dag)
+    - `worldSpaceObjects` (dag)
+
+  - `geo` (dag
+  - `skeleton` (dag)
+  - `NAME_masterGroup` (dag)
+
+    - `NAME_anim` (dag | cgmRigMaster[LINK THIS WHEN DONE])
+
+  - `control_displayLayer` (display layer)
+  - `main_displayLayer` (display layer)
+  - `all_animSet` (objectSet)
+
+---
+
+#### PuppetNetwork
 
 The puppetNetwork is a tagged mClass node of type cgmRigPuppet[LINK THIS WHEN DONE]. It is our core puppet wire source and target and has a large number of calls associated with it. We'll get more into that in the MRS Workshop on making your own module.
 
---------
+---
 
-Master
-^^^^^^^^^^^^^^^^
+#### Master
 
 The Main dag group in the outliner. This is our master null for the given puppet. We've named it "master" assuming any referencing will "tag" it such as "horse:master".
 
+---
 
---------
-
-Groups/Nulls
-^^^^^^^^^^^^^^^^
+#### Groups/Nulls
 
 Let's talk through our groups and what they're used for.
 
-* **rig** | general group for the groups below it to keep that first level of children smaller
-* **noTransform** | General noTransform group to stuff stuff when needed
-* **parts** | each sub module added will add their own structure here. So for example, adding a spine that is rigged would add a spine null here and other dags at build time.
-* **worldSpaceObjects** | collector for our dynamic parent group system to add it's dag targets to
-* **geo** | Watch group for various calls where they'll be looking for geo. This is wired to the geo off/lock/on toggle so any children will get those settings
-* **skeleton** | Null to put our bind skeleton. This is wired to the geo off/lock/on toggle so any children will get those settings
-* **masterGroup** | Our master control's master group under which our rig structure will be that will be transformed by the main control.
+- **rig** | general group for the groups below it to keep that first level of children smaller
+- **noTransform** | General noTransform group to stuff stuff when needed
+- **parts** | each sub module added will add their own structure here. So for example, adding a spine that is rigged would add a spine null here and other dags at build time.
+- **worldSpaceObjects** | collector for our dynamic parent group system to add it's dag targets to
+- **geo** | Watch group for various calls where they'll be looking for geo. This is wired to the geo off/lock/on toggle so any children will get those settings
+- **skeleton** | Null to put our bind skeleton. This is wired to the geo off/lock/on toggle so any children will get those settings
+- **masterGroup** | Our master control's master group under which our rig structure will be that will be transformed by the main control.
 
---------
+---
 
-Display Layers
-^^^^^^^^^^^^^^^^
+#### Display Layers
 
 Currently we build two display layers per asset.
 
-* ``Control`` | this should pretty much only affect controls so you can hide them on playback
-* ``Main`` | this is for the whole rig
+- `Control` | this should pretty much only affect controls so you can hide them on playback
+- `Main` | this is for the whole rig
 
---------
+---
 
-Object Sets
-^^^^^^^^^^^^^^^^
+#### Object Sets
 
 There are a number of objects sets supported by MRS. Some are created initially. Some by post processes.
 
-* **all_animSet** | Master anim set for puppet controls. Sub modules have their own sets added to this one
-* **bake_tdSet**
-* **delete_tdSet**
+- **all_animSet** | Master anim set for puppet controls. Sub modules have their own sets added to this one
+- **bake_tdSet**
+- **delete_tdSet**
 
+---
 
-----------
+## HANDLE
 
-HANDLE
-==============
+Last Updated: 04.18.2019<br>
+<img src="http://mrsdocs.cgmonastery.com/_images/handle_profiles.png" width="400px" alt="HANDLE | rigBlock for simple points of articulation">
 
-Last Updated: 04.18.2019
+---
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/handle_profiles.png
-    :width: 500
-    :align: center
-    :figclass: align-center
-
-    HANDLE | rigBlock for simple points of articulation
-
---------
-
-Profiles
------------
+### Profiles
 
 Block profiles may have their settings changed at will. These are simply presets.
 
 **General notes:**
 
-* Profiles are initially loaded at creation but they should be able to be safely loaded at ``define`` state
-* Distances are stored in ``cm`` (maya's base unit)
-* Some settings are overridden by the buildProfile settings. For example some game buildProfiles will have endJoints off.
+- Profiles are initially loaded at creation but they should be able to be safely loaded at `define` state
+- Distances are stored in `cm` (maya's base unit)
+- Some settings are overridden by the buildProfile settings. For example some game buildProfiles will have endJoints off.
 
---------
+---
 
-Cube
-^^^^^
+#### Cube
 
-* ``basicShape`` | cube 
-* ``proxyShape`` | cube
+- `basicShape` | cube
+- `proxyShape` | cube
 
+---
 
---------
+#### Sphere
 
-Sphere
-^^^^^^^^^
+- `basicShape` | sphere
+- `proxyShape` | sphere
 
-* ``basicShape`` | sphere
-* ``proxyShape`` | sphere
+---
 
---------
+#### Cone
 
-Cone
-^^^^^^^^^
+- `basicShape` | pyramid
+- `proxyShape` | cube
 
-* ``basicShape`` | pyramid
-* ``proxyShape`` | cube
+---
 
+#### shapers4
 
---------
+- `proxyShape` | shapers
+- `loftShape` | square
+- `numShapers` | 4
+- `numSubShapers` | 0
+- `shapersAim` | toEnd
+- `loftSetup` | default
 
-shapers4
-^^^^^^^^^
+---
 
-* ``proxyShape`` | shapers
-* ``loftShape`` | square
-* ``numShapers`` | 4
-* ``numSubShapers`` | 0
-* ``shapersAim`` | toEnd
-* ``loftSetup`` | default
+#### shaperList
 
---------
+- `proxyShape` | shapers
+- `loftShape` | square
+- `numShapers` | 4
+- `numSubShapers` | 0
+- `shapersAim` | toEnd
+- `loftSetup` | shaperList
+- `loftList` | ['circle','square','wideDown','wideUp']
 
-shaperList
-^^^^^^^^^^^
+---
 
-* ``proxyShape`` | shapers
-* ``loftShape`` | square
-* ``numShapers`` | 4
-* ``numSubShapers`` | 0
-* ``shapersAim`` | toEnd
-* ``loftSetup`` | shaperList
-* ``loftList`` | ['circle','square','wideDown','wideUp']
+#### snapPoint
 
---------
-
-snapPoint
-^^^^^^^^^^
 Snap points are special handles for prop joints for game work.
 
-.. note:: After you build, this control's visiblity on the parent module's setting control. So if you add a snap point to the wrist you'll find an attribute on the arm's setting
+> **note**
+>
+> After you build, this control's visiblity on the parent module's setting control. So if you add a snap point to the wrist you'll find an attribute on the arm's setting
 
+---
 
---------
-
-Settings
------------
+### Settings
 
 Almost always located on our rigBlock dag
 
-rotPivotPlace
-^^^^^^^^^^^^^^^
+#### rotPivotPlace
 
-``enum`` | Where we want the rot pivot to generate from
+`enum` | Where we want the rot pivot to generate from
 
-* ``handle`` 
-* ``jointHelper`` 
-* ``cog`` 
+- `handle`
+- `jointHelper`
+- `cog`
 
---------
+---
 
-Special Calls
----------------
+### Special Calls
 
-proxyGeo_getGroup
-^^^^^^^^^^^^^^^^^^^
+#### proxyGeo_getGroup
 
 Makes sure we have a geo group. Can select it.
 
-
-proxyGeo_add
-^^^^^^^^^^^^^^
+#### proxyGeo_add
 
 Add proxy geo to the setup by duplication so as to leave the original in tact. Wiring it as needed.
 
+#### proxyGeo_replace
 
-proxyGeo_replace
-^^^^^^^^^^^^^^^^^
+Add proxy geo to the setup by duplication so as to leave the original in tact. Wiring it as needed. Remove what's there. What is removed will be parented to world and tagged with `_REMOVED`
 
-Add proxy geo to the setup by duplication so as to leave the original in tact. Wiring it as needed. Remove what's there. What is removed will be parented to world and tagged with ``_REMOVED``
+---
 
---------
-
-UI
----------
+### UI
 
 Has right click menu via mrsBuilder.
 
-* ``Report Group`` | Print the name of the group
-* ``Add Selected`` | Add selected geo to the proxy geo setup
-* ``Replace with Selected`` | Replace existing geo with selected
-* ``Remove Selected`` | Remove the selected
-* ``Select Group`` | Select the geo group
+- `Report Group` | Print the name of the group
+- `Add Selected` | Add selected geo to the proxy geo setup
+- `Replace with Selected` | Replace existing geo with selected
+- `Remove Selected` | Remove the selected
+- `Select Group` | Select the geo group
 
---------
+---
 
-Define
----------
+### Define
 
-Shared attributes
-^^^^^^^^^^^^^^^^^
+#### Shared attributes
 
-* `attachPoint <coreconcepts.html#attachpoint>`_
+- [attachPoint](coreconcepts.html#attachpoint)
 
---------
+---
 
-shapeDirection
-^^^^^^^^^^^^^^^^^
+#### shapeDirection
 
-``enum`` | Sets the initial cast direction of our block 
+`enum` | Sets the initial cast direction of our block
 
---------
+---
 
-Shapes
-^^^^^^^^^^^^^^^
+#### Shapes
 
 **What are we looking for at this state?**
 
-* Do you see a rigBlock handle for it? All good
+- Do you see a rigBlock handle for it? All good
 
+---
 
---------
+### Form
 
-Form
----------
+<img src="http://mrsdocs.cgmonastery.com/_images/handle_template.png" width="500px">
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/handle_template.png
-    :width: 500
-    :align: center
-    :figclass: align-center
+---
 
---------
+#### Shapes
 
-Shapes
-^^^^^^^^^^^^^^^
-
-Control Shape
-""""""""""""""
+##### Control Shape
 
 In our case here it's the yellow cube. You can change that option but you'll need to retemplate to see it
 
-ProxyShape
-""""""""""""""
+##### ProxyShape
 
 The geo cube is the proxy shape. You can change that option as well.
 
-Attributes
-""""""""""""""
+##### Attributes
 
 On the rig block you'll find a proxy enum attr that will let you unlock the geo to manipulate it.
 
---------
+---
 
-What are we looking for at this state?
-""""""""""""""""""""""""""""""""""""""""
+##### What are we looking for at this state?
 
-* **Shape** | You want your template to generally match the look you're going for. If you're not working from a mesh and just an image plane really pay attention to your various angles.
+- **Shape** | You want your template to generally match the look you're going for. If you're not working from a mesh and just an image plane really pay attention to your various angles.
 
---------
+---
 
-Shared attributes
-^^^^^^^^^^^^^^^^^^^^
+#### Shared attributes
 
-* `addCog <coreconcepts.html#addcog>`_
-* `attachPoint <coreconcepts.html#attachpoint>`_
-* `baseSize <coreconcepts.html#basesize>`_
-* `loftSides <coreconcepts.html#loftsides>`_
-* `loftSplit <coreconcepts.html#loftsplit>`_
-* `loftShape <coreconcepts.html#loftShape>`_
-* `loftDegree <coreconcepts.html#loftdegree>`_
+- [addCog](coreconcepts.html#addcog)
+- [attachPoint](coreconcepts.html#attachpoint)
+- [baseSize](coreconcepts.html#basesize)
+- [loftSides](coreconcepts.html#loftsides)
+- [loftSplit](coreconcepts.html#loftsplit)
+- [loftShape](coreconcepts.html#loftShape)
+- [loftDegree](coreconcepts.html#loftdegree)
 
---------
+---
 
-basicShape
-^^^^^^^^^^^^
+#### basicShape
 
-``enum`` | Kind of loft shape you want for the control. 
+`enum` | Kind of loft shape you want for the control.
 
-``circle:square:pyramid:semiSphere:sphere:cube``
+`circle:square:pyramid:semiSphere:sphere:cube`
 
---------
+---
 
-proxyShape
-^^^^^^^^^^^^
+#### proxyShape
 
-``enum`` | Kind of loft shape you want for the proxy geo.
+`enum` | Kind of loft shape you want for the proxy geo.
 
-``cube:sphere:cylinder:cone:torus:shapers``
+`cube:sphere:cylinder:cone:torus:shapers`
 
 Shapers option give you our template setup to shape.
 
+---
 
---------
+#### shapeDirection
 
-shapeDirection
-^^^^^^^^^^^^^^^
+`enum` | Which direction you want your basic and proxy shapes facing relative to your rigBlock dag
 
-``enum`` | Which direction you want your basic and proxy shapes facing relative to your rigBlock dag
+---
 
---------
+#### addScalePivot
 
-addScalePivot
-^^^^^^^^^^^^^^^
+`bool` | NOT IMPLEMENTED
 
-``bool`` | NOT IMPLEMENTED
+---
 
---------
+#### loftSetup
 
-loftSetup
-^^^^^^^^^^^^
+`enum` | default:loftList
 
-``enum`` | default:loftList
+- `default` | Single loft shape for each handle
+- `loftList` | Specify each handle's loftShape via the loftList enum datList
 
-* ``default`` | Single loft shape for each handle
-* ``loftList`` | Specify each handle's loftShape via the loftList enum datList
+---
 
---------
+#### loftList
 
-loftList
-^^^^^^^^^^^^
+<img src="http://mrsdocs.cgmonastery.com/_images/loftList_01.png" width="200px">
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/loftList_01.png
-    :width: 200
-    :align: center
-    :figclass: align-right
-    
-    loftList example
+`enum datList` | Special datList verified at template state or loaded from initial profile
 
-``enum datList`` | Special datList verified at template state or loaded from initial profile
+---
 
---------
+#### shapersAim
 
-shapersAim
-^^^^^^^^^^^^
+`enum` | toEnd:chain
 
-``enum`` | toEnd:chain
+- `toEnd` | Each handle aims to the end
+- `chain` | Each handle aims to the next handle
 
-* ``toEnd`` |  Each handle aims to the end
-* ``chain``  | Each handle aims to the next handle
+---
 
---------
+### Prerig
 
-Prerig
----------
-
-.. figure::  http://mrsdocs.cgmonastery.com/_images/handle_prerig.png
-    :width: 500
-    :align: center
-    :figclass: align-center
-    
+<img src="http://mrsdocs.cgmonastery.com/_images/handle_prerig.png" width="500px">
 
 **What are we looking for at this state?**
 
-* **Joint Handle** | Place and orient the joint helper [1] where you want it
-* **Pivot Helper** | OPTIONAL. When you have an addPivot setup you'll get this. You can use the main [2] to move them all and each pivot handle[3] to precisely place the points of banking
+- **Joint Handle** | Place and orient the joint helper [1] where you want it
+- **Pivot Helper** | OPTIONAL. When you have an addPivot setup you'll get this. You can use the main [2] to move them all and each pivot handle[3] to precisely place the points of banking
 
---------
+---
 
-Skeleton
----------
+### Skeleton
 
 **What are we looking for at this state?**
 
-* **Joint orient** | make sure they look like we expect
-* **Joint parent** | make sure the root of your chain is going where you expect. When we get to the head for example, we wouldn't want that root of our neck to go to the pelvis unless we had a pretty atypical design.
+- **Joint orient** | make sure they look like we expect
+- **Joint parent** | make sure the root of your chain is going where you expect. When we get to the head for example, we wouldn't want that root of our neck to go to the pelvis unless we had a pretty atypical design.
 
---------
+---
 
-hasJoint
-^^^^^^^^^
+#### hasJoint
 
-``bool`` | Do you want a joint
+`bool` | Do you want a joint
 
---------
+---
 
-Rig
----------
+### Rig
 
-addAim
-^^^^^^^^
+#### addAim
 
-``bool`` | Setup aim similar to the head setup
+`bool` | Setup aim similar to the head setup
 
---------
+---
 
-rotPivotPlace
-^^^^^^^^^^^^^^^
+#### rotPivotPlace
 
-``enum`` | Define where you want the rotate pivot placement for your rig control.
+`enum` | Define where you want the rotate pivot placement for your rig control.
 
---------
+---
 
-Post
----------
+### Post
 
-Shared
-^^^^^^^^
+#### Shared
 
-* `proxyDirect <coreconcepts.html#proxydirect>`_
-* `proxyGeoRoot <coreconcepts.html#proxygeoroot>`_
+- [proxyDirect](coreconcepts.html#proxydirect)
+- [proxyGeoRoot](coreconcepts.html#proxygeoroot)
 
---------
+---
 
-Change Log
-------------
+### Change Log
 
-2019
-^^^^^^
+#### 2019
 
-February
-""""""""""
-* Documentation - UI, Special Calls
-* Added loft setup to shape a handle item.
-* Amended proxy mesh setup with this new option
-* Added loftList setup. First block to receive
-* Added ability to add custom geo
-* UI for geo adding | add/replace/remove
+##### February
 
---------
+- Documentation - UI, Special Calls
+- Added loft setup to shape a handle item.
+- Amended proxy mesh setup with this new option
+- Added loftList setup. First block to receive
+- Added ability to add custom geo
+- UI for geo adding | add/replace/remove
 
-January
-""""""""""
-* Docs | Initial pass
-* Retool | Bringing this original prototype rigBlock up to snuff
-    * Added rigBlock handle
-    * Added new necessary dicts/attributes
-    * Initial testing
-    
-    
--------
+---
 
-LIMB
-===============
+##### January
+
+- Docs | Initial pass
+- Retool | Bringing this original prototype rigBlock up to snuff
+  - Added rigBlock handle
+  - Added new necessary dicts/attributes
+  - Initial testing
+
+---
+
+## LIMB
 
 Last Updated: 05.16.2019
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/limb_profiles.png
-    :width: 500
-    :align: center
-    :figclass: align-center
+<img src="http://mrsdocs.cgmonastery.com/_images/limb_profiles.png" width="500px">
 
-    LIMB | rigBlock targeted for hinged rig portions
+---
 
-
---------
-
-Profiles
------------
+### Profiles
 
 Block profiles may have their settings changed at will. These are simply presets.
 
 **General notes:**
 
-* Profiles are initially loaded at creation but they should be able to be safely loaded at ``define`` state
-* Distances are stored in ``cm`` (maya's base unit)
-* Some settings are overridden by the buildProfile settings. For example some game buildProfiles will have endJoints off.
+- Profiles are initially loaded at creation but they should be able to be safely loaded at `define` state
+- Distances are stored in `cm` (maya's base unit)
+- Some settings are overridden by the buildProfile settings. For example some game buildProfiles will have endJoints off.
 
---------
+---
 
-arm
-^^^^^^^
+#### arm
 
+#### finger
 
-finger
-^^^^^^^
+#### thumb
 
+#### leg crab
 
-thumb
-^^^^^^^
+#### leg plantigrade rear
 
+#### leg digitgrade front
 
-leg crab
-^^^^^^^^^^^^^^^^^^
+#### leg digitgrade rear
 
+#### leg ungulate front
 
-leg plantigrade rear
-^^^^^^^^^^^^^^^^^^^^^^
+#### leg ungulate rear
 
+#### leg unigrade
 
-leg digitgrade front
-^^^^^^^^^^^^^^^^^^^^^^
+#### nub
 
+### Define
 
-leg digitgrade rear
-^^^^^^^^^^^^^^^^^^^^^^
+<img src="http://mrsdocs.cgmonastery.com/_images/limb_define_02282019.png" width="200px">
 
+#### Shapes
 
-leg ungulate front
-^^^^^^^^^^^^^^^^^^^^^^
+The locator form shape `[1]`. Select it to get the dag.
 
-
-leg ungulate rear
-^^^^^^^^^^^^^^^^^^^^^^
-
-
-leg unigrade
-^^^^^^^^^^^^^^
-
-
-nub
-^^^^^^^
-
-
-Define
-----------
-
-.. figure::  http://mrsdocs.cgmonastery.com/_images/limb_define_02282019.png
-    :width: 200
-    :align: center
-    :figclass: align-right
-
-Shapes
-^^^^^^^^^
-
-The locator form shape ``[1]``. Select it to get the dag.
-
-**End Define Handle** ``[2]`` | Defines the end point of our block. You can scale this and the bounding box scale visualization which change shape.
+**End Define Handle** `[2]` | Defines the end point of our block. You can scale this and the bounding box scale visualization which change shape.
 
 **Attributes**
 
-* length
-* width
-* height
+- length
+- width
+- height
 
-**RP Define Handle** ``[3]``  | Defines the rp vector for the block. This controls the rp Plane [6] visualization helper
+**RP Define Handle** `[3]` | Defines the rp vector for the block. This controls the rp Plane [6] visualization helper
 
-**Up Define Handle** ``[4]``  | Defines up for our aim to the end.
+**Up Define Handle** `[4]` | Defines up for our aim to the end.
 
-**Lever Define Handle** ``[5]``  | Defines where the lever base position will be and the up vector for that setup. The up arrow helper on this control matters. If you form builds funky, check this.
+**Lever Define Handle** `[5]` | Defines where the lever base position will be and the up vector for that setup. The up arrow helper on this control matters. If you form builds funky, check this.
 
-**Bounding Box Visualization** ``[7]``  | bounding box representation of the baseSize
+**Bounding Box Visualization** `[7]` | bounding box representation of the baseSize
 
---------
+---
 
-Settings
-^^^^^^^^^^^^^^
+#### Settings
 
-* `attachPoint <coreconcepts.html#attachpoint>`_
-* `baseAim <coreconcepts.html#baseaim>`_
-* `baseSize <coreconcepts.html#basesize>`_
-* `visMeasure <coreconcepts.html#vismeasure>`_
+- [attachPoint](coreconcepts.html#attachpoint)
+- [baseAim](coreconcepts.html#baseaim)
+- [baseSize](coreconcepts.html#basesize)
+- [visMeasure](coreconcepts.html#vismeasure)
 
---------
+---
 
-Form
-----------
+### Form
 
-When we form rigBlocks. Sometimes they have very different looks.How you decide you want your shaping control dictates what you do. As we talked about with `SEGMENT<#segment>`_ ).
+When we form rigBlocks. Sometimes they have very different looks.How you decide you want your shaping control dictates what you do. As we talked about with [SEGMENT](#segment) ).
 
 See guide shape helpers for a breakdown on what the specific handles do.
 
 There are a number of settings that affect our form.
 
---------
+---
 
-Settings
-^^^^^^^^^^^^^^
+#### Settings
 
-* `addCog <coreconcepts.html#addcog>`_
-* `attachPoint <coreconcepts.html#attachpoint>`_
-* `baseAim <coreconcepts.html#baseaim>`_
-* `baseAim <coreconcepts.html#baseaim>`_
-* `buildEnd <coreconcepts.html#buildend>`_
-* `ikBase <coreconcepts.html#ikbase>`_
-* `ikEnd <coreconcepts.html#ikend>`_
-* `ikOrientToWOrld <coreconcepts.html#ikorienttoworld>`_
-* `ikSetup <coreconcepts.html#iksetup>`_
-* `loftDegree <coreconcepts.html#loftdegree>`_
-* `loftShape <coreconcepts.html#loftshape>`_
-* `loftShapeStart/End <coreconcepts.html#loftshapestart-end>`_
-* `loftSides <coreconcepts.html#loftsides>`_
-* `loftSplit <coreconcepts.html#loftsplit>`_
-* `loftSetup <coreconcepts.html#loftsetup>`_
-* `numControls <coreconcepts.html#numcontrols>`_
-* `numJoints <coreconcepts.html#numjoints>`_
-* `numShapers <coreconcepts.html#numshapers>`_
-* `numSpacePivots <coreconcepts.html#numspacepivots>`_
-* `numSubShapers <coreconcepts.html#numsubshapers>`_
-* `proxyDirect <coreconcepts.html#proxydirect>`_
-* `proxyShape <coreconcepts.html#proxyshape>`_
-* `ribbonAim <coreconcepts.html#ribbonaim>`_
-* `ribbonConnectBy <coreconcepts.html#ribbonconnectby>`_
-* `ribbonParam <coreconcepts.html#ribbonparam>`_
-* `scaleSetup <coreconcepts.html#scalesetup>`_
-* `settingsDirection <coreconcepts.html#settingsdirection>`_
-* `settingsPlace <coreconcepts.html#settingsplace>`_
-* `spaceSwitch_direct <coreconcepts.html#spaceswitch_direct>`_
-* `squash <coreconcepts.html#squash>`_
-* `squashExtraControl <coreconcepts.html#squashextracontrol>`_
-* `squashFactorMax <coreconcepts.html#squashfactormax>`_
-* `squashFactorMin <coreconcepts.html#squashfactormin>`_
-* `squashMeasure <coreconcepts.html#squashmeasure>`_
-* `visMeasure <coreconcepts.html#vismeasure>`_
+- [addCog](coreconcepts.html#addcog)
+- [attachPoint](coreconcepts.html#attachpoint)
+- [baseAim](coreconcepts.html#baseaim)
+- [baseAim](coreconcepts.html#baseaim)
+- [buildEnd](coreconcepts.html#buildend)
+- [ikBase](coreconcepts.html#ikbase)
+- [ikEnd](coreconcepts.html#ikend)
+- [ikOrientToWOrld](coreconcepts.html#ikorienttoworld)
+- [ikSetup](coreconcepts.html#iksetup)
+- [loftDegree](coreconcepts.html#loftdegree)
+- [loftShape](coreconcepts.html#loftshape)
+- [loftShapeStart/End](coreconcepts.html#loftshapestart-end)
+- [loftSides](coreconcepts.html#loftsides)
+- [loftSplit](coreconcepts.html#loftsplit)
+- [loftSetup](coreconcepts.html#loftsetup)
+- [numControls](coreconcepts.html#numcontrols)
+- [numJoints](coreconcepts.html#numjoints)
+- [numShapers](coreconcepts.html#numshapers)
+- [numSpacePivots](coreconcepts.html#numspacepivots)
+- [numSubShapers](coreconcepts.html#numsubshapers)
+- [proxyDirect](coreconcepts.html#proxydirect)
+- [proxyShape](coreconcepts.html#proxyshape)
+- [ribbonAim](coreconcepts.html#ribbonaim)
+- [ribbonConnectBy](coreconcepts.html#ribbonconnectby)
+- [ribbonParam](coreconcepts.html#ribbonparam)
+- [scaleSetup](coreconcepts.html#scalesetup)
+- [settingsDirection](coreconcepts.html#settingsdirection)
+- [settingsPlace](coreconcepts.html#settingsplace)
+- [spaceSwitch_direct](coreconcepts.html#spaceswitch_direct)
+- [squash](coreconcepts.html#squash)
+- [squashExtraControl](coreconcepts.html#squashextracontrol)
+- [squashFactorMax](coreconcepts.html#squashfactormax)
+- [squashFactorMin](coreconcepts.html#squashfactormin)
+- [squashMeasure](coreconcepts.html#squashmeasure)
+- [visMeasure](coreconcepts.html#vismeasure)
 
---------
+---
 
-buildLeverBase
-^^^^^^^^^^^^^^^^
+#### buildLeverBase
 
-``enum`` | The lever is what we call our base hinge setup with a clavicle for the first joint of a finger for example.
+`enum` | The lever is what we call our base hinge setup with a clavicle for the first joint of a finger for example.
 
-* dag | Turn on for structure to be created
-* joint | If you want a joint there
+- dag | Turn on for structure to be created
+- joint | If you want a joint there
 
 The lever loft mesh will be extended when on.
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/limb_leverOnOff.gif
-    :width: 300
-    :align: center
-    :figclass: align-right
+<img src="http://mrsdocs.cgmonastery.com/_images/limb_leverOnOff.gif" width="300px">
 
---------
+---
 
-buildBall
-^^^^^^^^^^^^^^^^
+#### buildBall
 
-``enum`` | Whether to add the ball. Adds a handle to our count.
+`enum` | Whether to add the ball. Adds a handle to our count.
 
---------
+---
 
-buildToe
-^^^^^^^^^^^^^^^^
+#### buildToe
 
-``enum`` | Whether you want a toe or not.  Adds a handle to our count.
+`enum` | Whether you want a toe or not. Adds a handle to our count.
 
---------
+---
 
-Form Loft Mesh
-^^^^^^^^^^^^^^^^
+#### Form Loft Mesh
 
 This surface is imporant. It is used for proxy mesh creation and control curve casting. You can affect its shape via the loft handles and the settings to some degree.
 
---------
+---
 
-Prerig
---------
+### Prerig
 
-See `guide shape helpers <coreconcepts.html#form>`_ for a breakdown on what the specific handles do.
+See [guide shape helpers](coreconcepts.html#form) for a breakdown on what the specific handles do.
 
+#### Workflow
 
-Workflow
-^^^^^^^^^
+1.  Place the prehandles at the points of articulation you want.
+2.  Use builder tools:
 
-#. Place the prehandles at the points of articulation you want.
-#. Use builder tools:
+    > 1.  `Visualize | Rp Pos` - See where the system things your knee or elbow are. If they're wrong check your rp vector handle.
+    > 2.  `Snap to RP` - Ensure the handle chain is on the same [rotate plane](coreconcepts.html#rotateplane)
 
-    #. ``Visualize | Rp Pos`` - See where the system things your knee or elbow are. If they're wrong check your rp vector handle.
-    #. ``Snap to RP`` - Ensure the handle chain is on the same `rotate plane <coreconcepts.html#rotateplane>`_
+---
 
+### Skeleton
 
---------
+#### numRoll
 
-Skeleton
---------
+`int` | A main value for how many roll joints per segment of joints.
 
-numRoll
-^^^^^^^^^
+---
 
-``int``  | A main value for how many roll joints per segment of joints.
+#### rollCount
 
---------
+`int/datList` | A datList chain of attributes to set the roll count per segment of our LIMB. Currently set during the template state call.
 
-rollCount
-^^^^^^^^^^^
+---
 
-``int/datList``  | A datList chain of attributes to set the roll count per segment of our LIMB. Currently set during the template state call.
+### Rig
 
+- [ikBase](coreconcepts.html#ikbase)
+- [ikEnd](coreconcepts.html#ikend)
+- [ikOrientToWOrld](coreconcepts.html#ikorienttoworld)
+- [ikSetup](coreconcepts.html#iksetup)
+- [proxyDirect](coreconcepts.html#proxydirect)
+- [proxyShape](coreconcepts.html#proxyshape)
+- [ribbonAim](coreconcepts.html#ribbonaim)
+- [ribbonConnectBy](coreconcepts.html#ribbonconnectby)
+- [ribbonParam](coreconcepts.html#ribbonparam)
+- [scaleSetup](coreconcepts.html#scalesetup)
+- [settingsDirection](coreconcepts.html#settingsdirection)
+- [settingsPlace](coreconcepts.html#settingsplace)
+- [spaceSwitch_direct](coreconcepts.html#spaceswitch_direct)
+- [squash](coreconcepts.html#squash)
+- [squashExtraControl](coreconcepts.html#squashextracontrol)
+- [squashFactorMax](coreconcepts.html#squashfactormax)
+- [squashFactorMin](coreconcepts.html#squashfactormin)
+- [squashMeasure](coreconcepts.html#squashmeasure)
 
---------
+---
 
-Rig
---------
+#### segmentMidIKControl
 
-* `ikBase <coreconcepts.html#ikbase>`_
-* `ikEnd <coreconcepts.html#ikend>`_
-* `ikOrientToWOrld <coreconcepts.html#ikorienttoworld>`_
-* `ikSetup <coreconcepts.html#iksetup>`_
-* `proxyDirect <coreconcepts.html#proxydirect>`_
-* `proxyShape <coreconcepts.html#proxyshape>`_
-* `ribbonAim <coreconcepts.html#ribbonaim>`_
-* `ribbonConnectBy <coreconcepts.html#ribbonconnectby>`_
-* `ribbonParam <coreconcepts.html#ribbonparam>`_
-* `scaleSetup <coreconcepts.html#scalesetup>`_
-* `settingsDirection <coreconcepts.html#settingsdirection>`_
-* `settingsPlace <coreconcepts.html#settingsplace>`_
-* `spaceSwitch_direct <coreconcepts.html#spaceswitch_direct>`_
-* `squash <coreconcepts.html#squash>`_
-* `squashExtraControl <coreconcepts.html#squashextracontrol>`_
-* `squashFactorMax <coreconcepts.html#squashfactormax>`_
-* `squashFactorMin <coreconcepts.html#squashfactormin>`_
-* `squashMeasure <coreconcepts.html#squashmeasure>`_
+`bool` | This to setup an extra midIK control on the segment from one point of articulation to the other when you have roll joints.
 
---------
+---
 
-segmentMidIKControl
-^^^^^^^^^^^^^^^^^^^^^
+#### ikEnd
 
-``bool`` | This to setup an extra midIK control on the segment from one point of articulation to the other when you have roll joints.
+`enum` | This makes it so the ball is setup as a reverse hinge to the ankle. It'll make more sense as we get into the material
 
---------
+---
 
-ikEnd
-^^^^^^^^
+#### ikRPAim
 
-``enum`` | This makes it so the ball is setup as a reverse hinge to the ankle. It'll make more sense as we get into the material
+`enum` | This controls how our rp setup follows our chain. Note you can always change the space of the rp handle. This affects our main space driver.
 
---------
+default | Uses an up vector for the aim free | Vectorless aim following. We use this on the arm as we don't want the elbow to follow the wrist around as much as the knee generally.
 
-ikRPAim
-^^^^^^^^
+#### buildLeverEnd
 
-``enum`` | This controls how our rp setup follows our chain. Note you can always change the space of the rp handle. This affects our main space driver.
+<img src="http://mrsdocs.cgmonastery.com/_images/limb_hasQuad.gif" width="300px">
 
-default | Uses an up vector for the aim
-free | Vectorless aim following. We use this on the arm as we don't want the elbow to follow the wrist around as much as the knee generally.
+`bool` | This makes it so the last section is setup as a reverse hinge to the ankle. We use this on our quad setups.
 
-buildLeverEnd
-^^^^^^^^^^^^^^^
+---
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/limb_hasQuad.gif
-    :width: 300
-    :align: center
-    :figclass: align-right
-    
-    leg digigrade rear
+#### mainAxis
 
-``bool`` | This makes it so the last section is setup as a reverse hinge to the ankle. We use this on our quad setups.
+`enum` | This helps us counter flipping as it lets us figure out the twist axis by specifying the main. For example the main axis on a leg is out because it folds over the knee. Our arms because we usually orient them to be y going up through the shoulder would be up setup because that is the main axis of rotation to collapse the plane.
 
---------
+out | up |
 
-mainAxis
-^^^^^^^^^^
+---
 
-``enum`` | This helps us counter flipping as it lets us figure out the twist axis by specifying the main. For example the main axis on a leg is out because it folds over the knee. Our arms because we usually orient them to be y going up through the shoulder would be up setup because that is the main axis of rotation to collapse the plane.
-
-out |
-up |
-
---------
-
-Controls
-^^^^^^^^^^
+#### Controls
 
 The kinds of controls you see will depend on your rig options for the rigBlock. In our case we start with something like this.
 
---------
+---
 
-Settings
-""""""""
+##### Settings
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/leg_controls_01.png
-    :width: 300
-    :align: center
-    :figclass: align-right
-    
-    leg digigrade rear
-    
-The settings ``[1]``  we've talked about on the spine. The gear is our standard settings shape when no cog is present
+<img src="http://mrsdocs.cgmonastery.com/_images/leg_controls_01.png" width="300px">
 
-.. note:: Many of these attributes would not be on this control should we have a separate settings control
+The settings `[1]` we've talked about on the spine. The gear is our standard settings shape when no cog is present
 
---------
+> **note**
+>
+> Many of these attributes would not be on this control should we have a separate settings control
+
+---
 
 **Attributes**
 
-* **FKIK** | ``float`` |  Blend between fk/ik mode. It controls that blend as well as the visibility of those controls.
-* visSub | ``bool`` | Whether or not the subcontrols of this rig section are visible. In our case, we only have one. If we had used more joints than controls, we'd have more of these.
-* **visRoot** | ``bool`` | Toggle visibility of the root control for the se
-* **visDirect** | ``bool`` | Whether or not the per joint controls of this rig section are visible. By default they are cube curves. When the build option of proxyDirect is checked. The proxy mesh replaces those curves.
-* **blendParam** | ``float`` | Determines how the joints follow the ribbon surface. Floating evenly or fixed to their attach point
+- **FKIK** | `float` | Blend between fk/ik mode. It controls that blend as well as the visibility of those controls.
+- visSub | `bool` | Whether or not the subcontrols of this rig section are visible. In our case, we only have one. If we had used more joints than controls, we'd have more of these.
+- **visRoot** | `bool` | Toggle visibility of the root control for the se
+- **visDirect** | `bool` | Whether or not the per joint controls of this rig section are visible. By default they are cube curves. When the build option of proxyDirect is checked. The proxy mesh replaces those curves.
+- **blendParam** | `float` | Determines how the joints follow the ribbon surface. Floating evenly or fixed to their attach point
 
---------
+---
 
-IK End
-"""""""""""
-Our main IK control ``[2-bottom]``. The options and setup for our limb IK can be very different based on rigging options.
+##### IK End
 
---------
+Our main IK control `[2-bottom]`. The options and setup for our limb IK can be very different based on rigging options.
+
+---
 
 **Attributes**
 
-* **axisAim/Up** | ``enum`` |  Settings for our aiming system. If you use raycast aiming or other systems these settings will be used per control. If no settings are found, the global defaults will be used.
-* **pivot_0/pivot_1...** | ``enum`` |  Same as discussed for master.
-* **autoStretch** | ``enum`` |  Stretch on our rp chain
-* **lockMid** | ``enum`` |  lock the mid to the rp handle
-* **spinMid** | ``enum`` |  twist the plane which guides the base follow for the rp handle
-* **extendIK** | ``enum`` |  When we have endLever on we get this attribute which controls how our ballRotation control orients
-* **space** | ``enum`` | Setup by the dynParent System. orientTo would denote a point/Orient setup with orientTo setting the orient target and follow the position target
+- **axisAim/Up** | `enum` | Settings for our aiming system. If you use raycast aiming or other systems these settings will be used per control. If no settings are found, the global defaults will be used.
+- **pivot_0/pivot_1...** | `enum` | Same as discussed for master.
+- **autoStretch** | `enum` | Stretch on our rp chain
+- **lockMid** | `enum` | lock the mid to the rp handle
+- **spinMid** | `enum` | twist the plane which guides the base follow for the rp handle
+- **extendIK** | `enum` | When we have endLever on we get this attribute which controls how our ballRotation control orients
+- **space** | `enum` | Setup by the dynParent System. orientTo would denote a point/Orient setup with orientTo setting the orient target and follow the position target
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/limb_footNoToe.gif
-    :width: 300
-    :align: center
-    :figclass: align-right
-    
-    Attribute foot setup
-    
+<img src="http://mrsdocs.cgmonastery.com/_images/limb_footNoToe.gif" width="300px">
+
 **Pivot Attributes** - when we have a pivot helper we get extra options
 
-* **roll** | ``float`` |  front to back edge
-* **centerBank** | ``float`` |  ...
-* **centerRoll** | ``float`` |  ...
-* **spinFront** | ``float`` |  ...
-* **spinOuter** | ``float`` |  ...
-* **spinInner** | ``float`` |  ...
-* **spinBall** | ``float`` |  ...
-* **spinBack** | ``float`` |  ...
-* **bank** | ``float`` |  Side to side edge
+- **roll** | `float` | front to back edge
+- **centerBank** | `float` | ...
+- **centerRoll** | `float` | ...
+- **spinFront** | `float` | ...
+- **spinOuter** | `float` | ...
+- **spinInner** | `float` | ...
+- **spinBall** | `float` | ...
+- **spinBack** | `float` | ...
+- **bank** | `float` | Side to side edge
 
+---
 
---------
+##### IK Base
 
-IK Base
-"""""""""""
-This control IK Base ``[2-top]`` is for the start of the ik chain
-
-**Attributes**
-
-* **axisAim/Up** | ``enum`` |  Settings for our aiming system. If you use raycast aiming or other systems these settings will be used per control. If no settings are found, the global defaults will be used.
-* **orientTo** | ``enum`` | Setup by the dynParent System. orientTo would denote a point/Orient setup with orientTo setting the orient target and follow the position target
-* **follow** | ``enum`` | ...
-
---------
-
-RP Control
-"""""""""""
-
-This rp control ``[3]`` controls our poleVector for our rp plane
+This control IK Base `[2-top]` is for the start of the ik chain
 
 **Attributes**
 
-* **axisAim/Up** | ``enum`` |  Settings for our aiming system. If you use raycast aiming or other systems these settings will be used per control. If no settings are found, the global defaults will be used.
-* **pivot_0/pivot_1...** | ``enum`` |  Same as discussed for master.
-* **follow** | ``enum`` | Setup by the dynParent System. Only follow would denote a point only setup
+- **axisAim/Up** | `enum` | Settings for our aiming system. If you use raycast aiming or other systems these settings will be used per control. If no settings are found, the global defaults will be used.
+- **orientTo** | `enum` | Setup by the dynParent System. orientTo would denote a point/Orient setup with orientTo setting the orient target and follow the position target
+- **follow** | `enum` | ...
 
---------
+---
 
-Segment Handles
-""""""""""""""""
-The segment handles ``[4]`` control the ribbon for the segment joints. The number you see will be determined by our build options.
+##### RP Control
 
-**Attributes**
-
-* **followRoot** | ``float`` |  What the control follows. Be it the root or the blend frame.
-
---------
-
-Ball Rotation Control
-""""""""""""""""""""""
-The handle ``[5]`` acts as a reverse hinge for the foot. The buildLeverEnd is what makes this setup.
-
-.. figure::  http://mrsdocs.cgmonastery.com/_images/limb_hasQuad.gif
-    :width: 300
-    :align: center
-    :figclass: align-right
-    
-    leg digigrade rear
-
+This rp control `[3]` controls our poleVector for our rp plane
 
 **Attributes**
 
-* **axisAim/Up** | ``enum`` |  Settings for our aiming system. If you use raycast aiming or other systems these settings will be used per control. If no settings are found, the global defaults will be used.
+- **axisAim/Up** | `enum` | Settings for our aiming system. If you use raycast aiming or other systems these settings will be used per control. If no settings are found, the global defaults will be used.
+- **pivot_0/pivot_1...** | `enum` | Same as discussed for master.
+- **follow** | `enum` | Setup by the dynParent System. Only follow would denote a point only setup
 
-.. note:: The orient of this control is controlled by the ``extendIK`` attribute on the main ik control
+---
 
---------
+##### Segment Handles
 
-Pivot Handles
-""""""""""""""
-
-Each of our pivots has a handle ``[6]`` for direct manipulation.
-
-.. note:: Their visibility is controlled by ``settings.visSub``.
-
---------
-
-FK Head
-""""""""
-
-The FK head ``[3]`` is the default on head setups currently so it's what we see.
+The segment handles `[4]` control the ribbon for the segment joints. The number you see will be determined by our build options.
 
 **Attributes**
 
-* **axisAim/Up** | ``enum`` |  Settings for our aiming system. If you use raycast aiming or other systems these settings will be used per control. If no settings are found, the global defaults will be used.
+- **followRoot** | `float` | What the control follows. Be it the root or the blend frame.
 
---------
+---
 
-Root Control
-""""""""""""""
+##### Ball Rotation Control
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/leg_controls_02.png
-    :width: 300
-    :align: center
-    :figclass: align-right
-    
-    leg digigrade rear
-
-The root control's ``[2]``  visibility is controlled by the settings. As we turned it on we can see it. It is a dag under which the rig is parented and as such legs you move the whole section of the rig when necessary.
+The handle `[5]` acts as a reverse hinge for the foot. The buildLeverEnd is what makes this setup.
+<img src="http://mrsdocs.cgmonastery.com/_images/limb_hasQuad.gif" width="300px">
 
 **Attributes**
 
-* **axisAim/Up** | ``enum`` |  Settings for our aiming system. If you use raycast aiming or other systems these settings will be used per control. If no settings are found, the global defaults will be used
-* **space** | ``enum`` | OPTIONAL | Added when the  spaceSwitch_direct option is on. Setup by the dynParent System. Space would denote a parent setup.
+- **axisAim/Up** | `enum` | Settings for our aiming system. If you use raycast aiming or other systems these settings will be used per control. If no settings are found, the global defaults will be used.
 
---------
+> **note**
+>
+> The orient of this control is controlled by the `extendIK` attribute on the main ik control
 
-FK Controls
-""""""""""""""
+---
 
-FK controls ``[1]``  are for direct rotation and movement
+##### Pivot Handles
+
+Each of our pivots has a handle `[6]` for direct manipulation.
+
+> **note**
+>
+> Their visibility is controlled by `settings.visSub`.
+
+---
+
+##### FK Head
+
+The FK head `[3]` is the default on head setups currently so it's what we see.
 
 **Attributes**
 
-* **axisAim/Up** | ``enum`` |  Settings for our aiming system. If you use raycast aiming or other systems these settings will be used per control. If no settings are found, the global defaults will be used
+- **axisAim/Up** | `enum` | Settings for our aiming system. If you use raycast aiming or other systems these settings will be used per control. If no settings are found, the global defaults will be used.
 
---------
+---
 
-Direct Controls
-""""""""""""""""
+##### Root Control
+
+<img src="http://mrsdocs.cgmonastery.com/_images/leg_controls_02.png" width="300px">
+
+The root control's `[2]` visibility is controlled by the settings. As we turned it on we can see it. It is a dag under which the rig is parented and as such legs you move the whole section of the rig when necessary.
+
+**Attributes**
+
+- **axisAim/Up** | `enum` | Settings for our aiming system. If you use raycast aiming or other systems these settings will be used per control. If no settings are found, the global defaults will be used
+- **space** | `enum` | OPTIONAL | Added when the spaceSwitch_direct option is on. Setup by the dynParent System. Space would denote a parent setup.
+
+---
+
+##### FK Controls
+
+FK controls `[1]` are for direct rotation and movement
+
+**Attributes**
+
+- **axisAim/Up** | `enum` | Settings for our aiming system. If you use raycast aiming or other systems these settings will be used per control. If no settings are found, the global defaults will be used
+
+---
+
+##### Direct Controls
 
 We need to toggle an option to see some more:
 
-* Settings
-    * `visDirect` |  True
+- Settings
+  - visDirect | True
 
-
-The direct controls' ``[1]`` visibility is controlled by the attribute we just changed. These are per joint controls for when the animator needs the highest fidelity of control.
+The direct controls' `[1]` visibility is controlled by the attribute we just changed. These are per joint controls for when the animator needs the highest fidelity of control.
 
 On the neck we saw cubes. Because I already verified proxy on the leg. The cube shapes have been replaced by the proxy shape.
 
 **Attributes**
 
-* **space** | ``enum`` | OPTIONAL | Added when the  spaceSwitch_direct option is on. Setup by the dynParent System. Space would denote a parent setup.
+- **space** | `enum` | OPTIONAL | Added when the spaceSwitch_direct option is on. Setup by the dynParent System. Space would denote a parent setup.
 
---------
+---
 
-visControl
-""""""""""""""""
+##### visControl
+
 On master. Remeber back on the master. The master settings has a new attribute registered with every module that builds that lets us see/interact with our rig guts.
 
 **Attributes**
 
-* **R_FRNT_leg_limb_rig** | ``enum`` |   toggle to hide/see but not touch/touch the rig guts
+- **R_FRNT_leg_limb_rig** | `enum` | toggle to hide/see but not touch/touch the rig guts
 
+---
 
---------
+### Post
 
-Post
-------------
+#### Settings
 
-Settings
-^^^^^^^^^^
+##### Shared
 
-Shared
-""""""""""
+- [proxyDirect](coreconcepts.html#proxydirect)
+- [proxyGeoRoot](coreconcepts.html#proxygeoroot)
 
-* `proxyDirect <coreconcepts.html#proxydirect>`_
-* `proxyGeoRoot <coreconcepts.html#proxygeoroot>`_
+##### proxyLoft
 
-proxyLoft
-""""""""""
-``enum`` |  What the control follows. Be it the root or the blend frame.
+`enum` | What the control follows. Be it the root or the blend frame.
 
-* ``default`` | do whatever the profile wants
-* ``toEnd`` | force it to extend the loft to the end
-* ``toStart``| force to extend to the start
-* ``toBoth``| force to extend both directions
+- `default` | do whatever the profile wants
+- `toEnd` | force it to extend the loft to the end
+- `toStart`| force to extend to the start
+- `toBoth`| force to extend both directions
 
+---
 
+### Road Map
 
+- [Soft IK](general.html#soft-ik)
 
---------
+---
 
-Road Map
-------------
+### Known Issues
 
-* `Soft IK <general.html#soft-ik>`_
+- Zero roll joint and multi roll joint on same limb | This causes some weirdness I'll resolve in the next sprint for unity mobile
 
+---
 
---------
+### Change Log
 
-Known Issues
-------------
+#### 2019
 
-* Zero roll joint and multi roll joint on same limb | This causes some weirdness I'll resolve in the next sprint for unity mobile
+##### April
 
---------
+- **End rework** | `buildEnd` replaced `hasEndJoint`. Major rework to make more consistent
+- **Form handle Seperation** | rework so that the control/handle count is no longer tied to the form handles. This let users change their handle counts without having to reshape things.
+- FK only building now
 
-Change Log
-------------
+---
 
-2019
-^^^^^^
+##### February
 
-April
-""""""
-* **End rework** | ``buildEnd`` replaced ``hasEndJoint``. Major rework to make more consistent
-* **Form handle Seperation** | rework so that the control/handle count is no longer tied to the form handles. This let users change their handle counts without having to reshape things.
-* FK only building now
+- Better define vectors
+- Docs
+  - Updated some profiles
+  - Few image updates
 
---------
+---
 
-February
-""""""""""
-* Better define vectors
-* Docs
-    * Updated some profiles
-    * Few image updates
+##### January
 
---------
+- **hadQuadSetup** | This naming was confusing. Changed to buildLeverEnd as it's more useful than just quad setups and sometimes you don't want this on quads. Depreciating tipCombo out to use this instead.
+- Docs | Initial pass
+- **Lever template** | Worked on how lever template is setup to make it the sub loft curve setup more consistent
+- **FK cast dags** | Added a dag cast setup for the fk shapes. A user was having a bug because we'd been using prerig handles and their end prerig handle was rotated very unexpectedly. May need to revisit to deal with more cases.
 
-January
-""""""""
+---
 
-* **hadQuadSetup** | This naming was confusing. Changed to buildLeverEnd as it's more useful than just quad setups and sometimes you don't want this on quads. Depreciating tipCombo out to use this instead.
-* Docs | Initial pass
-* **Lever template** | Worked on how lever template is setup to make it the sub loft curve setup more consistent
-* **FK cast dags** | Added a dag cast setup for the fk shapes. A user was having a bug because we'd been using prerig handles and their end prerig handle was rotated very unexpectedly. May need to revisit to deal with more cases.
-
-
----------
-
-SEGMENT
-===========
+## SEGMENT
 
 Last Updated: 04.17.2019
 
+<img src="http://mrsdocs.cgmonastery.com/_images/segment_profiles.png" width="500px">
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/segment_profiles.png
-    :width: 500
-    :align: center
-    :figclass: align-center
+---
 
-    SEGMENT | rigBlock targeted for flowing segments of joints
-
---------
-
-Profiles
------------
+### Profiles
 
 Block profiles may have their settings changed at will. These are simply presets.
 
 **General notes:**
 
-* Profiles are initially loaded at creation but they should be able to be safely loaded at ``define`` state
-* Distances are stored in ``cm`` (maya's base unit)
-* Some settings are overridden by the buildProfile settings. For example some game buildProfiles will have endJoints off.
+- Profiles are initially loaded at creation but they should be able to be safely loaded at `define` state
+- Distances are stored in `cm` (maya's base unit)
+- Some settings are overridden by the buildProfile settings. For example some game buildProfiles will have endJoints off.
 
---------
+---
 
-Simple
-^^^^^^^
+#### Simple
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/segment_simple_01.png
-    :width: 200
-    :align: center
-    :figclass: align-right
-
+<img src="http://mrsdocs.cgmonastery.com/_images/segment_simple_01.png" width="200px">
 
 Simple segment
 
-* ``attachPoint`` | end
-* ``baseVector`` | 0,1,0
-* ``baseSize`` | 30,15,76
-* ``ikBase`` | cube
-* ``ikEnd`` | cube
-* ``ikSetup`` | ribbon
-* ``mainRotAxis`` | up
-* ``numControls`` | 4
-* ``numShapers`` | 6
-* ``numSubShapers`` | 3
-* ``nameList`` | "start","end"
-* ``segmentMidControl`` | True
-* ``settingsPlace`` | start
+- `attachPoint` | end
+- `baseVector` | 0,1,0
+- `baseSize` | 30,15,76
+- `ikBase` | cube
+- `ikEnd` | cube
+- `ikSetup` | ribbon
+- `mainRotAxis` | up
+- `numControls` | 4
+- `numShapers` | 6
+- `numSubShapers` | 3
+- `nameList` | "start","end"
+- `segmentMidControl` | True
+- `settingsPlace` | start
 
---------
+---
 
-Spine Up/Fwd
-^^^^^^^^^^^^^^
+#### Spine Up/Fwd
 
 Our standard spine
 
-* attachPoint | base
-* base Vector | [up | 0,1,0 | fwd | 0,0,1]
-* base Size | 30,15,76
-* ikBase | hips
-* ikEnd | tipMid
-* ikSetup | ribbon
-* mainRotAxis | up
-* nameIter| "spine"
-* nameList | "pelvis","chest"
-* numControls | 4
-* numShapers | 2
-* numSubShapers | 3
-* segmentMidControl | True
-* settingsPlace | cog
+- attachPoint | base
+- base Vector | [up | 0,1,0 | fwd | 0,0,1]
+- base Size | 30,15,76
+- ikBase | hips
+- ikEnd | tipMid
+- ikSetup | ribbon
+- mainRotAxis | up
+- nameIter| "spine"
+- nameList | "pelvis","chest"
+- numControls | 4
+- numShapers | 2
+- numSubShapers | 3
+- segmentMidControl | True
+- settingsPlace | cog
 
---------
+---
 
-Tail
-^^^^^^^^^^^^^^
+#### Tail
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/segment_tail_01.png
-    :width: 200
-    :align: center
-    :figclass: align-right
-    
-attachPoint | base
-base Vector | 0,0,-1
-base Size | 14,9,76
-ikBase | simple
-ikEnd | tipBase
-ikSetup | ribbon
-nameIter| 'tail'
-nameList | 'tailBase','tailTip'
-numControls | 6
-numShapers | 5
-segmentMidControl | True
-settingsPlace | end
+<img src="http://mrsdocs.cgmonastery.com/_images/segment_tail_01.png" width="200px">
 
---------
+attachPoint | base base Vector | 0,0,-1 base Size | 14,9,76 ikBase | simple ikEnd | tipBase ikSetup | ribbon nameIter| 'tail' nameList | 'tailBase','tailTip' numControls | 6 numShapers | 5 segmentMidControl | True settingsPlace | end
 
-Tentacle
-^^^^^^^^^^^^^^
+---
 
-* ``attachPoint`` | base
-* ``baseVector`` | 0,0,1
-* ``baseSize`` | 14,9,76
-* ``ikBase`` | simple
-* ``ikEnd`` | tipBase
-* ``ikSetup`` | spline
-* ``loftList`` | 'wideDown','squircleDiamond','squircleDiamond','circle'
-* ``mainRotAxis`` | up
-* ``nameIter`` | 'tentacle'
-* ``nameList`` | 'base','tip'
-* ``numControls`` | 6
-* ``numShapers`` | 4
-* ``segmentMidControl`` | True
-* ``settingsPlace`` | end
+#### Tentacle
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/segMid_issue_fix_01.gif
-    :width: 400
-    :align: center
-    :figclass: align-center
+- `attachPoint` | base
+- `baseVector` | 0,0,1
+- `baseSize` | 14,9,76
+- `ikBase` | simple
+- `ikEnd` | tipBase
+- `ikSetup` | spline
+- `loftList` | 'wideDown','squircleDiamond','squircleDiamond','circle'
+- `mainRotAxis` | up
+- `nameIter` | 'tentacle'
+- `nameList` | 'base','tip'
+- `numControls` | 6
+- `numShapers` | 4
+- `segmentMidControl` | True
+- `settingsPlace` | end
 
---------
+<img src="http://mrsdocs.cgmonastery.com/_images/segMid_issue_fix_01.gif" width="400px">
 
-EarUp
-^^^^^^^^^^^^^^
-``In Testing``
+---
 
-* attachPoint | end
-* base Vector | 0,0,-1
-* base Size | 10,10,20
-* ikBase | simple
-* ikEnd | tipBase
-* ikSetup | ribbon
-* nameIter| 'ear'
-* nameList | 'earBase','earTip'
-* numControls | 4
-* numShapers | 2
-* numSubShapers | 3
-* segmentMidControl | True
-* settingsPlace | end
+#### EarUp
 
---------
+`In Testing`
 
-Shared
-^^^^^^^^
+- attachPoint | end
+- base Vector | 0,0,-1
+- base Size | 10,10,20
+- ikBase | simple
+- ikEnd | tipBase
+- ikSetup | ribbon
+- nameIter| 'ear'
+- nameList | 'earBase','earTip'
+- numControls | 4
+- numShapers | 2
+- numSubShapers | 3
+- segmentMidControl | True
+- settingsPlace | end
 
-* `addCog <coreconcepts.html#addcog>`_
-* `attachPoint <coreconcepts.html#attachpoint>`_
-* `baseAim <coreconcepts.html#baseaim>`_
-* `baseSize <coreconcepts.html#basesize>`_
-* `ikBase <coreconcepts.html#ikbase>`_
-* `ikEnd <coreconcepts.html#ikend>`_
-* `ikOrientToWOrld <coreconcepts.html#ikorienttoworld>`_
-* `ikSetup <coreconcepts.html#iksetup>`_
-* `loftDegree <coreconcepts.html#loftdegree>`_
-* `loftShape <coreconcepts.html#loftshape>`_
-* `loftSides <coreconcepts.html#loftsides>`_
-* `loftSplit <coreconcepts.html#loftsplit>`_
-* `loftSetup <coreconcepts.html#loftsetup>`_
-* `numControls <coreconcepts.html#numcontrols>`_
-* `numJoints <coreconcepts.html#numjoints>`_
-* `numShapers <coreconcepts.html#numshapers>`_
-* `numSpacePivots <coreconcepts.html#numspacepivots>`_
-* `numSubShapers <coreconcepts.html#numsubshapers>`_
-* `proxyDirect <coreconcepts.html#proxydirect>`_
-* `proxyShape <coreconcepts.html#proxyshape>`_
-* `ribbonAim <coreconcepts.html#ribbonaim>`_
-* `ribbonConnectBy <coreconcepts.html#ribbonconnectby>`_
-* `ribbonParam <coreconcepts.html#ribbonparam>`_
-* `scaleSetup <coreconcepts.html#scalesetup>`_
-* `settingsDirection <coreconcepts.html#settingsdirection>`_
-* `settingsPlace <coreconcepts.html#settingsplace>`_
-* `spaceSwitch_direct <coreconcepts.html#spaceswitch_direct>`_
-* `squash <coreconcepts.html#squash>`_
-* `squashExtraControl <coreconcepts.html#squashextracontrol>`_
-* `squashFactorMax <coreconcepts.html#squashfactormax>`_
-* `squashFactorMin <coreconcepts.html#squashfactormin>`_
-* `squashMeasure <coreconcepts.html#squashmeasure>`_
-* `visMeasure <coreconcepts.html#vismeasure>`_
+---
 
---------
+#### Shared
 
-Define
--------------
+- [addCog](coreconcepts.html#addcog)
+- [attachPoint](coreconcepts.html#attachpoint)
+- [baseAim](coreconcepts.html#baseaim)
+- [baseSize](coreconcepts.html#basesize)
+- [ikBase](coreconcepts.html#ikbase)
+- [ikEnd](coreconcepts.html#ikend)
+- [ikOrientToWOrld](coreconcepts.html#ikorienttoworld)
+- [ikSetup](coreconcepts.html#iksetup)
+- [loftDegree](coreconcepts.html#loftdegree)
+- [loftShape](coreconcepts.html#loftshape)
+- [loftSides](coreconcepts.html#loftsides)
+- [loftSplit](coreconcepts.html#loftsplit)
+- [loftSetup](coreconcepts.html#loftsetup)
+- [numControls](coreconcepts.html#numcontrols)
+- [numJoints](coreconcepts.html#numjoints)
+- [numShapers](coreconcepts.html#numshapers)
+- [numSpacePivots](coreconcepts.html#numspacepivots)
+- [numSubShapers](coreconcepts.html#numsubshapers)
+- [proxyDirect](coreconcepts.html#proxydirect)
+- [proxyShape](coreconcepts.html#proxyshape)
+- [ribbonAim](coreconcepts.html#ribbonaim)
+- [ribbonConnectBy](coreconcepts.html#ribbonconnectby)
+- [ribbonParam](coreconcepts.html#ribbonparam)
+- [scaleSetup](coreconcepts.html#scalesetup)
+- [settingsDirection](coreconcepts.html#settingsdirection)
+- [settingsPlace](coreconcepts.html#settingsplace)
+- [spaceSwitch_direct](coreconcepts.html#spaceswitch_direct)
+- [squash](coreconcepts.html#squash)
+- [squashExtraControl](coreconcepts.html#squashextracontrol)
+- [squashFactorMax](coreconcepts.html#squashfactormax)
+- [squashFactorMin](coreconcepts.html#squashfactormin)
+- [squashMeasure](coreconcepts.html#squashmeasure)
+- [visMeasure](coreconcepts.html#vismeasure)
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/segment_define.png
-    :width: 300
-    :align: center
-    :figclass: align-center
+---
 
---------
+### Define
 
-Shapes
-^^^^^^^^^
+<img src="http://mrsdocs.cgmonastery.com/_images/segment_define.png" width="300px">
+
+---
+
+#### Shapes
 
 The locator form shape [1]. Select it to get the dag.
 
@@ -1415,2636 +1158,2225 @@ The locator form shape [1]. Select it to get the dag.
 
 **Attributes**
 
-* length
-* width
-* height
+- length
+- width
+- height
 
---------
+---
 
-Form
--------------
+### Form
 
-Attributes
-^^^^^^^^^^^
+#### Attributes
 
 These attributes change what our template looks like.
 
-* `numShapers <coreconcepts.html#numshapers>`_
-* `numSubShapers <coreconcepts.html#>`_
-* `loftSetup <coreconcepts.html#loftsetup>`_
-* `loftList <coreconcepts.html#loftlist>`_ | If you have this option. Currently requires rebuild of template to change out
-* `loftDegree <coreconcepts.html#loftdegree>`_
-* `loftShape <coreconcepts.html#loftshape>`_ | Currently requires rebuild of template to change out
-* `loftSides <coreconcepts.html#loftsides>`_
-* `loftSplit <coreconcepts.html#loftsplit>`_
+- [numShapers](coreconcepts.html#numshapers)
+- [numSubShapers](coreconcepts.html#)
+- [loftSetup](coreconcepts.html#loftsetup)
+- [loftList](coreconcepts.html#loftlist) | If you have this option. Currently requires rebuild of template to change out
+- [loftDegree](coreconcepts.html#loftdegree)
+- [loftShape](coreconcepts.html#loftshape) | Currently requires rebuild of template to change out
+- [loftSides](coreconcepts.html#loftsides)
+- [loftSplit](coreconcepts.html#loftsplit)
 
---------
+---
 
-Shapes
-^^^^^^^^^^^
+#### Shapes
 
 When we template rigBlocks. Sometimes they have very different looks.How you decide you want your shaping control dictates what you do.
 
 For example if you have a straight segment like a spine you'd probably just want something like this to have two major scale points and no need for mid articulation.
-
-.. figure::  http://mrsdocs.cgmonastery.com/_images/segment_template_2handle.png
-    :width: 300
-    :align: center
-    :figclass: align-center
-    
-    2 Shapers, 7 sub shapers = 9 loft handles
+<img src="http://mrsdocs.cgmonastery.com/_images/segment_template_2handle.png" width="300px">
 
 If you're doing a tail or something with breaks you probably want to have more handles and fewer sub shapers. The second setup ends with the same number of loft shapers but has a place to hinge things.
+<img src="http://mrsdocs.cgmonastery.com/_images/segment_template_3handle.png" width="300px">
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/segment_template_3handle.png
-    :width: 300
-    :align: center
-    :figclass: align-center
-    
-    3 Shapers, 3 subshapers = 9 loft handles
+---
 
---------
-
-Form Handles
-""""""""""""""""""
+##### Form Handles
 
 The dark rounded corner handles[1] (color will vary by side). They are used for big movements and scaling. Sub shaper handles are controlled by these.
 
---------
+---
 
-Loft Handles
-""""""""""""""
+##### Loft Handles
 
 These are the actual curve handles [2] that our template loft runs through
 
 You can change the cvs on these however that data isn't currently stored in our blockDat so rebuilding will wipe it
 
---------
+---
 
-Orient Helper
-""""""""""""""
+##### Orient Helper
 
 This arrow shape [3] controls the 'up' of our segment root for rigBlock aiming and joint aiming.
 
---------
+---
 
-Form Loft Mesh
-""""""""""""""""""""
+##### Form Loft Mesh
 
 This surface is imporant. It is used for proxy mesh creation and control curve casting. You can affect its shape via the loft handles and the settings to some degree.
 
+---
 
---------
+### Prerig
 
-Prerig
--------------
+#### Attributes
 
-Attributes
-^^^^^^^^^^^
+- numShapers
+- numSubshapers
 
-* numShapers
-* numSubshapers
+#### segmentMidIKControl
 
-segmentMidIKControl
-^^^^^^^^^^^^^^^^^^^^^
+`bool`. Whether to setup an extra midIK control on the segment
 
-``bool``. Whether to setup an extra midIK control on the segment
+---
 
---------
+#### Shapes
 
-Shapes
-^^^^^^^^^^^
+<img src="http://mrsdocs.cgmonastery.com/_images/segment_prerig.png" width="300px">
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/segment_prerig.png
-    :width: 300
-    :align: center
-    :figclass: align-center
+---
 
---------
-
-Prerig Handles
-"""""""""""""""
+##### Prerig Handles
 
 Axis shapes [1].
 
-* These represent our points of articulation
-* One per numControl count will be created
-* The each have a joint handle with them
-* The last one is colored by axis colors to differentiate as it is important. The IK handle during rigging will take the orientation of this handle. Pay attention to how it is rotated.
+- These represent our points of articulation
+- One per numControl count will be created
+- The each have a joint handle with them
+- The last one is colored by axis colors to differentiate as it is important. The IK handle during rigging will take the orientation of this handle. Pay attention to how it is rotated.
 
---------
+---
 
-Joint Handles
-""""""""""""""
+##### Joint Handles
 
 These sphere shapes [2] are our handles to control our joint loft.
 
-* The joint loft represents what our joint chain will be at the skeleton state
+- The joint loft represents what our joint chain will be at the skeleton state
 
---------
+---
 
-Joint Loft
-""""""""""""
+##### Joint Loft
 
 The lofted surface running within our proxy loft is our joint loft. It represents what our joint chain will be.
 
-* It is controlled by the joint handles
+- It is controlled by the joint handles
 
-.. note::
-    We've toyed with the idea of per joint handles to exactly place roll joints but that would mean you'd have to rebuild the prerig every time you wanted to change the roll count. For now you can move them manually at skeleton state.
+> **note**
+>
+> We've toyed with the idea of per joint handles to exactly place roll joints but that would mean you'd have to rebuild the prerig every time you wanted to change the roll count. For now you can move them manually at skeleton state.
 
---------
+---
 
-Cog Helper
-""""""""""""
+##### Cog Helper
 
-See `Shape Helpers | Cog Helper <coreconcepts.html#cog-helper>`_
+See [Shape Helpers | Cog Helper](coreconcepts.html#cog-helper)
 
 This shape [3] is our Cog Helper.
 
+---
 
---------
-
-Rig
--------------
+### Rig
 
 There's a lot of things happening when we rig.
 
-* **rigBlock** | Our rigBlock has its ``.template`` attribute turned on so that it's easier to not inadvertently select it post rigging
-* **Dag structure** | created and setup for all our rig setup for both this block as well as others
-* **Shapes** | Different nurbs control shapes are generated
-* **Rig wiring** | The rig is wired so that we can get all the information we need once the rigBlock is removed from the scene. Remember it is a frame to build the rig and  designed to be removed once we have our asset completed
-* **Dynparent setup** | Based on our settings, the master will have our dynParent setup added as well as spacePivots for that system
+- **rigBlock** | Our rigBlock has its `.template` attribute turned on so that it's easier to not inadvertently select it post rigging
+- **Dag structure** | created and setup for all our rig setup for both this block as well as others
+- **Shapes** | Different nurbs control shapes are generated
+- **Rig wiring** | The rig is wired so that we can get all the information we need once the rigBlock is removed from the scene. Remember it is a frame to build the rig and designed to be removed once we have our asset completed
+- **Dynparent setup** | Based on our settings, the master will have our dynParent setup added as well as spacePivots for that system
 
---------
+---
 
-Controls
-^^^^^^^^^^^^
+#### Controls
 
 The kinds of controls you see will depend on your rig options for the rigBlock. In our case we start with something like this.
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/spine_rig_handles.png
-    :width: 400
-    :align: center
-    :figclass: align-center
+<img src="http://mrsdocs.cgmonastery.com/_images/spine_rig_handles.png" width="300px">
 
---------
+---
 
-Cog/Settings
-""""""""""""""
+##### Cog/Settings
 
-The cog ``[1]``  we looked at previously. During the rig process our cog dag helper has a transform created at it, then the cog shape helper is shape parented to that new transform to make the control.
+The cog `[1]` we looked at previously. During the rig process our cog dag helper has a transform created at it, then the cog shape helper is shape parented to that new transform to make the control.
 
 Because of our options, our cog is our settings control. This is an option. If you had had it off, you might see a gear instead.
 
-.. note:: Many of these attributes would not be on this control should we have a separate settings control
+> **note**
+>
+> Many of these attributes would not be on this control should we have a separate settings control
 
 **Attributes**
 
-* **FKIK** | ``float`` |  Blend between fk/ik mode. It controls that blend as well as the visibility of those controls.
-* visSub | ``bool`` | Whether or not the subcontrols of this rig section are visible. In our case, we only have one. If we had used more joints than controls, we'd have more of these.
-* **visDirect** | ``bool`` | Whether or not the per joint controls of this rig section are visible. By default they are cube curves. When the build option of proxyDirect is checked. The proxy mesh replaces those curves.
-* **axisAim/Up** | ``enum`` |  Settings for our aiming system. If you use raycast aiming or other systems these settings will be used per control. If no settings are found, the global defaults will be used.
-* **pivot_0/1** | ``enum`` | Same as discussed for master.
-* **blendParam** | ``float`` | Determines how the joints follow the ribbon surface. Floating evenly or fixed to their attach point
-* **space** | ``enum`` | Setup by `the dynParent System <http://docs.cgmonks.com/dynparenttool.html>`_. Space would denote a parent setup.
+- **FKIK** | `float` | Blend between fk/ik mode. It controls that blend as well as the visibility of those controls.
+- visSub | `bool` | Whether or not the subcontrols of this rig section are visible. In our case, we only have one. If we had used more joints than controls, we'd have more of these.
+- **visDirect** | `bool` | Whether or not the per joint controls of this rig section are visible. By default they are cube curves. When the build option of proxyDirect is checked. The proxy mesh replaces those curves.
+- **axisAim/Up** | `enum` | Settings for our aiming system. If you use raycast aiming or other systems these settings will be used per control. If no settings are found, the global defaults will be used.
+- **pivot_0/1** | `enum` | Same as discussed for master.
+- **blendParam** | `float` | Determines how the joints follow the ribbon surface. Floating evenly or fixed to their attach point
+- **space** | `enum` | Setup by [the dynParent System](http://docs.cgmonks.com/dynparenttool.html). Space would denote a parent setup.
 
---------
+---
 
-Base/Mid/End IK
-""""""""""""""""
+##### Base/Mid/End IK
 
-We are seeing the ik controls  because we are in ik mode
+We are seeing the ik controls because we are in ik mode
 
-* Base IK | Hip shape ``[2]`` at the base of our spine
-* End IK | chest shape ``[3]``
-* Mid IK | ``[4]``
-
-**Attributes**
-
-* **axisAim/Up** | ``enum`` |  Settings for our aiming system. If you use raycast aiming or other systems these settings will be used per control. If no settings are found, the global defaults will be used.
-* **pivot_0/1** | ``enum`` | Same as discussed for master.
-* **blendParam** | ``float`` | Determines how the joints follow the ribbon surface. Floating evenly or fixed to their attach point
-* **space** | ``enum`` | Setup by the dynParent System. Space would denote a parent setup.
-
---------
-
-Segment Handles
-""""""""""""""""
-
-We only see one ``[5]`` but as we mentioned. The number you see will be determined by our build options. When our control count matches our joint count we don't need an extra ribbon as we can use the main. When we have extra joints we have a separate ribbon which these controls would influence.
+- Base IK | Hip shape `[2]` at the base of our spine
+- End IK | chest shape `[3]`
+- Mid IK | `[4]`
 
 **Attributes**
 
-* **followRoot** | ``float`` |  What the control follows. Be it the root or the blend frame.
+- **axisAim/Up** | `enum` | Settings for our aiming system. If you use raycast aiming or other systems these settings will be used per control. If no settings are found, the global defaults will be used.
+- **pivot_0/1** | `enum` | Same as discussed for master.
+- **blendParam** | `float` | Determines how the joints follow the ribbon surface. Floating evenly or fixed to their attach point
+- **space** | `enum` | Setup by the dynParent System. Space would denote a parent setup.
 
---------
+---
 
-FK Controls
-""""""""""""""
+##### Segment Handles
+
+We only see one `[5]` but as we mentioned. The number you see will be determined by our build options. When our control count matches our joint count we don't need an extra ribbon as we can use the main. When we have extra joints we have a separate ribbon which these controls would influence.
+
+**Attributes**
+
+- **followRoot** | `float` | What the control follows. Be it the root or the blend frame.
+
+---
+
+##### FK Controls
 
 If we turn on fk mode we'll see the fk controls.
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/spine_rig_fk.png
-    :width: 400
-    :align: center
-    :figclass: align-center
+<img src="http://mrsdocs.cgmonastery.com/_images/spine_rig_fk.png" width="400px">
 
 Note the shapes hug our proxy we shaped during the template state.
 
 **Attributes**
 
-* **axisAim/Up** | ``enum`` |  Settings for our aiming system. If you use raycast aiming or other systems these settings will be used per control. If no settings are found, the global defaults will be used.
+- **axisAim/Up** | `enum` | Settings for our aiming system. If you use raycast aiming or other systems these settings will be used per control. If no settings are found, the global defaults will be used.
 
---------
+---
 
-visControl (ON MASTER)
-""""""""""""""""""""""""
+##### visControl (ON MASTER)
 
 Remember back on the master. The master settings has a new attribute registered with every module that builds that lets us see/interact with our rig guts.
 
 **Attributes**
 
-* **spineSegmentRig** | ``bool`` | toggle to hide/see but not touch/touch the rig guts
+- **spineSegmentRig** | `bool` | toggle to hide/see but not touch/touch the rig guts
 
---------
+---
 
-Dag Structure
-""""""""""""""
+##### Dag Structure
 
 For those that care about the rig structure
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/spine_rig_outliner.png
-    :width: 400
-    :align: center
-    :figclass: align-center
-    
+<img src="http://mrsdocs.cgmonastery.com/_images/spine_rig_outliner.png" width="400px">
+
 I'll lay them out and then discuss them briefly.
 
-* spine_segment(dag- cgmRigModule)
-    * spine_rigNull(dag)
-* spine_segment_deform_grp(dag)
-* spine_segment_animSet(objectSet)
+- spine_segment(dag- cgmRigModule)
 
---------
+  - spine_rigNull(dag)
 
-Module Dag/RigNull
-""""""""""""""""""""
+- spine_segment_deform_grp(dag)
+- spine_segment_animSet(objectSet)
+
+---
+
+##### Module Dag/RigNull
 
 The spine segment dag is a tagged mClass node of type cgmRigModule[LINK THIS WHEN DONE]. This is a special kind of dag that holds most pertinent information for the rig wiring.
 
-* **Non transforming dag** | this dag is for non-transforming dags/nodes
+- **Non transforming dag** | this dag is for non-transforming dags/nodes
 
---------
+---
 
-Deform Group
-""""""""""""""
+##### Deform Group
 
 We have a deform group that is placed under the master control deform group.
 
-* Deforming nodes for the rig go here.
-* Sometimes I have a separate constrain group under this
-* Typically rig controls end up in here
+- Deforming nodes for the rig go here.
+- Sometimes I have a separate constrain group under this
+- Typically rig controls end up in here
 
---------
+---
 
-Object Sets
-""""""""""""
+##### Object Sets
 
 Each rig Module gets its own animation objectSet to which all rig controls are registered
 
-* **spine_segment_animSet** | Master anim set for puppet controls. Sub modules have their own sets added to this one
+- **spine_segment_animSet** | Master anim set for puppet controls. Sub modules have their own sets added to this one
 
-.. note::Our object sets are created as cgmObjectSet mClassed nodes which extends their usability in code.
+> **note**
+>
+> Our object sets are created as cgmObjectSet mClassed nodes which extends their usability in code.
 
---------
+---
 
-Change Log
-------------
+### Change Log
 
-2019
-^^^^^^
+#### 2019
 
-February
-""""""""""
-* Documentation
-* Added loftList setup. First block to receive
+##### February
 
+- Documentation
+- Added loftList setup. First block to receive
 
--------
+---
 
-HEAD
-==============
+## HEAD
 
 Last Updated: 04.17.2019
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/head_profiles.png
-    :width: 500
-    :align: center
-    :figclass: align-center
+<img src="http://mrsdocs.cgmonastery.com/_images/head_profiles.png" width="500px">
 
-    HEAD | rigBlock targeted for heads | with or without necks
+---
 
-
---------
-
-Profiles
------------
+### Profiles
 
 Block profiles may have their settings changed at will. These are simply presets.
 
 **General notes:**
 
-* Profiles are initially loaded at creation but they should be able to be safely loaded at ``define`` state
-* Distances are stored in ``cm`` (maya's base unit)
-* Some settings are overridden by the buildProfile settings. For example some game buildProfiles will have endJoints off.
+- Profiles are initially loaded at creation but they should be able to be safely loaded at `define` state
+- Distances are stored in `cm` (maya's base unit)
+- Some settings are overridden by the buildProfile settings. For example some game buildProfiles will have endJoints off.
 
---------
+---
 
-Simple
-^^^^^^^^^
+#### Simple
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/head_simple.png
-    :width: 250
-    :align: center
-    :figclass: align-right
+<img src="http://mrsdocs.cgmonastery.com/_images/head_simple.png" width="250px">
 
 Neckless head setup
 
-* ``attachPoint`` | end
-* ``baseSize`` | 15.2,23.2,19.7
-* ``ikSetup`` | ribbon
-* ``neckBuild`` | False
-* ``neckControls`` | 0
-* ``segmentMidIkControl`` | NA
+- `attachPoint` | end
+- `baseSize` | 15.2,23.2,19.7
+- `ikSetup` | ribbon
+- `neckBuild` | False
+- `neckControls` | 0
+- `segmentMidIkControl` | NA
 
---------
+---
 
-neckLong
-^^^^^^^^^^^^
+#### neckLong
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/head_neckLong.png
-    :width: 75
-    :align: center
-    :figclass: align-right
+<img src="http://mrsdocs.cgmonastery.com/_images/head_neckLong.png" width="75px">
 
-* ``attachPoint`` | end
-* ``baseSize`` | 15.2,23.2,19.7
-* ``ikSetup`` | ribbon
-* ``neckBuild`` | True
-* ``neckControls`` | 3
-* ``segmentMidIkControl`` | True
+- `attachPoint` | end
+- `baseSize` | 15.2,23.2,19.7
+- `ikSetup` | ribbon
+- `neckBuild` | True
+- `neckControls` | 3
+- `segmentMidIkControl` | True
 
---------
+---
 
-neckShort
-^^^^^^^^^^^^^
+#### neckShort
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/head_neckShort.png
-    :width: 125
-    :align: center
-    :figclass: align-right
+<img src="http://mrsdocs.cgmonastery.com/_images/head_neckShort.png" width="125px">
 
-* ``attachPoint`` | end
-* ``ikSetup`` | ribbon
-* ``neckBuild`` | True
-* ``neckJoints`` | 1
-* ``neckControls`` | 1
-* ``segmentMidIkControl`` | True
+- `attachPoint` | end
+- `ikSetup` | ribbon
+- `neckBuild` | True
+- `neckJoints` | 1
+- `neckControls` | 1
+- `segmentMidIkControl` | True
 
---------
+---
 
-Special Calls
---------------
+### Special Calls
 
-headGeo_getGroup
-^^^^^^^^^^^^^^^^^^
+#### headGeo_getGroup
 
 Makes sure we have a geo group. Can select it.
 
---------
+---
 
-headGeo_add
-^^^^^^^^^^^^^
+#### headGeo_add
 
 Add proxy geo to the setup by duplication so as to leave the original in tact. Wiring it as needed.
 
---------
+---
 
-headGeo_replace
-^^^^^^^^^^^^^^^^
+#### headGeo_replace
 
-Add proxy geo to the setup by duplication so as to leave the original in tact. Wiring it as needed. Remove what's there. What is removed will be parented to world and tagged with _REMOVED
+Add proxy geo to the setup by duplication so as to leave the original in tact. Wiring it as needed. Remove what's there. What is removed will be parented to world and tagged with \_REMOVED
 
---------
+---
 
-headGeo_remove
-^^^^^^^^^^^^^^^^^^
+#### headGeo_remove
 
-Remove selected. What is removed will be parented to world and tagged with _REMOVED
+Remove selected. What is removed will be parented to world and tagged with \_REMOVED
 
---------
+---
 
-headGeo_lock
-^^^^^^^^^^^^^^^
+#### headGeo_lock
 
-Toggle the lock on the geo selectability. Unsure if we'll keep this or go with the attribute setup like `HANDLE <#handle>`_.
+Toggle the lock on the geo selectability. Unsure if we'll keep this or go with the attribute setup like [HANDLE](#handle).
 
+---
 
---------
+### UI
 
-UI
---------------
-
-.. figure::  http://mrsdocs.cgmonastery.com/_images/head_ui_02282019.png
-    :height: 125
-    :align: center
-    :figclass: align-right
+<img src="http://mrsdocs.cgmonastery.com/_images/head_ui_02282019.png" width="125px">
 
 Has right click menu via mrsBuilder.
 
-* Report Group | Print the name of the group
-* Add Selected | Add selected geo to the proxy geo setup
-* Replace with Selected | Replace existing geo with selected
-* Remove Selected | Remove the selected
-* Select Group | Select the geo group
-* Head Geo Lock | Toggle the geo lock
+- Report Group | Print the name of the group
+- Add Selected | Add selected geo to the proxy geo setup
+- Replace with Selected | Replace existing geo with selected
+- Remove Selected | Remove the selected
+- Select Group | Select the geo group
+- Head Geo Lock | Toggle the geo lock
 
+---
 
---------
+### Define
 
-Define
-----------
+<img src="http://mrsdocs.cgmonastery.com/_images/head_define_02282019.png" width="200px">
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/head_define_02282019.png
-    :width: 200
-    :align: center
-    :figclass: align-right
-    
-Settings
-^^^^^^^^^
+#### Settings
 
-* `attachPoint <coreconcepts.html#attachpoint>`_
-* `baseAim <coreconcepts.html#baseaim>`_
-* `baseSize <coreconcepts.html#basesize>`_
-* `visMeasure <coreconcepts.html#vismeasure>`_
+- [attachPoint](coreconcepts.html#attachpoint)
+- [baseAim](coreconcepts.html#baseaim)
+- [baseSize](coreconcepts.html#basesize)
+- [visMeasure](coreconcepts.html#vismeasure)
 
---------
+---
 
-Shapes
-^^^^^^^^^
+#### Shapes
 
-The locator form shape ``[1]``. Select it to get the dag.
+The locator form shape `[1]`. Select it to get the dag.
 
-**End Define Handle** ``[2]`` | Defines the end point of our block. You can scale this and the bounding box scale visualization which change shape.
+**End Define Handle** `[2]` | Defines the end point of our block. You can scale this and the bounding box scale visualization which change shape.
 
 **Attributes**
 
-* length
-* width
-* height
+- length
+- width
+- height
 
---------
+---
 
-Neck End Handle ``[2]``
-""""""""""""""""""""""""
+##### Neck End Handle `[2]`
+
 Defines the end point of our neck. You can scale this and the bounding box scale visualization which change shape.
 
 **Attributes**
 
-* length
-* width
-* height
+- length
+- width
+- height
 
---------
+---
 
-Head bbVisualize ``[3]``
-""""""""""""""""""""""""
+##### Head bbVisualize `[3]`
 
 General form of the head.
 
-* Adjust the size with the baseSize on the main dag.
+- Adjust the size with the baseSize on the main dag.
 
---------
+---
 
-Neck Up Handle ``[4]``
-""""""""""""""""""""""
+##### Neck Up Handle `[4]`
 
 Defines the upvector for the neck section. This controls the orientation of the neck bounding box visualization[6]
 
---------
+---
 
-Neck RP Handle ``[5]``
-""""""""""""""""""""""""
+##### Neck RP Handle `[5]`
 
 Defines the rp vector for the neck section.
 
---------
+---
 
-Aim Handle  ``[6]``
-""""""""""""""""""""
+##### Aim Handle `[6]`
 
 Defines the aim point for the head. You'l get more finesse at the template state.
 
-
-State Goals
-^^^^^^^^^^^^^^
+#### State Goals
 
 What are we looking for at this state?
 
-* **Form** | You're not worrying about the pivots here, just bounding box your frame
-    * Put the rigBlock in the middle of the head
-    * Use baseSize to approximately match the size of your head
-    * Move the neckBase handle to the base of the neck.
-        * Scale this volume to approximate your neck
-* **Aim** | Place the aim handle where so that he aim vector is how you want aim forward on your head is.
-* **neckUp** | Check your neckUp handle to make sure it's where you want it.
-* **neckRP** | Ensure the neckRp handleis oriented how you want. Generally speaking the rp vector is through the main axis of rotation for that chain.
+- **Form** | You're not worrying about the pivots here, just bounding box your frame
 
+  - Put the rigBlock in the middle of the head
+  - Use baseSize to approximately match the size of your head
+  - Move the neckBase handle to the base of the neck.
+    - Scale this volume to approximate your neck
 
---------
+- **Aim** | Place the aim handle where so that he aim vector is how you want aim forward on your head is.
+- **neckUp** | Check your neckUp handle to make sure it's where you want it.
+- **neckRP** | Ensure the neckRp handleis oriented how you want. Generally speaking the rp vector is through the main axis of rotation for that chain.
 
-Form
---------
+---
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/head_template.gif
-    :width: 400
-    :align: center
-    :figclass: align-center
-    
-See `guide shape helpers <coreconcepts.html#form>`_ for a breakdown on what the specific handles do.
+### Form
 
-    
---------
+<img src="http://mrsdocs.cgmonastery.com/_images/head_template.gif" width="400px">
 
-State Goals
-^^^^^^^^^^^^^^
+See [guide shape helpers](coreconcepts.html#form) for a breakdown on what the specific handles do.
+
+---
+
+#### State Goals
 
 What are we looking for at this state?
 
-* **Shape** | You want your template to generally match the look you're going for. If you're not working from a mesh and just an image plane really pay attention to your various angles. I rotated my head geo up a little in my setup because it was a more natural orientation to me
-* **Head Handle** | Make sure you like how it's shaped to your head. This shape will be used as our head control.
-* **Start Orient** | Ensure the orient helper at the base of the neck is pointing where you want
-* **Head Orient** | Make sure it's pointing where you want head forward to be. Our eventual headAim control will be eventually created along this vector
+- **Shape** | You want your template to generally match the look you're going for. If you're not working from a mesh and just an image plane really pay attention to your various angles. I rotated my head geo up a little in my setup because it was a more natural orientation to me
+- **Head Handle** | Make sure you like how it's shaped to your head. This shape will be used as our head control.
+- **Start Orient** | Ensure the orient helper at the base of the neck is pointing where you want
+- **Head Orient** | Make sure it's pointing where you want head forward to be. Our eventual headAim control will be eventually created along this vector
 
---------
+---
 
-Settings
-^^^^^^^^^^^
+#### Settings
 
-* `addCog <coreconcepts.html#addcog>`_
-* `attachPoint <coreconcepts.html#attachpoint>`_
-* `baseAim <coreconcepts.html#baseaim>`_
-* `baseSize <coreconcepts.html#basesize>`_
-* `ikBase <coreconcepts.html#ikbase>`_
-* `ikEnd <coreconcepts.html#ikend>`_
-* `ikOrientToWOrld <coreconcepts.html#ikorienttoworld>`_
-* `ikSetup <coreconcepts.html#iksetup>`_
-* `loftDegree <coreconcepts.html#loftdegree>`_
-* `loftShape <coreconcepts.html#loftshape>`_
-* `loftSides <coreconcepts.html#loftsides>`_
-* `loftSplit <coreconcepts.html#loftsplit>`_
-* `loftSetup <coreconcepts.html#loftsetup>`_
-* `numControls <coreconcepts.html#numcontrols>`_
-* `numJoints <coreconcepts.html#numjoints>`_
-* `numShapers <coreconcepts.html#numshapers>`_
-* `numSpacePivots <coreconcepts.html#numspacepivots>`_
-* `numSubShapers <coreconcepts.html#numsubshapers>`_
-* `proxyShape <coreconcepts.html#proxyshape>`_
-* `ribbonAim <coreconcepts.html#ribbonaim>`_
-* `ribbonConnectBy <coreconcepts.html#ribbonconnectby>`_
-* `ribbonParam <coreconcepts.html#ribbonparam>`_
-* `scaleSetup <coreconcepts.html#scalesetup>`_
-* `settingsDirection <coreconcepts.html#settingsdirection>`_
-* `settingsPlace <coreconcepts.html#settingsplace>`_
-* `spaceSwitch_direct <coreconcepts.html#spaceswitch_direct>`_
-* `squash <coreconcepts.html#squash>`_
-* `squashExtraControl <coreconcepts.html#squashextracontrol>`_
-* `squashFactorMax <coreconcepts.html#squashfactormax>`_
-* `squashFactorMin <coreconcepts.html#squashfactormin>`_
-* `squashMeasure <coreconcepts.html#squashmeasure>`_
+- [addCog](coreconcepts.html#addcog)
+- [attachPoint](coreconcepts.html#attachpoint)
+- [baseAim](coreconcepts.html#baseaim)
+- [baseSize](coreconcepts.html#basesize)
+- [ikBase](coreconcepts.html#ikbase)
+- [ikEnd](coreconcepts.html#ikend)
+- [ikOrientToWOrld](coreconcepts.html#ikorienttoworld)
+- [ikSetup](coreconcepts.html#iksetup)
+- [loftDegree](coreconcepts.html#loftdegree)
+- [loftShape](coreconcepts.html#loftshape)
+- [loftSides](coreconcepts.html#loftsides)
+- [loftSplit](coreconcepts.html#loftsplit)
+- [loftSetup](coreconcepts.html#loftsetup)
+- [numControls](coreconcepts.html#numcontrols)
+- [numJoints](coreconcepts.html#numjoints)
+- [numShapers](coreconcepts.html#numshapers)
+- [numSpacePivots](coreconcepts.html#numspacepivots)
+- [numSubShapers](coreconcepts.html#numsubshapers)
+- [proxyShape](coreconcepts.html#proxyshape)
+- [ribbonAim](coreconcepts.html#ribbonaim)
+- [ribbonConnectBy](coreconcepts.html#ribbonconnectby)
+- [ribbonParam](coreconcepts.html#ribbonparam)
+- [scaleSetup](coreconcepts.html#scalesetup)
+- [settingsDirection](coreconcepts.html#settingsdirection)
+- [settingsPlace](coreconcepts.html#settingsplace)
+- [spaceSwitch_direct](coreconcepts.html#spaceswitch_direct)
+- [squash](coreconcepts.html#squash)
+- [squashExtraControl](coreconcepts.html#squashextracontrol)
+- [squashFactorMax](coreconcepts.html#squashfactormax)
+- [squashFactorMin](coreconcepts.html#squashfactormin)
+- [squashMeasure](coreconcepts.html#squashmeasure)
 
---------
+---
 
-loftShape
-^^^^^^^^^^^
+#### loftShape
 
-``enum`` | Kind of loft shape you want |  ``square`` and ``wideUp`` shown.
+`enum` | Kind of loft shape you want | `square` and `wideUp` shown.
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/head_loftShapes.png
-    :width: 400
-    :align: center
-    :figclass: align-center
+<img src="http://mrsdocs.cgmonastery.com/_images/head_loftShapes.png" width="400px">
 
---------
+---
 
-numShapers
-^^^^^^^^^^^^
+#### numShapers
 
-``int``  | numShapers | The number of shapers for a given section or block to help define it
+`int` | numShapers | The number of shapers for a given section or block to help define it
 
-``int``  | numSubShapers | ...
+`int` | numSubShapers | ...
 
-This one  has ``3`` shapers and ``2`` subShapers. The subShapers are split between the sub shapers.
+This one has `3` shapers and `2` subShapers. The subShapers are split between the sub shapers.
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/head_numShapers.png
-    :width: 400
-    :align: center
-    :figclass: align-center
+<img src="http://mrsdocs.cgmonastery.com/_images/head_numShapers.png" width="400px">
 
---------
+---
 
-Prerig
-----------
+### Prerig
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/head_prerig.png
-    :width: 400
-    :align: center
-    :figclass: align-center
-    
-See `guide shape helpers <coreconcepts.html#prerig>`_  for a breakdown on what the specific handles do.
+<img src="http://mrsdocs.cgmonastery.com/_images/head_prerig.png" width="400px">
 
-* One prerig handle created per control
+See [guide shape helpers](coreconcepts.html#prerig) for a breakdown on what the specific handles do.
 
---------
+- One prerig handle created per control
 
-State Goals
-^^^^^^^^^^^^
+---
+
+#### State Goals
 
 What are we looking for at this state?
 
-* ``Handles`` |  Place the points of articulation where you want them. Use the jointLoft as a visual guide.
+- `Handles` | Place the points of articulation where you want them. Use the jointLoft as a visual guide.
 
---------
+---
 
-Skeleton
----------
+### Skeleton
 
 What are we looking for at this state?
 
-* **Joint orients** | make sure they look like we expect
-* **Joint count** | Make sure you have the number of joints you want to start iterating with
-* **Joint parent** | make sure the root of your chain is going where you expect. When we get to the head for example, we wouldn't want that root of our neck to go to the pelvis unless we had a pretty atypical design.
+- **Joint orients** | make sure they look like we expect
+- **Joint count** | Make sure you have the number of joints you want to start iterating with
+- **Joint parent** | make sure the root of your chain is going where you expect. When we get to the head for example, we wouldn't want that root of our neck to go to the pelvis unless we had a pretty atypical design.
 
-Settings
-^^^^^^^^^^^
+#### Settings
 
-neckJoints
-^^^^^^^^^^^^
+#### neckJoints
 
-``int``  | How many neckJoints you want
+`int` | How many neckJoints you want
 
+---
 
---------
+### Rig
 
-Rig
-----------
+<img src="http://mrsdocs.cgmonastery.com/_images/head_neckVariations_02.gif" width="400px">
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/head_neckVariations_02.gif
-    :width: 400
-    :align: center
-    :figclass: align-center
+- Neckless head
+- Single control neck, 1 neck joint
+- Single control neck, 3 neck joints
+- 4 control neck, 6 neck joints
 
-* Neckless head
-* Single control neck, 1 neck joint
-* Single control neck, 3 neck joints
-* 4 control neck, 6 neck joints
+---
 
---------
+#### Settings
 
-Settings
-^^^^^^^^^
+- [ikBase](coreconcepts.html#ikbase)
+- [ikEnd](coreconcepts.html#ikend)
+- [ikOrientToWOrld](coreconcepts.html#ikorienttoworld)
+- [ikSetup](coreconcepts.html#iksetup)
+- [proxyDirect](coreconcepts.html#proxydirect)
+- [proxyShape](coreconcepts.html#proxyshape)
+- [ribbonAim](coreconcepts.html#ribbonaim)
+- [ribbonConnectBy](coreconcepts.html#ribbonconnectby)
+- [ribbonParam](coreconcepts.html#ribbonparam)
+- [scaleSetup](coreconcepts.html#scalesetup)
+- [settingsDirection](coreconcepts.html#settingsdirection)
+- [settingsPlace](coreconcepts.html#settingsplace)
+- [spaceSwitch_direct](coreconcepts.html#spaceswitch_direct)
+- [squash](coreconcepts.html#squash)
+- [squashExtraControl](coreconcepts.html#squashextracontrol)
+- [squashFactorMax](coreconcepts.html#squashfactormax)
+- [squashFactorMin](coreconcepts.html#squashfactormin)
+- [squashMeasure](coreconcepts.html#squashmeasure)
 
-* `ikBase <coreconcepts.html#ikbase>`_
-* `ikEnd <coreconcepts.html#ikend>`_
-* `ikOrientToWOrld <coreconcepts.html#ikorienttoworld>`_
-* `ikSetup <coreconcepts.html#iksetup>`_
-* `proxyDirect <coreconcepts.html#proxydirect>`_
-* `proxyShape <coreconcepts.html#proxyshape>`_
-* `ribbonAim <coreconcepts.html#ribbonaim>`_
-* `ribbonConnectBy <coreconcepts.html#ribbonconnectby>`_
-* `ribbonParam <coreconcepts.html#ribbonparam>`_
-* `scaleSetup <coreconcepts.html#scalesetup>`_
-* `settingsDirection <coreconcepts.html#settingsdirection>`_
-* `settingsPlace <coreconcepts.html#settingsplace>`_
-* `spaceSwitch_direct <coreconcepts.html#spaceswitch_direct>`_
-* `squash <coreconcepts.html#squash>`_
-* `squashExtraControl <coreconcepts.html#squashextracontrol>`_
-* `squashFactorMax <coreconcepts.html#squashfactormax>`_
-* `squashFactorMin <coreconcepts.html#squashfactormin>`_
-* `squashMeasure <coreconcepts.html#squashmeasure>`_
+---
 
---------
+#### segmentMidIKControl
 
-segmentMidIKControl
-^^^^^^^^^^^^^^^^^^^^^
+`bool` | This to setup an extra midIK control on the segment from one point of articulation to the other when you have roll joints.
 
-``bool`` | This to setup an extra midIK control on the segment from one point of articulation to the other when you have roll joints.
+---
 
---------
+#### Controls
 
-Controls
-^^^^^^^^^^
-
-.. figure::  http://mrsdocs.cgmonastery.com/_images/head_rigControls_01.png
-    :width: 400
-    :align: center
-    :figclass: align-right
+<img src="http://mrsdocs.cgmonastery.com/_images/head_rigControls_01.png" width="400px">
 
 The kinds of controls you see will depend on your rig options for the rigBlock. In our case we start with something like this.
 
---------
+---
 
-Settings
-""""""""
+##### Settings
 
-The settings ``[1]``  we've talked about on the spine. The gear is our standard settings shape when no cog is used.
+The settings `[1]` we've talked about on the spine. The gear is our standard settings shape when no cog is used.
 
-.. note:: Many of these attributes would not be on this control should we have a separate settings control
+> **note**
+>
+> Many of these attributes would not be on this control should we have a separate settings control
 
---------
-
-**Attributes**
-
-* **FKIK** | ``float`` |  Blend between fk/ik mode. It controls that blend as well as the visibility of those controls.
-* visSub | ``bool`` | Whether or not the subcontrols of this rig section are visible. In our case, we only have one. If we had used more joints than controls, we'd have more of these.
-* **visRoot** | ``bool`` | Toggle visibility of the root control for the se
-* **visDirect** | ``bool`` | Whether or not the per joint controls of this rig section are visible. By default they are cube curves. When the build option of proxyDirect is checked. The proxy mesh replaces those curves.
-* **blendParam** | ``float`` | Determines how the joints follow the ribbon surface. Floating evenly or fixed to their attach point
-* **blendAim** | ``float`` | Blend the aim setup on or off. Also controls visibility of the aimControl
-
---------
-
-FK Neck
-"""""""""""
-The FK head  ``[3]``  is the default on head setups currently so it's what we see.
-
+---
 
 **Attributes**
 
-* **axisAim/Up** | ``enum`` |  Settings for our aiming system. If you use raycast aiming or other systems these settings will be used per control. If no settings are found, the global defaults will be used.
+- **FKIK** | `float` | Blend between fk/ik mode. It controls that blend as well as the visibility of those controls.
+- visSub | `bool` | Whether or not the subcontrols of this rig section are visible. In our case, we only have one. If we had used more joints than controls, we'd have more of these.
+- **visRoot** | `bool` | Toggle visibility of the root control for the se
+- **visDirect** | `bool` | Whether or not the per joint controls of this rig section are visible. By default they are cube curves. When the build option of proxyDirect is checked. The proxy mesh replaces those curves.
+- **blendParam** | `float` | Determines how the joints follow the ribbon surface. Floating evenly or fixed to their attach point
+- **blendAim** | `float` | Blend the aim setup on or off. Also controls visibility of the aimControl
 
+---
 
---------
+##### FK Neck
 
-Segment Handles
-""""""""""""""""
-The segment handles ``[4]`` control the ribbon for the segment joints. The number you see will be determined by our build options.
+The FK head `[3]` is the default on head setups currently so it's what we see.
 
 **Attributes**
 
-* **followRoot** | ``float`` |  What the control follows. Be it the root or the blend frame.
-* **space** | ``enum`` |  OPTIONAL | Added when the ``spaceSwitch_direct`` option is on. Setup by the dynParent System. Space would denote a parent setup.
+- **axisAim/Up** | `enum` | Settings for our aiming system. If you use raycast aiming or other systems these settings will be used per control. If no settings are found, the global defaults will be used.
 
---------
+---
+
+##### Segment Handles
+
+The segment handles `[4]` control the ribbon for the segment joints. The number you see will be determined by our build options.
+
+**Attributes**
+
+- **followRoot** | `float` | What the control follows. Be it the root or the blend frame.
+- **space** | `enum` | OPTIONAL | Added when the `spaceSwitch_direct` option is on. Setup by the dynParent System. Space would denote a parent setup.
+
+---
 
 We need to toggle a few options to see some more:
 
-* Settings
-    * ``blendAim`` |  1.0
-    * ``FKIK`` | 1.0
-    * ``visRoot`` | True
+- Settings
+  - `blendAim` | 1.0
+  - `FKIK` | 1.0
+  - `visRoot` | True
 
---------
+---
 
-IK Controls
-""""""""""""
+##### IK Controls
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/head_rigControls_02.png
-    :width: 400
-    :align: center
-    :figclass: align-right
+<img src="http://mrsdocs.cgmonastery.com/_images/head_rigControls_02.png" width="400px">
 
-IK Head/IK Base
-""""""""""""""""""
+##### IK Head/IK Base
 
-The IK head  ``[1]``  and IK Base ``[2]`` are the ik control for the neck as well.
+The IK head `[1]` and IK Base `[2]` are the ik control for the neck as well.
 
-**Attributes**
-* **axisAim/Up** | ``enum`` |  Settings for our aiming system. If you use raycast aiming or other systems these settings will be used per control. If no settings are found, the global defaults will be used.
-* **orientTo** | ``enum`` | Setup by the dynParent System. orientTo would denote a point/Orient setup with orientTo setting the orient target and follow the position target
-* **follow** | ``enum`` | ...
+**Attributes** \* **axisAim/Up** | `enum` | Settings for our aiming system. If you use raycast aiming or other systems these settings will be used per control. If no settings are found, the global defaults will be used. \* **orientTo** | `enum` | Setup by the dynParent System. orientTo would denote a point/Orient setup with orientTo setting the orient target and follow the position target \* **follow** | `enum` | ...
 
---------
+---
 
-Mid IK
-""""""""""""
+##### Mid IK
 
-The midIK ``[3]`` is only created when that option is selected.
+The midIK `[3]` is only created when that option is selected.
 
-**Attributes**
-* **axisAim/Up** | ``enum`` |  Settings for our aiming system. If you use raycast aiming or other systems these settings will be used per control. If no settings are found, the global defaults will be used.
+**Attributes** \* **axisAim/Up** | `enum` | Settings for our aiming system. If you use raycast aiming or other systems these settings will be used per control. If no settings are found, the global defaults will be used.
 
+---
 
---------
+##### Root Control
 
-Root Control
-""""""""""""""
-
-The root control's ``[4]`` visibility is controlled by the settings. As we turned it on we can see it. It is a dag under which the rig is parented and as such legs you move the whole section of the rig when necessary.
+The root control's `[4]` visibility is controlled by the settings. As we turned it on we can see it. It is a dag under which the rig is parented and as such legs you move the whole section of the rig when necessary.
 
 **Attributes**
 
-* **axisAim/Up** | ``enum`` |  Settings for our aiming system. If you use raycast aiming or other systems these settings will be used per control. If no settings are found, the global defaults will be used.
-* **space** | ``enum`` | OPTIONAL | Added when the spaceSwitch_direct option is on. Setup by the dynParent System. Space would denote a parent setup.
+- **axisAim/Up** | `enum` | Settings for our aiming system. If you use raycast aiming or other systems these settings will be used per control. If no settings are found, the global defaults will be used.
+- **space** | `enum` | OPTIONAL | Added when the spaceSwitch_direct option is on. Setup by the dynParent System. Space would denote a parent setup.
 
---------
+---
 
-Head Aim Control
-""""""""""""""""""
+##### Head Aim Control
 
-The root control's ``[5]`` visibility is blendAim turning on or off. This was added at a client request and is optional. When on, the head will aim at the target and rotating the blend aim on it's z axis (aliased to tilt) will tilt the head.
+The root control's `[5]` visibility is blendAim turning on or off. This was added at a client request and is optional. When on, the head will aim at the target and rotating the blend aim on it's z axis (aliased to tilt) will tilt the head.
 
 **Attributes**
 
-* **axisAim/Up** | ``enum`` |  Settings for our aiming system. If you use raycast aiming or other systems these settings will be used per control. If no settings are found, the global defaults will be used.
+- **axisAim/Up** | `enum` | Settings for our aiming system. If you use raycast aiming or other systems these settings will be used per control. If no settings are found, the global defaults will be used.
 
---------
+---
 
-Direct Controls
-""""""""""""""""""
+##### Direct Controls
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/head_rigControls_03.png
-    :width: 200
-    :align: center
-    :figclass: align-right
+<img src="http://mrsdocs.cgmonastery.com/_images/head_rigControls_03.png" width="200px">
 
 We need to toggle an option to see some more:
 
-* Settings
-    * ``visDirect`` |  True
+- Settings
+  - `visDirect` | True
 
-The direct controls's ``[1]`` visibility is controlled by the attribute we just changed. These are per joint controls for when the animator needs the highest fidelity of control.
+The direct controls's `[1]` visibility is controlled by the attribute we just changed. These are per joint controls for when the animator needs the highest fidelity of control.
 
 The default shape for these is the cube you see above. However, when you create a proxy mesh these shapes are replaced by the proxy geo with a transparent shader set to them to make them selectable.
 
 **Attributes**
 
-* **space** | ``enum`` | OPTIONAL | Added when the spaceSwitch_direct option is on. Setup by the dynParent System. Space would denote a parent setup.
+- **space** | `enum` | OPTIONAL | Added when the spaceSwitch_direct option is on. Setup by the dynParent System. Space would denote a parent setup.
 
---------
+---
 
-visControl
-""""""""""""""""""
+##### visControl
 
 On master. Rember back on the master. The master settings has a new attribute registered with every module that builds that lets us see/interact with our rig guts.
 
 **Attributes**
 
-* **neckLongHeadRig** | ``bool`` |  toggle to hide/see but not touch/touch the rig guts
+- **neckLongHeadRig** | `bool` | toggle to hide/see but not touch/touch the rig guts
 
---------
+---
 
-Post
-------------
+### Post
 
-Settings
-^^^^^^^^^^
+#### Settings
 
-Shared
-""""""""""
+##### Shared
 
-* `proxyDirect <coreconcepts.html#proxydirect>`_
-* `proxyGeoRoot <coreconcepts.html#proxygeoroot>`_
+- [proxyDirect](coreconcepts.html#proxydirect)
+- [proxyGeoRoot](coreconcepts.html#proxygeoroot)
 
---------
+---
 
-Road Map
-------------
+### Road Map
 
-* `Soft IK <general.html#soft-ik>`_
+- [Soft IK](general.html#soft-ik)
 
+---
 
---------
-
-Known Issues
-------------
+### Known Issues
 
 None
 
---------
+---
 
-Change Log
-------------
+### Change Log
 
-2019
-^^^^^^
+#### 2019
 
-April
-""""""
-* FK build | build with no ik now
+##### April
 
---------
+- FK build | build with no ik now
 
-February
-""""""""""
-* Docs updated | Some new images, added special calls and UI sections first pass
-* Added RP vector handle for consistency
-* LoftList implemented
+---
 
---------
+##### February
 
-January
-""""""""
+- Docs updated | Some new images, added special calls and UI sections first pass
+- Added RP vector handle for consistency
+- LoftList implemented
 
-* Reworked neck twist setup some for low counts.
-* Aim head now will drive neck twist
-* Docs | Initial pass
+---
 
+##### January
 
-------
+- Reworked neck twist setup some for low counts.
+- Aim head now will drive neck twist
+- Docs | Initial pass
 
-HAND
-===========
+---
+
+## HAND
 
 Last Updated: 04.18.2019
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/hand_progress_0226_01.png
-    :width: 500
-    :align: center
-    :figclass: align-center
+<img src="http://mrsdocs.cgmonastery.com/_images/hand_progress_0226_01.png" width="500px">
 
-    HAND - blockFrame for digits
+This block is in very alpha state. This is our first [blockFrame rigBlock](coreconcepts.html#blockframe) . It's our digit handler or HAND for short.
 
-This block is in very alpha state. This is our first `blockFrame rigBlock <coreconcepts.html#blockframe>`_ . It's our digit handler or HAND for short.
+---
 
---------
-
-Profiles
------------
+### Profiles
 
 Block profiles may have their settings changed at will. These are simply presets.
 
 **General notes:**
 
-* Profiles are initially loaded at creation but they should be able to be safely loaded at ``define`` state
-* Distances are stored in ``cm`` (maya's base unit)
-* Some settings are overridden by the buildProfile settings. For example some game buildProfiles will have endJoints off.
+- Profiles are initially loaded at creation but they should be able to be safely loaded at `define` state
+- Distances are stored in `cm` (maya's base unit)
+- Some settings are overridden by the buildProfile settings. For example some game buildProfiles will have endJoints off.
 
---------
+---
 
-Human
-^^^^^^^^^
+#### Human
 
-* ``numFinger`` | 4
-* ``numThumbInner`` | 1
-* ``numThumbOuter`` | 0
-* ``fingerProfile`` | finger3
-* ``definePose`` | relax
+- `numFinger` | 4
+- `numThumbInner` | 1
+- `numThumbOuter` | 0
+- `fingerProfile` | finger3
+- `definePose` | relax
 
---------
+---
 
-Toon
-^^^^^^^^^
+#### Toon
 
-* ``numFinger`` | 3
-* ``numThumbInner`` | 1
-* ``numThumbOuter`` | 0
-* ``fingerProfile`` | finger3
-* ``definePose`` | relax
+- `numFinger` | 3
+- `numThumbInner` | 1
+- `numThumbOuter` | 0
+- `fingerProfile` | finger3
+- `definePose` | relax
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/hand_toonTest.gif
-    :width: 500
-    :align: center
-    :figclass: align-center
+<img src="http://mrsdocs.cgmonastery.com/_images/hand_toonTest.gif" width="500px">
 
-    HAND - blockFrame for digits
+---
 
---------
+#### Paw
 
-Paw
-^^^^^^^^^
+- `numFinger` | 4
+- `numThumbInner` | 0
+- `numThumbOuter` | 0
+- `fingerProfile` | finger1
+- `definePose` | wide
 
-* ``numFinger`` | 4
-* ``numThumbInner`` | 0
-* ``numThumbOuter`` | 0
-* ``fingerProfile`` | finger1
-* ``definePose`` | wide
+---
 
---------
-
-Workflow
------------
+### Workflow
 
 Roughly how hands are intended to be used.
 
-#. Place your arm or leg or whatever how you want it. When you're ready for your hand...
-#. Add a hand and set the blockParent to the thing it should follow and set the attachPoint
-#. Snap it to the end handle of the thing it should follow
-#. Size it using the base size and the handles
-#. Set your finger count and other options
-#. Verify your drivers
-#. Tweak those settings to shape and position
-#. Verify your subBlocks
-#. Push those subBlocks to template state
-#. Snap/Shape align those blocks
-#. Build and iterate to find a setup you like best
-#. When you're happy, mirror those subBlocks to the other side with or without a hand
+1.  Place your arm or leg or whatever how you want it. When you're ready for your hand...
+2.  Add a hand and set the blockParent to the thing it should follow and set the attachPoint
+3.  Snap it to the end handle of the thing it should follow
+4.  Size it using the base size and the handles
+5.  Set your finger count and other options
+6.  Verify your drivers
+7.  Tweak those settings to shape and position
+8.  Verify your subBlocks
+9.  Push those subBlocks to template state
+10. Snap/Shape align those blocks
+11. Build and iterate to find a setup you like best
+12. When you're happy, mirror those subBlocks to the other side with or without a hand
 
---------
+---
 
-Special Calls
-----------------
+### Special Calls
 
-verify_drivers
-^^^^^^^^^^^^^^^^
+#### verify_drivers
 
 Builds the drivers from our eventual rigBlocks to be driven by the system
 
---------
+---
 
-verify_subBlocks
-^^^^^^^^^^^^^^^^^^^
+#### verify_subBlocks
 
 Checks and/or rebuilds the rigBlocks driven by this rigBlock. Typically LIMB block fingers or thumbs.
 
---------
+---
 
-subBlock_align
-^^^^^^^^^^^^^^^^^^
+#### subBlock_align
 
 Call to snap/shape rig blocks to the blockFrame.
 
---------
+---
 
-mBlockArg
-^^^^^^^^^^^^
+#### mBlockArg
 
 str/mNode | What we want to process. If none, it does them all. If a rigBlock passed that has this as it's blockFrame, will use that one.
 
---------
+---
 
-templateScale
-^^^^^^^^^^^^^^^
+#### templateScale
 
 enum | Whether to scale the template loft curves or not
 
+---
 
---------
+### UI
 
-UI
-----------------
-
-.. figure::  http://mrsdocs.cgmonastery.com/_images/hand_ui_02272019.png
-    :width: 150
-    :align: center
-    :figclass: align-right
+<img src="http://mrsdocs.cgmonastery.com/_images/hand_ui_02272019.png" width="150px">
 
 Has right click menu via mrsBuilder.
 
-* ``Verify Drivers`` | Rebuilds the drivers. If you change the finger count for example you'd want to do this
-* Sub
-    * ``Verify`` | Make sure we have the driven rigBlocks we expect
-    * ``Rebuild`` | Force a rebuild on the sub blocks
-    * ``Snap`` | Position and orient relevant handles
-    * ``Shape`` | Cast shape the loft curves as well as position and orient relevant handles
-    
---------
+- `Verify Drivers` | Rebuilds the drivers. If you change the finger count for example you'd want to do this
+- Sub
+  - `Verify` | Make sure we have the driven rigBlocks we expect
+  - `Rebuild` | Force a rebuild on the sub blocks
+  - `Snap` | Position and orient relevant handles
+  - `Shape` | Cast shape the loft curves as well as position and orient relevant handles
 
-Define
-----------------
+---
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/hand_define.gif
-    :width: 500
-    :align: center
-    :figclass: align-center
-    
-Shapes
-^^^^^^^^^
+### Define
 
-Bounding box
-""""""""""""""
+<img src="http://mrsdocs.cgmonastery.com/_images/hand_define.gif" width="500px">
+
+#### Shapes
+
+##### Bounding box
 
 The size of this object is defined by the baseSize attr. When you define the block the define handles are spaced within this volume. So roughly sizing this to your hand will aid you in more quickly getting to what you want.
 
---------
+---
 
-Define Handles
-""""""""""""""""
+##### Define Handles
 
 The little balls you see are to be used to roughly approximate the boundaries of the hand. The thumbs are more direct than the fingers which will sub split based on finger count.
 
---------
+---
 
-Vector Handles
-"""""""""""""""
+##### Vector Handles
 
 The Thumbs have vector handles which will be more clear once we have our drivers verified.
 
---------
+---
 
-Settings
-^^^^^^^^^^^^^
+#### Settings
 
-baseSize
-""""""""""""
-``float3`` | We've used this before. The important thing here is that you change the size and the redefine to have the define handles lay themselves out in the volume represented.
+##### baseSize
 
---------
+`float3` | We've used this before. The important thing here is that you change the size and the redefine to have the define handles lay themselves out in the volume represented.
 
-definePose
-""""""""""""
-``enum`` | What positional layout do we want our initial define handles in our volume. The base vector for the thumbs are changed by this setting.
+---
 
-* ``wide`` | Layed out on a plane as much as possible
-* ``relax`` | Slightly rounded layout.
+##### definePose
 
---------
+`enum` | What positional layout do we want our initial define handles in our volume. The base vector for the thumbs are changed by this setting.
 
-fingerProfile
-""""""""""""""
+- `wide` | Layed out on a plane as much as possible
+- `relax` | Slightly rounded layout.
 
-``enum`` | What LIMB profile do we want our sub blocks to use.
+---
 
-* ``finger1`` | Single section finger
-* ``finger2`` | Two section finger
-* ``finger3`` | Three section finger. DEFAULT.
-* ``thumb`` | Single section finger
+##### fingerProfile
 
-State Goals
-^^^^^^^^^^^^
+`enum` | What LIMB profile do we want our sub blocks to use.
+
+- `finger1` | Single section finger
+- `finger2` | Two section finger
+- `finger3` | Three section finger. DEFAULT.
+- `thumb` | Single section finger
+
+#### State Goals
 
 What are we looking for at this state?
 
-* **Position and orientation** of the rigBlock
-* **Size** using the base size
-* **Shape** the general shape of the hand with the define handles
+- **Position and orientation** of the rigBlock
+- **Size** using the base size
+- **Shape** the general shape of the hand with the define handles
 
---------
+---
 
-Drivers
-----------------
+### Drivers
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/hand_drivers_base.png
-    :width: 500
-    :align: center
-    :figclass: align-center
+<img src="http://mrsdocs.cgmonastery.com/_images/hand_drivers_base.png" width="500px">
 
 This block as a special sub state when the drivers are. When you verify the drivers you'll see something like this (note, default material on)
 
-Settings
-^^^^^^^^^^
+#### Settings
 
 There are a number of settings that affect our drivers.
 
-numFinger
-""""""""""
+##### numFinger
 
-``int`` | How many fingers do you want spread on our frame
+`int` | How many fingers do you want spread on our frame
 
---------
+---
 
-numThumbInner
-""""""""""""""
+##### numThumbInner
 
-``int`` | How many inner thumbs do you want. Inner thumb is what we have as humans. Only one supported for now.
+`int` | How many inner thumbs do you want. Inner thumb is what we have as humans. Only one supported for now.
 
---------
+---
 
-thumbInner_0_scaleX/Y_X and finger_X_scaleX/Y_X
-""""""""""""""""""""""""""""""""""""""""""""""""""
+##### thumbInner_0_scaleX/Y_X and finger_X_scaleX/Y_X
 
-``float datList`` | Current iteration on shaping the hand at this state. You have x/y scale control per driver per finger/thumb
+`float datList` | Current iteration on shaping the hand at this state. You have x/y scale control per driver per finger/thumb
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/hand_drivers_change.gif
-    :width: 500
-    :align: center
-    :figclass: align-center
-    
---------
+<img src="http://mrsdocs.cgmonastery.com/_images/hand_drivers_change.gif" width="500px">
 
-paramFingerStart_X / paramFingerEnd_X
-""""""""""""""""""""""""""""""""""""""
-``float datList`` | How you can slide the digits across the curves for more finese in placement
+---
 
-paramSplit_X
-""""""""""""""
+##### paramFingerStart_X / paramFingerEnd_X
 
-``float datList`` | Where you want the breaks in the digits. Currently setup for 2 but plan on expanding in future.
+`float datList` | How you can slide the digits across the curves for more finese in placement
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/hand_paraSplit.gif
-    :width: 500
-    :align: center
-    :figclass: align-center
-    
---------
+##### paramSplit_X
 
-SubBlocks
-----------------
+`float datList` | Where you want the breaks in the digits. Currently setup for 2 but plan on expanding in future.
+
+<img src="http://mrsdocs.cgmonastery.com/_images/hand_paraSplit.gif" width="500px">
+
+---
+
+### SubBlocks
 
 The idea of the blockFrame is it eventually creates the fingers/thumbs we need to make the actual hand work.
 
 Using the ui, you can:
 
-* Verify or rebuild subblocks
-* Snap align them
-* Shape align them
-* Mirror to the other side
-* Self mirror (why you would want to we're not sure but the tech was there from the facial stuff so).
+- Verify or rebuild subblocks
+- Snap align them
+- Shape align them
+- Mirror to the other side
+- Self mirror (why you would want to we're not sure but the tech was there from the facial stuff so).
 
---------
+---
 
-Known Issues
-------------
+### Known Issues
 
-* Param split setup for 2 and doesn't honor extra splits though it will still build fine
-* You need to push mirror a couple of times when mirroring HAND rigBlocks.
+- Param split setup for 2 and doesn't honor extra splits though it will still build fine
+- You need to push mirror a couple of times when mirroring HAND rigBlocks.
 
---------
+---
 
-Change Log
-------------
+### Change Log
 
-2019
-^^^^^^
+#### 2019
 
-April
-""""""
-* FK build | build with no ik now
+##### April
 
---------
+- FK build | build with no ik now
 
-February
-""""""""""
-* Docs
-* First Implementation
+---
 
+##### February
 
+- Docs
+- First Implementation
 
-------
+---
 
-BROW
-===========
+## BROW
 
 Last Updated: 08.20.2020
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/brow_rigged.gif
-    :width: 600
-    :align: center
-    :figclass: align-center
-    
---------
+<img src="http://mrsdocs.cgmonastery.com/_images/brow_rigged.gif" width="600px">
 
-Profiles
-^^^^^^^^^
+---
+
+#### Profiles
 
 Still ironing these out...
 
---------
+---
 
-Define
-----------------
+### Define
 
-Workflow
-^^^^^^^^^
+#### Workflow
 
-#. Place the block root between the brows
-#. Use the ``boundingBox`` attr to kinda frame in the brow. 
+1.  Place the block root between the brows
+2.  Use the `boundingBox` attr to kinda frame in the brow.
 
-    * The bottom line should be under the typical brow line just above the ye
-    * The second line just frame in the eyebrow ridge
-    * The top should be the top of the forehead
-    
-#. Redefine it to push that new size to the define handles
+    > - The bottom line should be under the typical brow line just above the ye
+    > - The second line just frame in the eyebrow ridge
+    > - The top should be the top of the forehead
 
+3.  Redefine it to push that new size to the define handles
 
-.. note:: 
-    You can snap state handles to a selected mesh with the right click pop up in Builder 
+> **note**
+>
+> You can snap state handles to a selected mesh with the right click pop up in Builder
 
---------
+---
 
-Shapes
-^^^^^^^^^
+#### Shapes
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/brow_define.gif
-    :width: 500
-    :align: center
-    :figclass: align-center
-    
+<img src="http://mrsdocs.cgmonastery.com/_images/brow_define.gif" width="500px">
 
-Bounding box
-""""""""""""""
+##### Bounding box
 
 Open Cube shape that changes with the boundingBox frame for the brow. Subsequent rebuilding of define after changing this will reposition the define handles within that volume.
 
---------
+---
 
-Define Handles
-""""""""""""""""
+##### Define Handles
 
-The little balls you see are to be used to roughly frame in the brow. 
+The little balls you see are to be used to roughly frame in the brow.
 
-* You can use the ui to snap handles to selected mesh
-* Making your geo a live surface is also a good way to handle this
-* Raycast handles is yet another option
+- You can use the ui to snap handles to selected mesh
+- Making your geo a live surface is also a good way to handle this
+- Raycast handles is yet another option
 
-.. note:: 
-    Size of define handles dictated by ``jointRadius``
-    
---------
+> **note**
+>
+> Size of define handles dictated by `jointRadius`
 
-Settings
-^^^^^^^^^
+---
 
-boundingBox
-""""""""""""""""
-``float3`` | This controls the bounding box volume
+#### Settings
 
---------
+##### boundingBox
 
-jointRadius
-""""""""""""""""
-``float`` | At this point, this affects define handle size. It also affects some handle sizes later on
+`float3` | This controls the bounding box volume
 
---------
+---
 
-Form
-----------------
+##### jointRadius
 
-Workflow
-^^^^^^^^^
+`float` | At this point, this affects define handle size. It also affects some handle sizes later on
 
-#. See if you have enough handles to get the general shape before getting too far. If not, up the ``formBrowNum`` or ``formForeheadNum``
-#. Place the form handles to conform the brow surface to your character
+---
 
-.. note:: 
-    You can snap state handles to a selected mesh with the right click pop up in Builder 
+### Form
 
---------
+#### Workflow
 
-Shapes
-^^^^^^^^^
+1.  See if you have enough handles to get the general shape before getting too far. If not, up the `formBrowNum` or `formForeheadNum`
+2.  Place the form handles to conform the brow surface to your character
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/brow_form.gif
-    :width: 500
-    :align: center
-    :figclass: align-center
+> **note**
+>
+> You can snap state handles to a selected mesh with the right click pop up in Builder
 
-Surface
-""""""""""""""
+---
+
+#### Shapes
+
+<img src="http://mrsdocs.cgmonastery.com/_images/brow_form.gif" width="500px">
+
+##### Surface
 
 Just like most of our blocks, this one has a surface to help convey what the shape is we'll be deforming.
 
---------
+---
 
-Form Handles
-""""""""""""""""
+##### Form Handles
 
 The little balls you see are to be used to control our surface.
 
-* ``formForeheadNum`` | ``int`` | Controls the number of form handle rows from brow ridge to peak
-* ``formBrowNum`` | ``int`` | Controls the number of form handle rows from brow bottom to ridge
+- `formForeheadNum` | `int` | Controls the number of form handle rows from brow ridge to peak
+- `formBrowNum` | `int` | Controls the number of form handle rows from brow bottom to ridge
 
-.. note:: 
-    Changing either of these options requires a form rebuild
-    
+> **note**
+>
+> Changing either of these options requires a form rebuild
 
---------
+---
 
-Settings
-^^^^^^^^^
+#### Settings
 
-numSplitU/V
-""""""""""""""""
-``int`` | Splits for the u/v of the surface to get more or less detail on the 
+##### numSplitU/V
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/brow_uv.gif
-    :width: 500
-    :align: center
-    :figclass: align-center
+`int` | Splits for the u/v of the surface to get more or less detail on the
 
---------
+<img src="http://mrsdocs.cgmonastery.com/_images/brow_uv.gif" width="500px">
 
-Prerig
-----------------
-    
+---
 
-Workflow
-^^^^^^^^^
+### Prerig
 
-#. Check the prerig handle counts (joint and handles) to make sure you have as many as you want. If not, change and rebuild.
-#. Place anchors where you want them as these move the other controls
-#. Orient and tweak the control dag handles how you want your brow controls oriented
-#. Check the joint specfic control placement
-#. Check your depths with ``conDirectOffset``, ``controlOffset`` and ``jointDepth``
+#### Workflow
 
-.. note:: 
-    You can aim prerig handles along the brow chains with the right click pop up in Builder 
+1.  Check the prerig handle counts (joint and handles) to make sure you have as many as you want. If not, change and rebuild.
+2.  Place anchors where you want them as these move the other controls
+3.  Orient and tweak the control dag handles how you want your brow controls oriented
+4.  Check the joint specfic control placement
+5.  Check your depths with `conDirectOffset`, `controlOffset` and `jointDepth`
 
---------
+> **note**
+>
+> You can aim prerig handles along the brow chains with the right click pop up in Builder
 
-Shapes
-^^^^^^^^^
+---
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/brow_prerig.gif
-    :width: 500
-    :align: center
-    :figclass: align-center
+#### Shapes
+
+<img src="http://mrsdocs.cgmonastery.com/_images/brow_prerig.gif" width="500px">
 
 The brow uses general face handles which you can find more about here:
 
-* `Face Handles <coreconcepts.html#face-handles>`_
+- [Face Handles](coreconcepts.html#face-handles)
 
---------
+---
 
-Settings
-^^^^^^^^^
+#### Settings
 
---------
+---
 
-browType
-""""""""""""""""
-``enum`` | The ribbon for the brow. Whether you want that split or continuous
+##### browType
 
-* ``full`` | No center setup
-* ``split`` | Control only
-* ``side`` | **NOT IMPLEMENTED**
+`enum` | The ribbon for the brow. Whether you want that split or continuous
 
---------
+- `full` | No center setup
+- `split` | Control only
+- `side` | **NOT IMPLEMENTED**
 
-buildCenter
-""""""""""""""""
-``enum`` | What kind of center control do we want 
+---
 
-* ``none`` | No center setup
-* ``dag`` | Control only
-* ``joint`` | Control and joint
+##### buildCenter
 
---------
+`enum` | What kind of center control do we want
 
-conDirectOffset
-""""""""""""""""
-``float`` | Distance direct controls offset from surface 
+- `none` | No center setup
+- `dag` | Control only
+- `joint` | Control and joint
 
---------
+---
 
-controlOffset
-""""""""""""""""
-``float`` | Distance main control shapes offset from surface 
+##### conDirectOffset
 
---------
+`float` | Distance direct controls offset from surface
 
-numBrowControls
-""""""""""""""""
-``int`` | Number of brow controls on each side. You want at least 2, otherwise just use a Handle
+---
 
---------
+##### controlOffset
 
-numBrowJoints
-""""""""""""""""
-``int`` | Number of brow joints on each side. We usually do between 3 and 5 depending on character and project needs
+`float` | Distance main control shapes offset from surface
 
---------
+---
 
-jointDepth
-""""""""""""""""
-``float`` | Distance joint dags and shapes inset from surface 
+##### numBrowControls
 
---------
+`int` | Number of brow controls on each side. You want at least 2, otherwise just use a Handle
 
-Joint
-----------------
+---
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/brow_joint.gif
-    :width: 500
-    :align: center
-    :figclass: align-center
+##### numBrowJoints
 
+`int` | Number of brow joints on each side. We usually do between 3 and 5 depending on character and project needs
 
-Workflow
-^^^^^^^^^
+---
 
-#. Check where the joints are connected to on their parent especially if on a segment head to follow where you want.
-#. Make sure you have the joint count you want
+##### jointDepth
 
-Settings
-^^^^^^^^^
+`float` | Distance joint dags and shapes inset from surface
 
-Shared
-"""""""""""""""""
+---
 
-* `attachPoint <coreconcepts.html#attachPoint>`_
-* `attachIndex <coreconcepts.html#attachIndex>`_
+### Joint
 
---------
+<img src="http://mrsdocs.cgmonastery.com/_images/brow_joint.gif" width="500px">
 
-Rig
-----------------
+#### Workflow
 
-Settings
-^^^^^^^^^
+1.  Check where the joints are connected to on their parent especially if on a segment head to follow where you want.
+2.  Make sure you have the joint count you want
 
-Shared
-"""""""""""""""""
+#### Settings
 
-* `buildSDK <coreconcepts.html#buildsdk>`_
-* `ribbonAim <coreconcepts.html#ribbonaim>`_
-* `ribbonConnectBy <coreconcepts.html#ribbonconnectby>`_
-* `ribbonParam <coreconcepts.html#ribbonparam>`_
-* `scaleSetup <coreconcepts.html#scalesetup>`_
-* `squash <coreconcepts.html#squash>`_
-* `squashExtraControl <coreconcepts.html#squashextracontrol>`_
-* `squashFactorMax <coreconcepts.html#squashfactormax>`_
-* `squashFactorMin <coreconcepts.html#squashfactormin>`_
-* `squashMeasure <coreconcepts.html#squashmeasure>`_
+##### Shared
 
---------
+- [attachPoint](coreconcepts.html#attachPoint)
+- [attachIndex](coreconcepts.html#attachIndex)
 
-Special Calls
-----------------
+---
 
-uiFunc_snapStateHandles
-^^^^^^^^^^^^^^^^^^^^^^^^^^
+### Rig
+
+#### Settings
+
+##### Shared
+
+- [buildSDK](coreconcepts.html#buildsdk)
+- [ribbonAim](coreconcepts.html#ribbonaim)
+- [ribbonConnectBy](coreconcepts.html#ribbonconnectby)
+- [ribbonParam](coreconcepts.html#ribbonparam)
+- [scaleSetup](coreconcepts.html#scalesetup)
+- [squash](coreconcepts.html#squash)
+- [squashExtraControl](coreconcepts.html#squashextracontrol)
+- [squashFactorMax](coreconcepts.html#squashfactormax)
+- [squashFactorMin](coreconcepts.html#squashfactormin)
+- [squashMeasure](coreconcepts.html#squashmeasure)
+
+---
+
+### Special Calls
+
+#### uiFunc_snapStateHandles
 
 Snap the state handles to a selected mesh
 
---------
+---
 
-uiFunc_aimPreHandles Handles
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+#### uiFunc_aimPreHandles Handles
 
 Aim the brow pre handles along the chain
 
---------
+---
 
-UI
-----------------
+### UI
 
 Has right click menu via mrsBuilder.
 
-* ``Snap State Handles`` | Snap the state handles to a selected mesh
-* ``Aim Pre Handles`` | Aim the brow pre handles along the chain
+- `Snap State Handles` | Snap the state handles to a selected mesh
+- `Aim Pre Handles` | Aim the brow pre handles along the chain
 
+---
 
---------
+### Change Log
 
-Change Log
-------------
+#### 2020
 
-2020
-^^^^^^
+##### Summer
 
-Summer
-""""""""
-* Docs | first pass
-* Initial scale work
+- Docs | first pass
+- Initial scale work
 
---------
+---
 
-2019
-^^^^^^
+#### 2019
 
-* First Implementation
+- First Implementation
 
+---
 
-------
-
-MUZZLE
-===========
+## MUZZLE
 
 Last Updated: 09.02.2020
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/muzzle_rigged.gif
-    :width: 600
-    :align: center
-    :figclass: align-center
-    
---------
+<img src="http://mrsdocs.cgmonastery.com/_images/muzzle_rigged.gif" width="600px">
 
-Profiles
-----------------
+---
+
+### Profiles
 
 Still ironing these out...
 
---------
+---
 
-Define
-----------------
+### Define
 
-Workflow
-^^^^^^^^^
+#### Workflow
 
-#. Place the block root at the chin
-#. Use the ``boundingBox`` attr to kinda frame in the muzzle. 
+1.  Place the block root at the chin
+2.  Use the `boundingBox` attr to kinda frame in the muzzle.
 
-    * The bottom line should be at the chin going back to about the ear
-    * The sides should frame in the jaw
-    * Depth shokd be to around the ear on a human face
-    * The top should be bridge of the nose
-    
-#. Redefine it to push that new size to the define handles
+    > - The bottom line should be at the chin going back to about the ear
+    > - The sides should frame in the jaw
+    > - Depth shokd be to around the ear on a human face
+    > - The top should be bridge of the nose
 
+3.  Redefine it to push that new size to the define handles
 
-.. note:: 
-    You can snap state handles to a selected mesh with the right click pop up in Builder 
+> **note**
+>
+> You can snap state handles to a selected mesh with the right click pop up in Builder
 
---------
+---
 
-Shapes
-^^^^^^^^^
+#### Shapes
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/muzzle_define.gif
-    :width: 500
-    :align: center
-    :figclass: align-center
-    
+<img src="http://mrsdocs.cgmonastery.com/_images/muzzle_define.gif" width="500px">
 
-Bounding box
-""""""""""""""
+##### Bounding box
 
 Open Cube shape that changes with the boundingBox frame for the muzzle. Subsequent rebuilding of define after changing this will reposition the define handles within that volume.
 
---------
+---
 
-Define Handles
-""""""""""""""""
+##### Define Handles
 
-The little balls you see are to be used to roughly frame in the brow. 
+The little balls you see are to be used to roughly frame in the brow.
 
-* You can use the ui to snap handles to selected mesh
-* Making your geo a live surface is also a good way to handle this
-* Raycast handles is yet another option
+- You can use the ui to snap handles to selected mesh
+- Making your geo a live surface is also a good way to handle this
+- Raycast handles is yet another option
 
-.. note:: 
-    Size of define handles dictated by ``jointRadius``
-    
---------
+> **note**
+>
+> Size of define handles dictated by `jointRadius`
 
-Settings
-^^^^^^^^^
+---
 
-boundingBox
-""""""""""""""""
-``float3`` | This controls the bounding box volume
+#### Settings
 
+##### boundingBox
 
---------
+`float3` | This controls the bounding box volume
 
-faceType
-""""""""""""""""
-``enum`` | What face profile for initial define setup. Still working through this one
+---
 
-* ``default`` | Human
-* ``muzzle`` | Canine/feline
-* ``beak`` | Noseless
+##### faceType
 
+`enum` | What face profile for initial define setup. Still working through this one
 
+- `default` | Human
+- `muzzle` | Canine/feline
+- `beak` | Noseless
 
+---
 
---------
+##### jointRadius
 
-jointRadius
-""""""""""""""""
-``float`` | At this point, this affects define handle size. It also affects some handle sizes later on
+`float` | At this point, this affects define handle size. It also affects some handle sizes later on
 
+---
 
---------
+### Form
 
-Form
-----------------
+#### Workflow
 
-Workflow
-^^^^^^^^^
+1.  See if you have enough handles to get the general shape before getting too far. If not, up the `formBrowNum` or `formForeheadNum`
+2.  Place the form handles to conform the brow surface to your character
 
-#. See if you have enough handles to get the general shape before getting too far. If not, up the ``formBrowNum`` or ``formForeheadNum``
-#. Place the form handles to conform the brow surface to your character
+> **note**
+>
+> You can snap state handles to a selected mesh with the right click pop up in Builder
 
-.. note:: 
-    You can snap state handles to a selected mesh with the right click pop up in Builder 
+---
 
---------
+#### Shapes
 
-Shapes
-^^^^^^^^^
+<img src="http://mrsdocs.cgmonastery.com/_images/muzzle_splits.gif" width="500px">
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/muzzle_form.gif
-    :width: 500
-    :align: center
-    :figclass: align-center
-
-Surface
-""""""""""""""
+##### Surface
 
 Just like most of our blocks, this one has a surface to help convey what the shape is we'll be deforming.
 
---------
+---
 
-Form Handles
-""""""""""""""""
+##### Form Handles
 
 The little balls you see are to be used to control our surface.
 
-.. note:: 
-    Changing options requires a form rebuild
-    
---------
+> **note**
+>
+> Changing options requires a form rebuild
 
-Settings
-^^^^^^^^^
+---
 
-numBridgeSplit
-""""""""""""""""
-``int`` | The number of handles rows that connect our bridges 
+#### Settings
 
---------
+##### numBridgeSplit
 
-numLipOverSplit
-""""""""""""""""""
-``int`` | The number of handles rows for the lip bridge lofts
+`int` | The number of handles rows that connect our bridges
 
---------
+---
 
-numLipUnderSplit
-""""""""""""""""""
-``int`` | The number of handles rows for the lip bridge lofts
+##### numLipOverSplit
 
---------
+`int` | The number of handles rows for the lip bridge lofts
 
-numLipShapersLwr
-""""""""""""""""""
-``int`` | The number of handles for the various curves
+---
 
---------
+##### numLipUnderSplit
 
-numLipShapersUpr
-""""""""""""""""""
-``int`` | The number of handles for the various curves
+`int` | The number of handles rows for the lip bridge lofts
 
+---
 
+##### numLipShapersLwr
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/muzzle_splits.gif
-    :width: 500
-    :align: center
-    :figclass: align-center
+`int` | The number of handles for the various curves
 
+---
 
---------
+##### numLipShapersUpr
 
-numLoftBagU
-""""""""""""""""""
-``int`` | U split
+`int` | The number of handles for the various curves
 
---------
+<img src="http://mrsdocs.cgmonastery.com/_images/muzzle_splits.gif" width="500px">
 
-numLoftBridgeU
-""""""""""""""""""
-``int`` | U split
+---
 
---------
+##### numLoftBagU
 
-numLoftBridgeV
-""""""""""""""""""
-``int`` | V split
+`int` | U split
 
---------
+---
 
-numLoftJawU
-""""""""""""""""""
-``int`` | U split
+##### numLoftBridgeU
 
---------
+`int` | U split
 
-numLoftJawV
-""""""""""""""""""
-``int`` | V split
+---
 
---------
+##### numLoftBridgeV
 
-numLoftLipOverU
-""""""""""""""""""
-``int`` | U split
+`int` | V split
 
---------
+---
 
-numLoftLipUnderU
-""""""""""""""""""
-``int`` | U split
+##### numLoftJawU
 
---------
+`int` | U split
 
-numLoftLipU
-""""""""""""""""""
-``int`` | U split
+---
 
---------
+##### numLoftJawV
 
-numLoftLipV
-""""""""""""""""""
-``int`` | V split
+`int` | V split
 
---------
+---
 
-numLoftNoseU
-""""""""""""""""""
-``int`` | U split
+##### numLoftLipOverU
 
---------
+`int` | U split
 
-numLoftNoseV
-""""""""""""""""""
-``int`` | V split
+---
 
+##### numLoftLipUnderU
 
+`int` | U split
 
---------
+---
 
-Prerig
-----------------
-    
+##### numLoftLipU
 
-Workflow
-^^^^^^^^^
+`int` | U split
 
-#. Check the prerig handle counts (joint and handles) to make sure you have as many as you want. If not, change and rebuild.
-#. Place anchors where you want them as these move the other controls
-#. Orient and tweak the control dag handles how you want your brow controls oriented
-#. Check the joint specfic control placement
-#. Check your depths with ``conDirectOffset``, ``controlOffset`` and ``jointDepth``
+---
 
-.. note:: 
-    Pay attention to orients of your dag handles. They matter. The jaw and muzzle for example are vital.
+##### numLoftLipV
 
+`int` | V split
 
-**Size**
-Size of controls is calcultated off of the ``base`` value which in this case is dictated by ``jointRadius``.
+---
 
-* anchor | ``base`` / 1.5
-* achor lips | ``base`` / 2.0
-* direct | ``base`` * .75
+##### numLoftNoseU
 
+`int` | U split
 
---------
+---
 
-Shapes
-^^^^^^^^^
+##### numLoftNoseV
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/muzzle_prerig.gif
-    :width: 500
-    :align: center
-    :figclass: align-center
+`int` | V split
+
+---
+
+### Prerig
+
+#### Workflow
+
+1.  Check the prerig handle counts (joint and handles) to make sure you have as many as you want. If not, change and rebuild.
+2.  Place anchors where you want them as these move the other controls
+3.  Orient and tweak the control dag handles how you want your brow controls oriented
+4.  Check the joint specfic control placement
+5.  Check your depths with `conDirectOffset`, `controlOffset` and `jointDepth`
+
+> **note**
+>
+> Pay attention to orients of your dag handles. They matter. The jaw and muzzle for example are vital.
+
+**Size** Size of controls is calcultated off of the `base` value which in this case is dictated by `jointRadius`.
+
+- anchor | `base` / 1.5
+- achor lips | `base` / 2.0
+- direct | `base` \* .75
+
+---
+
+#### Shapes
+
+<img src="http://mrsdocs.cgmonastery.com/_images/muzzle_prerig.gif" width="500px">
 
 The brow uses general face handles which you can find more about here:
 
-* `Face Handles <coreconcepts.html#face-handles>`_
+- [Face Handles](coreconcepts.html#face-handles)
 
---------
+---
 
-Settings
-^^^^^^^^^
-    
+#### Settings
+
 The muzzle has the most build option by far in terms of what's possible. We're trying to cover a wide range of setups and as such it's a long list. It's important to note:
 
-.. note:: 
-    Many of these setup options must be on during prerig build and require a  rebuild
+> **note**
+>
+> Many of these setup options must be on during prerig build and require a rebuild
 
+---
 
---------
+##### Shared
 
-Shared
-"""""""""""""""""
+- [controlOffset](coreconcepts.html#controloffset)
+- [conDirectOffset](coreconcepts.html#conDirectoffset)
+- [jointDepth](coreconcepts.html#jointdepth)
 
-* `controlOffset <coreconcepts.html#controloffset>`_
-* `conDirectOffset <coreconcepts.html#conDirectoffset>`_
-* `jointDepth <coreconcepts.html#jointdepth>`_
+---
 
---------
+##### bridgeSetup
 
-bridgeSetup
-""""""""""""""""
-``enum`` | Not implemented yet
+`enum` | Not implemented yet
 
---------
+---
 
-cheekSetup
-""""""""""""""""
-``enum`` | Cheek setup option
+##### cheekSetup
 
-* ``none`` | No setup
-* ``single`` | Single joint setup
+`enum` | Cheek setup option
 
---------
+- `none` | No setup
+- `single` | Single joint setup
 
-cheekUprSetup
-""""""""""""""""
-``enum`` | Upper Cheek setup option
+---
 
-* ``none`` | No setup
-* ``single`` | Single joint setup
+##### cheekUprSetup
 
---------
+`enum` | Upper Cheek setup option
 
-chinSetup
-""""""""""""""""
-``enum`` | Shin setup option
+- `none` | No setup
+- `single` | Single joint setup
 
-* ``none`` | No setup
-* ``single`` | Single joint setup
+---
 
---------
+##### chinSetup
 
-jawSetup
-""""""""""""""""
-``enum`` | Jaw setup option
+`enum` | Shin setup option
 
-* ``none`` | No jaw setup
-* ``simple`` | Single joint jaw
-* ``slide`` | Not implemented yet
+- `none` | No setup
+- `single` | Single joint setup
 
+---
 
---------
+##### jawSetup
 
-lipSetup
-""""""""""""""""
-``enum`` | Lip setup option.
+`enum` | Jaw setup option
 
-.. warning:: 
-    This should always be default for now
+- `none` | No jaw setup
+- `simple` | Single joint jaw
+- `slide` | Not implemented yet
 
-* ``none`` | No lip setup
-* ``default`` | Regular lips
+---
 
---------
+##### lipSetup
 
-muzzleSetup
-""""""""""""""""
-``enum`` | Muzzle setup option
+`enum` | Lip setup option.
 
-* ``none`` | No setup
-* ``dag`` | Dag only setup
-* ``joint`` | Setup with joint
+> **warning**
+>
+> This should always be default for now
 
---------
+- `none` | No lip setup
+- `default` | Regular lips
 
-noseSetup
-""""""""""""""""
-``enum`` | Nose setup option
+---
 
-* ``none`` | No setup
-* ``simple`` | Single joint setup
+##### muzzleSetup
 
+`enum` | Muzzle setup option
 
---------
+- `none` | No setup
+- `dag` | Dag only setup
+- `joint` | Setup with joint
 
-nostrilSetup
-""""""""""""""""
-``enum`` | Nostril setup option
+---
 
-* ``none`` | No setup
-* ``default`` | Single joint setup
+##### noseSetup
 
+`enum` | Nose setup option
 
---------
+- `none` | No setup
+- `simple` | Single joint setup
 
-numConLips
-""""""""""""""""
-``int`` | Number of handles across the lips from corner to corner
+---
 
---------
+##### nostrilSetup
 
-numJointsLipLwr
-""""""""""""""""
-``int`` | Number of joints across the lips from corner to corner
+`enum` | Nostril setup option
 
---------
+- `none` | No setup
+- `default` | Single joint setup
 
-numJointsLipUpr
-""""""""""""""""
-``int`` | Number of joints across the lips from corner to corner
+---
 
---------
+##### numConLips
 
-numJointsNoseTip
-""""""""""""""""""
-``int`` | Number of joints in the nose tip. (Currently only support 1)
+`int` | Number of handles across the lips from corner to corner
 
---------
+---
 
-numJointsNostril
-""""""""""""""""""
-``int`` | Number of joints in the nostril
+##### numJointsLipLwr
 
---------
+`int` | Number of joints across the lips from corner to corner
 
-numJointsTongue
-""""""""""""""""""
-``int`` | Number of joints in the tongue. (Currently only support 1)
+---
 
+##### numJointsLipUpr
 
---------
+`int` | Number of joints across the lips from corner to corner
 
-smileSetup
-""""""""""""""""
-``bool`` | Smile setup option
+---
 
-* ``off`` | No setup
-* ``on`` | Single joint setup
+##### numJointsNoseTip
 
---------
+`int` | Number of joints in the nose tip. (Currently only support 1)
 
-sneerSetup
-""""""""""""""""
-``enum`` | Setup option
+---
 
-* ``none`` | No setup
-* ``single`` | Single joint setup
+##### numJointsNostril
 
+`int` | Number of joints in the nostril
 
---------
+---
 
-teethLwrSetup
-""""""""""""""""
-``enum`` | Setup option
+##### numJointsTongue
 
-* ``none`` | No setup
-* ``single`` | Single joint setup
+`int` | Number of joints in the tongue. (Currently only support 1)
 
---------
+---
 
-teethUprSetup
-""""""""""""""""
-``enum`` | Setup option
+##### smileSetup
 
-* ``none`` | No setup
-* ``single`` | Single joint setup
+`bool` | Smile setup option
 
---------
+- `off` | No setup
+- `on` | Single joint setup
 
-tongueSetup
-""""""""""""""""
-``enum`` | Setup option
+---
 
-* ``none`` | No setup
-* ``single`` | Single joint setup
+##### sneerSetup
 
---------
+`enum` | Setup option
 
-uprJawSetup
-""""""""""""""""
-``enum`` | Setup option
+- `none` | No setup
+- `single` | Single joint setup
 
-.. warning:: 
-    Not implemented yet
+---
 
-* ``none`` | No setup
-* ``single`` | Single joint setup
+##### teethLwrSetup
 
+`enum` | Setup option
 
---------
+- `none` | No setup
+- `single` | Single joint setup
 
-jointDepthLip
-""""""""""""""""
-``float`` | Separate offset for just the lip
+---
 
+##### teethUprSetup
 
---------
+`enum` | Setup option
 
-Joint
-----------------
+- `none` | No setup
+- `single` | Single joint setup
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/muzzle_skeleton.PNG
-    :width: 500
-    :align: center
-    :figclass: align-center
+---
 
+##### tongueSetup
 
-Workflow
-^^^^^^^^^
+`enum` | Setup option
 
-#. Check where the joints are connected to on their parent especially if on a segment head to follow where you want.
-#. Make sure you have the joint count you want and controls everywhere
+- `none` | No setup
+- `single` | Single joint setup
 
-Settings
-^^^^^^^^^
+---
 
-Shared
-"""""""""""""""""
+##### uprJawSetup
 
-* `attachPoint <coreconcepts.html#attachpoint>`_
-* `attachIndex <coreconcepts.html#attachindex>`_
+`enum` | Setup option
 
---------
+> **warning**
+>
+> Not implemented yet
 
-Rig
-----------------
+- `none` | No setup
+- `single` | Single joint setup
 
-Settings
-^^^^^^^^^
+---
 
-Shared
-"""""""""""""""""
+##### jointDepthLip
 
-* `buildSDK <coreconcepts.html#buildsdk>`_
-* `scaleSetup <coreconcepts.html#scalesetup>`_
+`float` | Separate offset for just the lip
 
---------
+---
 
-UI
-----------------
+### Joint
+
+<img src="http://mrsdocs.cgmonastery.com/_images/muzzle_skeleton.PNG" width="500px">
+
+#### Workflow
+
+1.  Check where the joints are connected to on their parent especially if on a segment head to follow where you want.
+2.  Make sure you have the joint count you want and controls everywhere
+
+#### Settings
+
+##### Shared
+
+- [attachPoint](coreconcepts.html#attachpoint)
+- [attachIndex](coreconcepts.html#attachindex)
+
+---
+
+### Rig
+
+#### Settings
+
+##### Shared
+
+- [buildSDK](coreconcepts.html#buildsdk)
+- [scaleSetup](coreconcepts.html#scalesetup)
+
+---
+
+### UI
 
 Has right click menu via mrsBuilder.
 
-* ``Get define scale space dat`` | Dev tool for gettind data for profiles
-* ``Snap State Handles to selected`` | Snap the state handles to a selected mesh
-* ``Seal Fix`` | Method to train the lip seal.
+- `Get define scale space dat` | Dev tool for gettind data for profiles
+- `Snap State Handles to selected` | Snap the state handles to a selected mesh
+- `Seal Fix` | Method to train the lip seal.
 
+---
 
---------
+### Change Log
 
-Change Log
-------------
+#### 2020
 
-2020
-^^^^^^
+##### Summer
 
-Summer
-""""""""
-* Docs | first pass
-* Initial scale work
+- Docs | first pass
+- Initial scale work
 
---------
+---
 
-2019
-^^^^^^
+#### 2019
 
-* First Implementation
+- First Implementation
 
+---
 
-------
-
-EYE
-===========
+## EYE
 
 Last Updated: 09.05.2020
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/eye_rigged.gif
-    :width: 600
-    :align: center
-    :figclass: align-center
-    
---------
+<img src="http://mrsdocs.cgmonastery.com/_images/eye_rigged.gif" width="600px">
 
-Profiles
-----------------
+---
 
-simpleEye
-^^^^^^^^^^^^
+### Profiles
+
+#### simpleEye
 
 Just a ball no lids.
+<img src="http://mrsdocs.cgmonastery.com/_images/eye_rigged_simple.gif" width="600px">
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/eye_rigged_simple.gif
-    :width: 600
-    :align: center
-    :figclass: align-center
+---
 
---------
-
-clam
-^^^^^^^^^^^^
+#### clam
 
 Single joint eye setup currently used on LBS Morphy kid.
 
---------
+---
 
-ballLid
-^^^^^^^^^^^^
+#### ballLid
 
 Ball and full lid
+<img src="http://mrsdocs.cgmonastery.com/_images/eye_rigged.gif" width="600px">
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/eye_rigged.gif
-    :width: 600
-    :align: center
-    :figclass: align-center
+---
 
---------
+#### nonSphereLid
 
-nonSphereLid
-^^^^^^^^^^^^^^
+Initially tackled non sphere setup in the summer of 2020. It works well enough for what we needed but needs more iteration. Currently you need to use `surfaceSlide` pupil or iris and as a joint to make this work.
 
-Initially tackled non sphere setup in the summer of 2020. It works well enough for what we needed but needs more iteration. Currently you need to use ``surfaceSlide`` pupil or iris and as a joint to make this work.
+<img src="http://mrsdocs.cgmonastery.com/_images/eye_rigged_nonsphere.gif" width="600px">
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/eye_rigged_nonsphere.gif
-    :width: 500
-    :align: center
-    :figclass: align-center
+---
 
---------
+### Define
 
-Define
-----------------
+#### Workflow
 
-Workflow
-^^^^^^^^^
+1.  Place the block root at the peak of the eye.
+2.  Change the base size to wrap the eye as best as possible. With nonspherical eyes you need to be especially careful.
+3.  When that is good, redefine the eye to get the lid handles to better positions.
+4.  Place the ends at the outer orb of the eye line and the starts at the inner corners. At the next step we get many more handles
+5.  Change the `jointRadius` to that the handles are nicely sized against the mesh
+6.  Change the `lidDepth` to closely approximate the depht of the lids. This will be used at the next state to get better initial form.
+7.  If you need to move the iris/pupil you can do it two ways:
 
-#. Place the block root at the peak of the eye.
-#. Change the base size to wrap the eye as best as possible. With nonspherical eyes you need to be especially careful. 
-#. When that is good, redefine the eye to get the lid handles to better positions.
-#. Place the ends at the outer orb of the eye line and the starts at the inner corners. At the next step we get many more handles
-#. Change the ``jointRadius`` to that the handles are nicely sized against the mesh
-#. Change the ``lidDepth`` to closely approximate the depht of the lids. This will be used at the next state to get better initial form.
-#. If you need to move the iris/pupil you can do it two ways:
+    > 1.  There is a little sphere control in from of the eye that the iris and pupil will follow
+    > 2.  Manually scale and move the pupil/iris
 
-    #. There is a little sphere control in from of the eye that the iris and pupil will follow
-    #. Manually scale and move the pupil/iris
-    
-.. note:: 
-    You can snap state handles to a the eye orb with the right click pop up in Builder. Additionally making a face mesh ``live`` makes placing these handles much easier.
+> **note**
+>
+> You can snap state handles to a the eye orb with the right click pop up in Builder. Additionally making a face mesh `live` makes placing these handles much easier.
 
---------
+---
 
-Shapes
-^^^^^^^^^
+#### Shapes
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/eye_define.gif
-    :width: 500
-    :align: center
-    :figclass: align-center
-    
+<img src="http://mrsdocs.cgmonastery.com/_images/eye_define.gif" width="500px">
 
-Eye Orb
-""""""""""""""
+##### Eye Orb
 
-The eye orb is meant to match your eye geo no matter the shape. 
+The eye orb is meant to match your eye geo no matter the shape.
 
---------
+---
 
-Define Handles
-""""""""""""""""
+##### Define Handles
 
-The little balls you see are to be used to roughly frame in the lids. You won't see these if you don't have a lid setup eye. 
+The little balls you see are to be used to roughly frame in the lids. You won't see these if you don't have a lid setup eye.
 
-* You can use the ui to snap handles to the eye orb
-* Making your geo a live surface is also a good way to handle this
-* Raycast handles is yet another option
+- You can use the ui to snap handles to the eye orb
+- Making your geo a live surface is also a good way to handle this
+- Raycast handles is yet another option
 
-The start handles are shaped as cylinders which will scale with the ``lidDepth`` attribute.
+The start handles are shaped as cylinders which will scale with the `lidDepth` attribute.
 
-.. note:: 
-    Size of define handles is connected to ``jointRadius``
+> **note**
+>
+> Size of define handles is connected to `jointRadius`
 
---------
+---
 
-Iris/Pipil
-""""""""""""""""
+##### Iris/Pipil
 
-.. note:: 
-    These only build if you have iris/pupil
-    
-* **Sphere in front of eye** | This has a closest point setup connection to the iris/pupil shapes that follow below the surface of the eyeOrb
-* **Iris/Pupil** | Conditional shapes that let you scale and shape the pupil/eye control shape. ``irisDepth`` will let you offset the follow on the surface together.
+> **note**
+>
+> These only build if you have iris/pupil
 
- 
---------
+- **Sphere in front of eye** | This has a closest point setup connection to the iris/pupil shapes that follow below the surface of the eyeOrb
+- **Iris/Pupil** | Conditional shapes that let you scale and shape the pupil/eye control shape. `irisDepth` will let you offset the follow on the surface together.
 
-Settings
-^^^^^^^^^
+---
 
---------
+#### Settings
 
-Shared
-"""""""""""""""""
+---
 
-* `jointRadius <coreconcepts.html#jointradius>`_
-* `buildSDK <coreconcepts.html#buildsdk>`_
-* `visLabels <coreconcepts.html#vislabels>`_
-* `visProximityMode <coreconcepts.html#visproximitymode>`_
+##### Shared
 
+- [jointRadius](coreconcepts.html#jointradius)
+- [buildSDK](coreconcepts.html#buildsdk)
+- [visLabels](coreconcepts.html#vislabels)
+- [visProximityMode](coreconcepts.html#visproximitymode)
 
---------
+---
 
-buildEyeOrb
-""""""""""""""""
-``bool`` | If we want an eye orb joint. A dag is assumed but we don't always want a skinning joint. If we do, turn it on.
+##### buildEyeOrb
 
---------
+`bool` | If we want an eye orb joint. A dag is assumed but we don't always want a skinning joint. If we do, turn it on.
 
-eyeType
-""""""""""""""""
-``enum`` | What kind of eye do we have?
+---
 
-* ``sphere`` | ...
-* ``nonsphere`` | ...
+##### eyeType
 
+`enum` | What kind of eye do we have?
 
---------
+- `sphere` | ...
+- `nonsphere` | ...
 
-irisBuild
-""""""""""""""""
-``enum`` | What kind of iris do we want
+---
 
-* ``none`` | ...
-* ``shape`` | ...visual shape for the proxy
-* ``joint`` | When we want an iris this is what we use 
-* ``blendshape`` | Not implemented but plan for a blendshape controlling the iris
+##### irisBuild
 
---------
+`enum` | What kind of iris do we want
 
-irisDepth
-""""""""""""""""
-``float`` | How deep we want our template iris and pupil to ride under the orb surface
+- `none` | ...
+- `shape` | ...visual shape for the proxy
+- `joint` | When we want an iris this is what we use
+- `blendshape` | Not implemented but plan for a blendshape controlling the iris
 
---------
+---
 
-lidBuild
-""""""""""""""""
-``enum`` | Do we want a lid and if so what type. 
+##### irisDepth
 
-* ``none`` | Works great for spherical eyes.
-* ``clam`` | Single joint setup. We're working on a new version of this. This may mean something different this fall
-* ``full`` | Full lid setup. Assumes more than one upr/lwr lid
+`float` | How deep we want our template iris and pupil to ride under the orb surface
 
+---
 
-.. note:: 
-    This must be on to get lid handles.
+##### lidBuild
 
---------
+`enum` | Do we want a lid and if so what type.
 
-lidDepth
-""""""""""""""""
-``float`` | How far the lid is offset from the surface of the eye. Most important for the form build.
+- `none` | Works great for spherical eyes.
+- `clam` | Single joint setup. We're working on a new version of this. This may mean something different this fall
+- `full` | Full lid setup. Assumes more than one upr/lwr lid
 
+> **note**
+>
+> This must be on to get lid handles.
 
+---
 
---------
+##### lidDepth
 
-pupilBuild
-""""""""""""""""
-``enum`` | What kind of pupil do we want
+`float` | How far the lid is offset from the surface of the eye. Most important for the form build.
 
-* ``none`` | ...
-* ``shape`` | ...visual shape for the proxy
-* ``joint`` | When we want an pupil this is what we use 
-* ``blendshape`` | Not implemented but plan for a blendshape controlling the pupil
+---
 
+##### pupilBuild
 
+`enum` | What kind of pupil do we want
 
+- `none` | ...
+- `shape` | ...visual shape for the proxy
+- `joint` | When we want an pupil this is what we use
+- `blendshape` | Not implemented but plan for a blendshape controlling the pupil
 
+---
 
---------
+### Form
 
-Form
-----------------
+#### Workflow
 
-Workflow
-^^^^^^^^^
+1.  If you don't have lids you can pretty much skip this step
+2.  See if you have enough handles to get the general shape before getting too far. If not, up the `numLidLwr/UprShapers` and rebuild
+3.  Place the form handles to conform the lid surface to your character
 
-#. If you don't have lids you can pretty much skip this step
-#. See if you have enough handles to get the general shape before getting too far. If not, up the ``numLidLwr/UprShapers`` and rebuild
-#. Place the form handles to conform the lid surface to your character
+> **note**
+>
+> If you have a mesh to work with. Just make the mesh live and snap. Remember the interior line of handles on the the lid already track the eyeball define surface
 
-.. note:: 
-    If you have a mesh to work with. Just make the mesh live and snap. Remember the interior line of handles on the the lid already track the eyeball define surface
+---
 
---------
+#### Shapes
 
-Shapes
-^^^^^^^^^
+<img src="http://mrsdocs.cgmonastery.com/_images/eye_form.gif" width="500px">
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/eye_form.gif
-    :width: 500
-    :align: center
-    :figclass: align-center
+##### Form Handles
 
-Form Handles
-""""""""""""""""
+The little balls you see are to be used to control our surface. `numLidLwr/UprShapers` controls how many data points you have.
 
-The little balls you see are to be used to control our surface. ``numLidLwr/UprShapers`` controls how many data points you have.
+---
 
---------
+#### Settings
 
-Settings
-^^^^^^^^^
+---
 
---------
+##### numLidLwr/UprShapers
 
-numLidLwr/UprShapers
-""""""""""""""""""""""
-``int`` | How many shapers at the form state we want across the surface
+`int` | How many shapers at the form state we want across the surface
 
-.. note:: 
-    Changing either of these options requires a form rebuild
+> **note**
+>
+> Changing either of these options requires a form rebuild
 
---------
+---
 
-numLidSplitU/V
-""""""""""""""""""""
-``int`` | How many splits on the form surface for u or v
+##### numLidSplitU/V
 
+`int` | How many splits on the form surface for u or v
 
---------
+---
 
-Prerig
-----------------
-    
+### Prerig
 
-Workflow
-^^^^^^^^^
+#### Workflow
 
-#. Check the prerig handle counts (joint and handles) to make sure you have as many as you want. If not, change and rebuild.
-#. Place anchors where you want them as these move the other controls
-#. Orient and tweak the control dag handles how you want your eye controls oriented
-#. Check the joint specfic control placement
-#. Move the scale pivot (if you have one)
-#. Check your depths with ``conDirectOffset``, ``controlOffset`` and ``lidJointDepth``
+1.  Check the prerig handle counts (joint and handles) to make sure you have as many as you want. If not, change and rebuild.
+2.  Place anchors where you want them as these move the other controls
+3.  Orient and tweak the control dag handles how you want your eye controls oriented
+4.  Check the joint specfic control placement
+5.  Move the scale pivot (if you have one)
+6.  Check your depths with `conDirectOffset`, `controlOffset` and `lidJointDepth`
 
-.. note:: 
-    Pay attention to orients of your dag handles.
+> **note**
+>
+> Pay attention to orients of your dag handles.
 
+---
 
---------
+#### Shapes
 
-Shapes
-^^^^^^^^^
-
-.. figure::  http://mrsdocs.cgmonastery.com/_images/eye_prerig.gif
-    :width: 500
-    :align: center
-    :figclass: align-center
+<img src="http://mrsdocs.cgmonastery.com/_images/eye_prerig.gif" width="500px">
 
 The brow uses general face handles which you can find more about here:
 
-* `Face Handles <coreconcepts.html#face-handles>`_
+- [Face Handles](coreconcepts.html#face-handles)
 
---------
+---
 
-Settings
-^^^^^^^^^
-    
+#### Settings
+
 The muzzle has the most build option by far in terms of what's possible. We're trying to cover a wide range of setups and as such it's a long list. It's important to note:
 
-.. note:: 
-    Many of these setup options must be on during prerig build and require a  rebuild
+> **note**
+>
+> Many of these setup options must be on during prerig build and require a rebuild
 
+---
 
---------
+##### Shared
 
-Shared
-"""""""""""""""""
+- [controlOffset](coreconcepts.html#controloffset)
+- [conDirectOffset](coreconcepts.html#conDirectoffset)
+- [jointDepth](coreconcepts.html#jointdepth)
 
-* `controlOffset <coreconcepts.html#controloffset>`_
-* `conDirectOffset <coreconcepts.html#conDirectoffset>`_
-* `jointDepth <coreconcepts.html#jointdepth>`_
+---
 
+##### lidFanLwr/Upr
 
---------
+`enum` | If we want a fan joint setup
 
-lidFanLwr/Upr
-""""""""""""""""
-``enum`` | If we want a fan joint setup
+- `none` | ...
+- `single` | Single joint setup. This is something we're still working through.
 
-* ``none`` | ...
-* ``single`` | Single joint setup. This is something we're still working through. 
+---
 
+##### lidJointDepth
 
---------
+`float` | How deep to sink the lid joints
 
-lidJointDepth
-""""""""""""""""
-``float`` | How deep to sink the lid joints
+---
 
+##### numConLids
 
---------
+`int` | How many controls. 3 is the least you want for most full lids. With a non single joint setup. 3 is actually 5 with the corners automatically included.
 
-numConLids
-""""""""""""""""
-``int`` | How many controls. 3 is the least you want for most full lids. With a non single joint setup. 3 is actually 5 with the corners automatically included.
+---
 
---------
+##### numLidUpr/LwrJoints
 
-numLidUpr/LwrJoints
-""""""""""""""""""""
-``int`` | How many joints per curve
+`int` | How many joints per curve
 
+---
 
---------
+##### paramMidLwr/Upr
 
-paramMidLwr/Upr
-""""""""""""""""""""
-``float`` | Where to initially place single joint setups on their respective curves
+`float` | Where to initially place single joint setups on their respective curves
 
---------
+---
 
-prerigJointOrient
-""""""""""""""""""""
-``bool`` | Where 
+##### prerigJointOrient
 
+`bool` | Where
 
+---
 
---------
+### Joint
 
-Joint
-----------------
+<img src="http://mrsdocs.cgmonastery.com/_images/eye_skeleton.gif" width="500px">
 
-.. figure::  http://mrsdocs.cgmonastery.com/_images/eye_skeleton.gif
-    :width: 500
-    :align: center
-    :figclass: align-center
+#### Workflow
 
+1.  Check where the joints are connected to on their parent especially if on a segment head to follow where you want.
+2.  Make sure you have the joint count you want and controls everywhere
 
-Workflow
-^^^^^^^^^
+#### Settings
 
-#. Check where the joints are connected to on their parent especially if on a segment head to follow where you want.
-#. Make sure you have the joint count you want and controls everywhere
+##### Shared
 
-Settings
-^^^^^^^^^
+- [attachPoint](coreconcepts.html#attachpoint)
+- [attachIndex](coreconcepts.html#attachindex)
 
-Shared
-"""""""""""""""""
+---
 
-* `attachPoint <coreconcepts.html#attachpoint>`_
-* `attachIndex <coreconcepts.html#attachindex>`_
+### Rig
 
---------
+#### Settings
 
-Rig
-----------------
+##### Shared
 
-Settings
-^^^^^^^^^
+- [buildSDK](coreconcepts.html#buildsdk)
+- [scaleSetup](coreconcepts.html#scalesetup)
 
-Shared
-"""""""""""""""""
+---
 
-* `buildSDK <coreconcepts.html#buildsdk>`_
-* `scaleSetup <coreconcepts.html#scalesetup>`_
+##### highlightSetup
 
---------
+`enum` | Do we want a eye highlight control
 
-highlightSetup
-""""""""""""""""
-``enum`` | Do we want a eye highlight control
+- `none` | ...
+- `simple` | direct follow
+- `sdk` | sdk drivers
+- `surfaceSlide` | highlight slides over the orb
 
-* ``none`` | ...
-* ``simple`` | direct follow
-* ``sdk`` | sdk drivers
-* ``surfaceSlide`` | highlight slides over the orb
+---
 
---------
+##### ikSetup
 
-ikSetup
-""""""""""""""""
-``bool`` | Do we want ik setup? Sometimes just a direct fk control is all we want.
+`bool` | Do we want ik setup? Sometimes just a direct fk control is all we want.
 
+---
 
---------
+##### irisAttach
 
-irisAttach
-""""""""""""""""
-``enum`` | How we want the iris follow
+`enum` | How we want the iris follow
 
-* ``parent`` | Works great for spherical eyes.
-* ``surfaceAttach`` | First attempt for non spherical eyes. Attaches to the rig eye surface
+- `parent` | Works great for spherical eyes.
+- `surfaceAttach` | First attempt for non spherical eyes. Attaches to the rig eye surface
 
---------
+---
 
-pupilAttach
-""""""""""""""""
-``enum`` | How we want the pupil follow
+##### pupilAttach
 
-* ``parent`` | Works great for spherical eyes.
-* ``surfaceAttach`` | First attempt for non spherical eyes. Attaches to the rig eye surface
+`enum` | How we want the pupil follow
 
---------
+- `parent` | Works great for spherical eyes.
+- `surfaceAttach` | First attempt for non spherical eyes. Attaches to the rig eye surface
 
-lidAttach
-""""""""""""""""
-``enum`` | How we want the iris follow
+---
 
-* ``aimJoint`` | Works great for spherical eyes.
-* ``surfaceAttach`` | First attempt for non spherical eyes. Attaches to the rig eye surface
+##### lidAttach
 
+`enum` | How we want the iris follow
 
---------
+- `aimJoint` | Works great for spherical eyes.
+- `surfaceAttach` | First attempt for non spherical eyes. Attaches to the rig eye surface
 
-UI
-----------------
+---
+
+### UI
 
 Has right click menu via mrsBuilder.
 
-* ``Snap state handles`` | Dev tool for gettind data for profiles
-* ``Snap selected`` | Snap the state handles to a selected mesh
-* ``Aim Pre Handles`` | Aim the pre handles along the lid chains
+- `Snap state handles` | Dev tool for gettind data for profiles
+- `Snap selected` | Snap the state handles to a selected mesh
+- `Aim Pre Handles` | Aim the pre handles along the lid chains
 
+---
 
---------
+### Change Log
 
-Change Log
-------------
+#### 2020
 
-2020
-^^^^^^
+##### Summer
 
-Summer
-""""""""
-* Docs | first pass
-* Initial scale work
-* First non spherical eye
+- Docs | first pass
+- Initial scale work
+- First non spherical eye
 
---------
+---
 
-2019
-^^^^^^
+#### 2019
 
-* First Implementation
-
+- First Implementation
