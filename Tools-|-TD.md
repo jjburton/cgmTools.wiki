@@ -1,13 +1,3 @@
-# TD Tools
-
----
-
-## AttrTools
-
-Status: Alpha release - Spring 2017
-
-Last Updated: 09.12.2017
-
 ### Overview
 
 cgmAttrTools are a collection of tools for making working with attributes in maya a little less opaque.
