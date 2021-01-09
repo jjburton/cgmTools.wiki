@@ -1,9 +1,3 @@
-# Core Concepts
-
-Last Updated: 08.21.2020
-
----
-
 <img src="http://mrsdocs.cgmonastery.com/_images/mrs_x400.png" width="200px">
 
 People use language differently. This is our attempt to shed light on what we mean with the language we use in helping users make the most use our tools.
