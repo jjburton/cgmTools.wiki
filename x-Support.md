@@ -1,7 +1,3 @@
-# Support
-
-Last Updated: 10.17.2020
-
 There is an ever growing library of articles and tutorials at CG Monastery in the [MRS Team Documentation Section](https://www.cgmonastery.com/library/) .
 
 ---
