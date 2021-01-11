@@ -45,9 +45,17 @@ We chose not to put a license on it because we wanted others to be able to exper
 
 # License
 
-The **cgmToolbox** and **Morpheus Rigging System (MRS)** specifically are free to use for both commercial and personal projects. For now consider it as [attribution share alike](https://creativecommons.org/licenses/by-sa/4.0/legalcode). You can't resell our code nor call any of it your own. You're free to modify it however you like.
+The **cgmToolbox** and **Morpheus Rigging System (MRS)** specifically are free to use for both commercial and personal projects. You can't resell our code nor call any of it your own. You're free to modify it however you like. We're using the MIT license
 
-More specific legalese shall follow when we get around to it.
+```
+Copyright <2012> <CG Monks>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+```
 
 ----------
 
