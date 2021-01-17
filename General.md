@@ -5,7 +5,7 @@ Some versions of maya play better than others. Here's our current list.
 |Version|Status|Notes|
 |-|-|-|
 |2021|Planning|Anticipating major issues with Python we'll have to resolve|
-|2020|Testing|Initial release | Major issues|
+|2020.4|Nope| Major issues with playback on some rigs. Needs refactor and profiling pass|
 |2019.3.1|Solid|Active production|
 |2018.7|Solid|Active production|
 |2017|Usable|Limited MRS features. Controllers not available|
