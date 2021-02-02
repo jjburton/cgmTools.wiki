@@ -85,10 +85,11 @@ You can track issues [on gitHub gitHub](https://github.com/jjburton/cgmTools/iss
 
 **Something wont work as expected** This happens. Here's some stanard check lists.
 
-1.  Check that you're running latest tool release. If not, get latest and try again.
-2.  Reload core. Try again.
-3.  Close and reopen maya. Try again.
-4.  Report your bug.
+1.  Are you using the latest release of your Maya version of choice?
+2.  Check that you're running latest tool release. If not, get latest and try again.
+3.  Reload core. Try again.
+4.  Close and reopen maya. Try again.
+5.  Report your bug.
 
 Must users are resolved somewhere in there.
 
