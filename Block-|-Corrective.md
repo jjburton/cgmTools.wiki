@@ -68,7 +68,7 @@ On assumed zyx orient. In/out language to make mirror setups clearer.
 
 ### Shared
 
-See [shared settings](coreconcepts.html#shared-attributes)
+See [shared settings](Core-Concepts#shared-attributes)
 
 - attachPoint
 - attachIndex
