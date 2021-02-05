@@ -11,7 +11,7 @@ The simplest of corrective blocks will have the following data points we need to
 - **``readerParent``** | This is the handle that we want our reader to follow. Most often this is the joint just above our readerDriver in the heirarchy.
 - **``correctiveLayout``** | Each layout type will generate a set of joint/handles to be driven by subsequent sdks or other setups.
 - **``readerKey``** | This let's us map a certain reader to a specific layout in case we have more than one. See types for more info
-- **``readerKey``** | This
+- **``readerType``** | The kind of reader this index will use
 
 
 ----------
