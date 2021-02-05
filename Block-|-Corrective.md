@@ -50,12 +50,19 @@ hinge
 `enum`. These are datLists that work together. A given reader may have more data points as we expand things.
 
 **Plugs**
-On assumed zyx orient
-- **``posFwd``** | x+
-- **``negFwd``** | x-
-- **``negFwd``** | x-
-- **``negFwd``** | x-
-- **``negFwd``** | x-
+On assumed zyx orient. In/out language to make mirror setups clearer.
+
+- **``fwdPos``** | x+
+- **``fwdNeg``** | x-
+- **``sideIn``** | y+
+- **``sideOut``** | y-
+- **``twistIn``** | z+
+- **``twistOut``** | z-
+
+**Reader Types**
+
+- **``none``** | no reader
+- **``alignMatrix``** | base/target setup where when the joint aligns to the target matrix we get a 1.0 value.
 
 ---
 
