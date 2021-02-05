@@ -1,6 +1,4 @@
 ---
-
-# Corrective WIP
 ```
 blocks.simple.corrective
 ```
@@ -22,17 +20,17 @@ The simplest of corrective blocks will have the following data points we need to
 
 ---
 
-## Profiles
+# Profiles
 
 hinge
 
 ---
 
-## Settings
+# Settings
 
 ---
 
-### correctiveLayout
+## correctiveLayout
 
 `enum`. A given layout will generate a set of handles. You can have multiple layouts per block.
 
@@ -45,7 +43,7 @@ hinge
 
 ---
 
-### readerKey/readerType
+## readerKey/readerType
 
 `enum`. These are datLists that work together. A given reader may have more data points as we expand things.
 
@@ -66,7 +64,7 @@ On assumed zyx orient. In/out language to make mirror setups clearer.
 
 ---
 
-### Shared
+## Shared
 
 See [shared settings](Core-Concepts#shared-attributes)
 
@@ -81,7 +79,7 @@ See [shared settings](Core-Concepts#shared-attributes)
 
 ---
 
-## Define
+# Define
 
 Not a lot happening visually at this state for this block but it's important to watch your settings. 
 
@@ -89,15 +87,15 @@ Not a lot happening visually at this state for this block but it's important to 
 
 ---
 
-### Form
+# Form
 
 ---
 
-### Prerig
+# Prerig
 
 ---
 
-### Rig
+# Rig
 
 
 ### RD
