@@ -1,6 +1,6 @@
 ---
 
-## Corrective WIP
+# Corrective WIP
 ```
 blocks.simple.corrective
 ```
@@ -15,33 +15,51 @@ The simplest of corrective blocks will have the following data points we need to
 - **``readerKey``** | This let's us map a certain reader to a specific layout in case we have more than one. See types for more info
 - **``readerKey``** | This
 
+
+----------
+> ℹ️   | It is unnecessary to have a reader for each corrective block. Some may use the readers of another block. 
+----------
+
 ---
 
-### Profiles
+## Profiles
 
 hinge
 
 ---
 
-### Settings
+## Settings
 
 ---
 
-#### correctiveLayout
+### correctiveLayout
 
-`enum`. This is a master only setting. This is a very important setting. This is our puppet's offset value for all of it's rigBlock shapes. It is used at many points during rig creation. The main effect is how far off of the proxy surface your control shapes will cast themselves for this master block controls as well as all sub modules.
+`enum`. A given layout will generate a set of handles. You can have multiple layouts per block.
+
+- **``upDown``** | Positive and negative axis up on the given handle. y+ and y- most typically
+- **``outs``** | Positive and negative axis out on the given handle. x+ and x- most typically
+- **``hipRight``** | planned
+- **``hipLeft``** | planned
+- **``shoulderRight``** | planned
+- **``shoulderLeft``** | planned
 
 ---
 
-#### readerKey/readerType
+### readerKey/readerType
 
 `enum`. These are datLists that work together. A given reader may have more data points as we expand things.
 
-
+**Plugs**
+On assumed zyx orient
+- **``posFwd``** | x+
+- **``negFwd``** | x-
+- **``negFwd``** | x-
+- **``negFwd``** | x-
+- **``negFwd``** | x-
 
 ---
 
-#### Shared
+### Shared
 
 See [shared settings](coreconcepts.html#shared-attributes)
 
@@ -56,13 +74,11 @@ See [shared settings](coreconcepts.html#shared-attributes)
 
 ---
 
-### Define
+## Define
 
 Not a lot happening visually at this state for this block but it's important to watch your settings. 
 
-----------
-> ℹ️   | It is unnecessary to have a reader for each corrective block. Some may use the readers of another block. 
-----------
+
 
 ---
 
