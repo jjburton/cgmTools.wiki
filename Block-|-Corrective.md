@@ -3,6 +3,8 @@
 blocks.simple.corrective
 ```
 
+[Tracking discucssion](https://github.com/jjburton/cgmTools/discussions/158)
+
 New block in progress for handling correctives setup
 
 The simplest of corrective blocks will have the following data points we need to set:
