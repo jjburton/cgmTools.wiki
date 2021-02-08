@@ -36,12 +36,36 @@ hinge
 
 `enum`. A given layout will generate a set of handles. You can have multiple layouts per block.
 
-- **``upDown``** | Positive and negative axis up on the given handle. y+ and y- most typically
-- **``outs``** | Positive and negative axis out on the given handle. x+ and x- most typically
+- **``single``** | Positive and negative axis up on the given handle. y+ and y- most typically
+- **``both``** | Positive and negative axis out on the given handle. x+ and x- most typically
 - **``hipRight``** | planned
 - **``hipLeft``** | planned
 - **``shoulderRight``** | planned
 - **``shoulderLeft``** | planned
+
+---
+## correctiveDirection
+
+`enum`. what direction for the layout..
+
+- **``up``** | 
+- **``down``** | 
+- **``outPos``** | 
+- **``outNeg``** | 
+- **``forward``** | 
+- **``back``** | 
+
+---
+## correctiveSetup
+
+`enum`. How to setup the layout
+
+- **``default``** | Most typically for special layouts
+- **``simpleBlend``** | half the rotation of the given axis
+- **``rollBulge``** | 
+- **``midBulge``** | 
+- **``slideWidth``** | 
+- **``calf``** | 
 
 ---
 
