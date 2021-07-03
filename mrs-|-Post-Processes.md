@@ -54,9 +54,10 @@ d_fingersFlat = {'twist':{'d':'rz', '+d':10.0, '-d':-10.0, '+':30, '-':-30, 'eas
              4:{0:{'d':'ry', '+d':10.0, '-d':-10.0, '+':10, '-':-30}}}}#pinky
 ```
 
-keys | first keys are the driver attributes which are then broken down into dicts
+**Keys**
+first keys are the driver attributes which are then broken down into dicts
 
-Base dict
+**Base dict**
 * d | driven attribute (can be nested)
 * +d | the positive driver value
 * -d | the negative driver value
@@ -65,7 +66,7 @@ Base dict
 * ease | dict | optional. Which will multiply driven value by this value based on the driven index. 0 being the first control for example
 * skip | list | optional. Index of a part to skip for a specific attribute
 
-Nested setups
+**Nested setups**
 * d : {} | You can have multiple driven attributes on a driver with this
 * index keys | the dict is checked for index keys which connect to the index of the module in the list of parts
 * indexed sub key | ONLY do it on the given attribute
@@ -83,6 +84,24 @@ I’m working through a series of presets that you can take and customize for yo
 * d_dragon| done on dragon initially for an animation test
 
 # Toon
+Been doing a good bit of toony work with Unity and here's some of what works there:
+
+* Getting full squash and stretch working properly works best when all joints are just parented under the root on the same level. Experimented with segmentScaleCompensate and several setups and this is just the best looking result we could find.
+* Parenting the module deform dags under the cog will let you use the cog as better scale root at present
+* SEGMENT heads work really well. With the hip base setup you can get kinda the lower half rotating differently from the top. Done blendshape and joint based faces on top of this and works great. When I do this setup for a head I add an arrow shape to the root of the head segment for easier selection and change the dynParent setup to follow rather than space so that it can orient to the cog, puppet, world, etc.
+* You'll want to make most of the anim scale settings attributes keyable 
+
+
+Playing with this till I figure out what I want to do in the base setup.
+
+Snip for hooking up a driven scale we want
+```python
+for mObj in cgmMeta.asMeta(mc.ls(type='joint')):
+    if mObj.mNode.endswith('segJnt'):
+        if not mObj.isAttrConnected('sz'):
+                mObj.doConnectOut('sx','sz')
+```
+
 
 # Notes
 One simple thing we do in production is to keep notes per asset. There's often changes you make to an asset post build and it can be cumbersome trying to remember what all changes you made - added dynParent targets, changed a dynParent mode, mod rotate orders, rename something etc. Just a good practice.
