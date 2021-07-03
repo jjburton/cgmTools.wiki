@@ -12,7 +12,7 @@ For our first example. We’ll talk hands
 
 ![](http://www.cgmonastery.com/wp-content/uploads/2020/10/sdk_02.gif)
 
-```
+```python
 import cgm.core.mrs.lib.post_utils as MRSPOST
 reload(MRSPOST)
 d_attrs = {'twist':{'d':'rz', '+d':10.0, '-d':-10.0, '+':30, '-':-30, 'ease':{0:.25, 1:.5}},
