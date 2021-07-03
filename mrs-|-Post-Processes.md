@@ -70,5 +70,19 @@ Nested setups
 * index keys | the dict is checked for index keys which connect to the index of the module in the list of parts
 * indexed sub key | ONLY do it on the given attribute
 
+![](http://www.cgmonastery.com/wp-content/uploads/2020/10/woodyHand.gif)
+
+I’m working through a series of presets that you can take and customize for your setups. I have the following I’m working through.
+
+* d_fingers | base male/female
+* d_fingers_flat | for woody here
+* d_fingersPaw | animals with thumb. Done on frog
+* d_pawFront | animals with simple two joint toes. Did with rabbit
+* d_pawBack | ”’ but back
+* d_talons | owl
+* d_dragon| done on dragon initially for an animation test
+
+# Toon
+
 # Notes
 One simple thing we do in production is to keep notes per asset. There's often changes you make to an asset post build and it can be cumbersome trying to remember what all changes you made - added dynParent targets, changed a dynParent mode, mod rotate orders, rename something etc. Just a good practice.
