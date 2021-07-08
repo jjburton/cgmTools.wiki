@@ -102,6 +102,38 @@ for mObj in cgmMeta.asMeta(mc.ls(type='joint')):
                 mObj.doConnectOut('sx','sz')
 ```
 
+# Adding Controls
+Sometimes you want to add a control to an existing setup and don't want to use a mrs block but want it to work with the other MRS tools. Here's the current implementation.
+
+- Tag controls
+- Add controls
+- Reverify mirror setup
+
+Tagging involves either tagging a right to left control or just a control. These calls do a couple of things:
+- Tags these as cgmControl objects and verifies mirror ability (which adds red9 attributes)
+- Mirror tagging sets up a message connection of the mirror controls one to another for a later mirror verification process to pick up
+
+Adding controls involves adding these controls to whatever module you want to see these as their own. With facial joysticks I usually do it to the head or the muzzle depending on my setup.
+- Whichever block you want to use, right click in the block list of Builder and `To ScriptEditor`. This will initialize it in local maya as mBlock
+- Initialize the actual rig module via the code below
+- Use the mModule control_add chunk below to add that control to the wiring of the module
+
+Mirror verify
+This is a very important step. It forces the puppet to reverify all the mirror structure which will pick up our new controls and make sure they're wired properly. You can find this is Post>Calls>Mirror Verify. You may want to redo the controller tagging as well but I'm not set on that one yet personally. It would depend on what kind of extra control it is.
+
+```python
+import cgm.core.mrs.lib.face_utils as FACEUTILS
+reload(FACEUTILS)
+FACEUTILS.controls_wireRightToLeft()#...this is a from to selection when you want mirroring of two face joysticks for example
+FACEUTILS.controls_verifyAsControls()#...just regular control verification
+
+mModule = mBlock.moduleTarget
+reload(mModule.UTILS)
+mModule.atUtils('controls_get')
+
+mModule.atUtils('control_add')
+```
+
 
 # Notes
 One simple thing we do in production is to keep notes per asset. There's often changes you make to an asset post build and it can be cumbersome trying to remember what all changes you made - added dynParent targets, changed a dynParent mode, mod rotate orders, rename something etc. Just a good practice.
