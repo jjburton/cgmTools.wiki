@@ -134,6 +134,44 @@ mModule.atUtils('controls_get')
 mModule.atUtils('control_add')
 ```
 
+# Wings
+We have two kinds of wing setups currently and it will take a bit to get this section fully updated. In short we have:
+* Membrane wing setup
+* Feather setup
+
+The Membrane wing setup is the most straightforward and patrons can see this use in the dragon and bat templates and rigs. The post setup for this will cover a couple of things:
+
+```python
+import cgm.core.rig.constraint_utils as RIGCONSTRAINT#...this imports our module
+reload(RIGCONSTRAINT)#...reload if you make any changes to the module
+import cgm.core.mrs.lib.post_utils as MRSPOST
+reload(MRSPOST)
+
+RIGCONSTRAINT.wing_temp(RIGCONSTRAINT.d_wiring_r_bat)#...wing frame
+RIGCONSTRAINT.wing_temp(RIGCONSTRAINT.d_wiring_l_bat)#...wing frame
+
+RIGCONSTRAINT.baseTalon_tmp('L_pinky_limb_part')
+RIGCONSTRAINT.baseTalon_tmp('R_pinky_limb_part')
+
+RIGCONSTRAINT.baseTalon_tmp('R_spur_limb_part',[0,1])
+RIGCONSTRAINT.baseTalon_tmp('L_spur_limb_part',[0,1])
+
+#wing stuff
+l_left = ['L_index_limb_part', 'L_middle_limb_part', 'L_pinky_limb_part', 'L_spur_limb_part']
+l_right = ['R_index_limb_part', 'R_middle_limb_part', 'R_pinky_limb_part', 'R_spur_limb_part']
+for l in l_left,l_right:
+    MRSPOST.SDK_wip(l,skipLever = 0,)
+
+l_left = ['L_thumb_toe_limb_part', 'L_index_toe_limb_part', 'L_middle_toe_limb_part', 'L_pinky_toe_limb_part']
+l_right = ['R_thumb_toe_limb_part', 'R_index_toe_limb_part', 'R_middle_toe_limb_part', 'R_pinky_toe_limb_part']
+for l in l_left,l_right:
+    MRSPOST.SDK_wip(l,d_attrs = MRSPOST.d_batToes, skipLever = 0,)
+```
+
+So, what's happening here?
+* wing_temp | this is our initial pass on follow setup. It uses a curve/surface setup to make follows happen
+* baseTalon_tmp | this is a very simple setup for spurs on dragon/bat which lets little bits have partial follow between the parent joint before and after. It adds an attribute to control the blend amount
+* At the end we have our sdk setup which adds the roll/twist finger like setup for toes and wing parts.
 
 # Notes
 One simple thing we do in production is to keep notes per asset. There's often changes you make to an asset post build and it can be cumbersome trying to remember what all changes you made - added dynParent targets, changed a dynParent mode, mod rotate orders, rename something etc. Just a good practice.
