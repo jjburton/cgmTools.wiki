@@ -102,6 +102,26 @@ for mObj in cgmMeta.asMeta(mc.ls(type='joint')):
                 mObj.doConnectOut('sx','sz')
 ```
 
+For unity especially I've been parenting all skin joints under the root for proper deformation
+```python
+def parentAllChildrenToRoot(root = 'rootMotion_jnt'):
+    mRoot = cgmMeta.asMeta(root)
+    for mChild in mRoot.getAllChildren(asMeta=1):
+        mChild.p_parent = mRoot
+parentAllChildrenToRoot()
+```
+
+Lately been parenting the deformNulls under the cog so we can scale from the cog
+```python
+def toonParentDeformNulls(root = 'spine_cog_anim'):
+    mRoot = cgmMeta.asMeta(root)
+    for mNull in cgmMeta.asMeta(sl=1):
+        mNull.dagLock(0)#necessary to avoid adding some weird offsets
+        mNull.p_parent = mRoot
+        mNull.dagLock(1)#.relock
+toonParentDeformNulls()
+```
+
 # Adding Controls
 Sometimes you want to add a control to an existing setup and don't want to use a mrs block but want it to work with the other MRS tools. Here's the current implementation.
 
