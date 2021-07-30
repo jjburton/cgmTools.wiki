@@ -90,6 +90,7 @@ Been doing a good bit of toony work with Unity and here's some of what works the
 * Parenting the module deform dags under the cog will let you use the cog as better scale root at present
 * SEGMENT heads work really well. With the hip base setup you can get kinda the lower half rotating differently from the top. Done blendshape and joint based faces on top of this and works great. When I do this setup for a head I add an arrow shape to the root of the head segment for easier selection and change the dynParent setup to follow rather than space so that it can orient to the cog, puppet, world, etc.
 * You'll want to make most of the anim scale settings attributes keyable 
+* Kill the scale constraint on the root motion
 
 
 Playing with this till I figure out what I want to do in the base setup.
