@@ -14,3 +14,12 @@ cgm.core.lib.mayaBeOdd_utils.killRoguePanel('DCF_updateViewportList')
 for mObj in cgmMeta.asMeta(sl=1):
   mObj.doGroup(True,True,asMeta=True,typeModifier = 'Offset',setClass=True)
 ```
+
+# Animation Snippets
+### Reset selected
+
+### Reset All character controllers to bind pose
+
+### FK/IK switch selected at current frame
+
+### FK/IK switch selected all keys
