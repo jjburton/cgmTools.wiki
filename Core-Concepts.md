@@ -1089,7 +1089,8 @@ On Limb this acts as numSubShaper does on Segment
 
 ### numControls
 
-## `int` | The number of controls for a given block. Note, you must change setting and rebuild form to see changes.
+`int` | The number of controls for a given block. Note, you must change setting and rebuild form to see changes.
+
 
 ### Rig
 
