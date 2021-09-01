@@ -1157,7 +1157,12 @@ The foot setup can be done with `buildToe`
 
 `bool` | Toggles whether to setup aim down closest axis setup to the ik controls of the rigBlock.
 
-At rig setup, the last prerig handle is used to figure out the closest vector to a world axis. This rotation value is used as zero for that control and there is an extra setup to allow for non zero reset values on control's base transforum attributes.
+This snaps ik controls to the closest world vector at build and sets up a custom `defaultValue` setup for these controls that must be reset with cgm reset calls to see the custom data. Manually zeroing a given control will not be bind, it will be aligned to the closest world vector
+Games animators requested this and usually want it on
+Other animators tend to find this annoying and want it off
+
+There are ways of undoing this post build but it is advised to iterate and nail down your project’s settings on the first few rigs and then ensure all rigs adhere to those standards moving forward.
+
 
 ---
 
@@ -1226,6 +1231,17 @@ At rig setup, the last prerig handle is used to figure out the closest vector to
 - start
 - end
 - cog | just use the cog shape. Used on default spine for example
+
+---
+
+### segmentType
+
+`enum` | What kind of sub chain setup we want on our LIMB/HEAD/SEGMENT
+
+- ribbon | default setup 
+- curve | our newer setup. Uses a curve. added Aug 2021
+- linear| WIP, not recommended
+- parent | When you have matching numbers of joints as controls this will parent them under the main blend chain (or FK when no blend is present)
 
 ---
 
