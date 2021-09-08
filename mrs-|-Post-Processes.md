@@ -5,6 +5,154 @@ There’s a lot of things we might do after a build.
 * SDKs | Some setups we want to add sdks to after build
 * Toon Stuff | there are are a number of toon face issues that I’ve not fully resolved on the build.
 
+# Blendshapes and face buffers
+We deal with this a few ways. It's a little codey right now but it works for what we need.
+
+##Joysticks
+We setup our joysticks with 0-1 limited translations.
+
+##Face Buffer
+
+```python
+import cgm.core.mrs.lib.face_utils as FACEUTILS
+reload(FACEUTILS)
+mBuffer = FACEUTILS.poseBuffer(faceType = 'simple')#...create our node 
+mBuffer = FACEUTILS.poseBuffer('default_faceBuffer')#...if it exists, initialize it
+
+mBuffer.report()#...report the attributes
+mBuffer.buffer_verify()#...verify the attributes
+mBuffer.buffer_purge()#...purge the attributes
+mBuffer.buffer_rebuild()#...rebuild the node
+```
+
+## Connecting the Buffer to the Joysticks
+
+```python
+d_wiring = {}#...you need a wiring dict
+mBuffer.connect_to_controls(d_wiring )
+```
+
+How do we get a wiring dict? Well, we write one. Here's an example partial one.
+
+```python
+{'lwrLip_left':{'control':'l_lwrLip_anim',
+               'wiringDict':{'lipLwr_rollIn_left':{'driverAttr':'tx'},
+                             'lipLwr_rollOut_left':{'driverAttr':'-tx','driverAttr2':'{0}.lips_wide_left',
+                                                    'mode':'negVNeg'},
+                             'lipLwr_dn_left':{'driverAttr':'ty'},
+                             'lipLwr_moreOut_left':{'driverAttr':'roll'},
+                             'lipLwr_moreIn_left':{'driverAttr':'-roll'},
+                             },
+               'simpleArgs':['{0}.lipLwr_dnSeal_outr_left = {0}.seal_left * {0}.lipLwr_dn_left',
+                             '{0}.lipLwr_dnSeal_cntr_left = {0}.seal_center * {0}.lipLwr_dn_left',
+                             '{0}.lipLwr_seal_out_cntr_left = {0}.seal_left * {0}.lipLwr_rollOut_left',
+                             '{0}.lipLwr_seal_out_outr_left = {0}.seal_center * {0}.lipLwr_rollOut_left'
+                             ]}, 
+'lwrLip_right':{'control':'r_lwrLip_anim',
+                'wiringDict':{'lipLwr_rollIn_right':{'driverAttr':'tx'},
+                              'lipLwr_rollOut_right':{'driverAttr':'-tx','driverAttr2':'{0}.lips_wide_right','mode':'negVNeg'},
+                              'lipLwr_dn_right':{'driverAttr':'ty'},
+                              'lipLwr_moreOut_right':{'driverAttr':'roll'},
+                              'lipLwr_moreIn_right':{'driverAttr':'-roll'},
+                              },
+                'simpleArgs':['{0}.lipLwr_dnSeal_outr_right = {0}.seal_right * {0}.lipLwr_dn_right',
+                              '{0}.lipLwr_dnSeal_cntr_right = {0}.seal_center * {0}.lipLwr_dn_right',
+                              '{0}.lipLwr_seal_out_cntr_right = {0}.seal_right * {0}.lipLwr_rollOut_right',
+                              '{0}.lipLwr_seal_out_outr_right = {0}.seal_center * {0}.lipLwr_rollOut_right'
+                              ]},                             
+
+'jaw':{'control':'jaw_anim',
+       'wiringDict':{'jaw_fwd':{'driverAttr':'fwdBack'},
+                     'jaw_back':{'driverAttr':'-fwdBack'},
+                     'jaw_clench':{'driverAttr':'ty'},
+                     'jaw_dn':{'driverAttr':'-ty'},
+                     'jaw_left':{'driverAttr':'tx'},
+                     'jaw_right':{'driverAttr':'-tx'},
+                     'jDiff_dn_smile_left':{'driverAttr':'{0}.lips_smile_left',
+                                            'driverAttr2':'{0}.jaw_dn',
+                                            'driverAttr3':'{0}.driver_smile_dn_pull',
+                                            'driverAttr4':'{0}.seal_left',
+                                            'mode':'multMinusFactoredValue'},
+                     'jDiff_dn_smile_right':{'driverAttr':'{0}.lips_smile_right',
+                                             'driverAttr2':'{0}.jaw_dn',
+                                             'driverAttr3':'{0}.driver_smile_dn_pull',
+                                             'driverAttr4':'{0}.seal_right',
+                                             'mode':'multMinusFactoredValue'},
+                     'jDiff_dn_frown_left':{'driverAttr':'{0}.lips_frown_left',
+                                            'driverAttr2':'{0}.jaw_dn',
+                                            'driverAttr3':'{0}.driver_frown_dn_pull',
+                                            'driverAttr4':'{0}.seal_left',
+                                            'mode':'multMinusFactoredValue'},
+                     'jDiff_dn_frown_right':{'driverAttr':'{0}.lips_frown_right',
+                                             'driverAttr2':'{0}.jaw_dn',
+                                             'driverAttr3':'{0}.driver_frown_dn_pull',
+                                             'driverAttr4':'{0}.seal_right',
+                                             'mode':'multMinusFactoredValue'},                                                  
+                     },
+       'simpleArgs':['{0}.jDiff_fwd_seal_cntr_left = {0}.seal_center * {0}.jaw_fwd',
+                     '{0}.jDiff_fwd_seal_cntr_right = {0}.seal_center * {0}.jaw_fwd',
+                     '{0}.jDiff_fwd_seal_outr_left = {0}.seal_left * {0}.jaw_fwd',
+                     '{0}.jDiff_fwd_seal_outr_right = {0}.seal_right * {0}.jaw_fwd',
+                     '{0}.jDiff_back_seal_cntr_left = {0}.seal_center * {0}.jaw_back',
+                     '{0}.jDiff_back_seal_cntr_right = {0}.seal_center * {0}.jaw_back',
+                     '{0}.jDiff_back_seal_outr_left = {0}.seal_left * {0}.jaw_back',
+                     '{0}.jDiff_back_seal_outr_right = {0}.seal_right * {0}.jaw_back',
+                     '{0}.jDiff_dn_seal_cntr_left = {0}.seal_center * {0}.jaw_dn',
+                     '{0}.jDiff_dn_seal_cntr_right = {0}.seal_center * {0}.jaw_dn',
+                     '{0}.jDiff_dn_seal_outr_left = {0}.seal_left * {0}.jaw_dn',
+                     '{0}.jDiff_dn_seal_outr_right = {0}.seal_right * {0}.jaw_dn',
+                     '{0}.jDiff_left_seal_cntr_left = {0}.seal_center * {0}.jaw_left',
+                     '{0}.jDiff_left_seal_cntr_right = {0}.seal_center * {0}.jaw_left',
+                     '{0}.jDiff_left_seal_outr_left = {0}.seal_left * {0}.jaw_left',
+                     '{0}.jDiff_left_seal_outr_right = {0}.seal_right * {0}.jaw_left',
+                     '{0}.jDiff_right_seal_cntr_left = {0}.seal_center * {0}.jaw_right',
+                     '{0}.jDiff_right_seal_cntr_right = {0}.seal_center * {0}.jaw_right',
+                     '{0}.jDiff_right_seal_outr_left = {0}.seal_left * {0}.jaw_right',
+                     '{0}.jDiff_right_seal_outr_right = {0}.seal_right * {0}.jaw_right',
+                     ]}}
+```
+
+## Connecting The Buffer to the Blendshape node
+The first time we typically just do it manually loading up the buffer on one sice of the connection editor and the blendshape on the other and just step through wiring it up.
+
+Once that's done we can replicate that work on an asset much faster.
+
+## Saving and restoring those setups
+
+We use a couple of calls to store and reapply the wiring to the blendshape.
+
+```python
+def getBlendDriverDict(node = 'blendShape1', ignore = ['SHAPES']):
+    import cgm.core.lib.attribute_utils as ATTR
+    d = {}
+    for a in mc.listAttr(node+'.weight',m=1):
+        _plug = ATTR.get_driver(node,a) 
+        if _plug:
+            _check = False
+            for check in ignore:
+                if check in _plug:
+                    _check = True
+                    break        
+            if not _check:                                       
+                d[a] = _plug
+    return d
+    
+dWiring = getBlendDriverDict()  
+
+def setBlendDriverDict(node = 'blendShape1', d_wiring = {}):
+    import cgm.core.lib.attribute_utils as ATTR
+    for t,s in d_wiring.iteritems():
+        try:
+            ATTR.connect(s,node+'.'+t)
+        except Exception,err:
+            print err
+```
+
+
+
+
+
+
 # SDKS
 
 ## Hands
