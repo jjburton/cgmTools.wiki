@@ -2,16 +2,17 @@ There's often Post Build Processes we do to final a build.
 
 There’s a lot of things we might do after a build.
 
+* Blendshapes and face buffers| faces!
 * SDKs | Some setups we want to add sdks to after build
 * Toon Stuff | there are are a number of toon face issues that I’ve not fully resolved on the build.
 
 # Blendshapes and face buffers
 We deal with this a few ways. It's a little codey right now but it works for what we need.
 
-##Joysticks
+## Joysticks
 We setup our joysticks with 0-1 limited translations.
 
-##Face Buffer
+## Face Buffer
 
 ```python
 import cgm.core.mrs.lib.face_utils as FACEUTILS
