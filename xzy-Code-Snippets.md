@@ -16,8 +16,8 @@ cgm.core.lib.mayaBeOdd_utils.killRoguePanel('DCF_updateViewportList')
 ```
 import cgm.core.classes.NodeFactory as NODEF
 NODEF.build_conditionNetworkFromGroup(GROUP,ATTR,CONTROL)
-it'll set up a vis driving network with that attr as the driver
 ```
+it'll set up a vis driving network with that attr as the driver
 
 # Create a group above the selected object or objects
 ```
