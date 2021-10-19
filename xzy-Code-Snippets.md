@@ -25,6 +25,14 @@ for mObj in cgmMeta.asMeta(sl=1):
   mObj.doGroup(True,True,asMeta=True,typeModifier = 'Offset',setClass=True)
 ```
 
+# Search and delete an attribute in the scene
+```
+for mObj in cgmMeta.asMeta(mc.ls()):
+    if mObj.hasAttr('mirrorAxis'):
+        print mObj
+```
+_Instead of print you would use `mc.delete mObj`_
+
 # Animation Snippets
 ### Reset selected
 
