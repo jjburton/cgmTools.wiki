@@ -149,9 +149,71 @@ def setBlendDriverDict(node = 'blendShape1', d_wiring = {}):
             print err
 ```
 
+# Changing defaults of a Rig post build
+Sometimes we want our post rig defaults to be different and want as easy way to do that on subsequent builds.
+
+Here's an example data dict:
+```python
+d_example = {'tail_settings_anim':{'tail_rigRibbon_segScale':0,'visRoot':False},
+         'head_root_anim':{'scaleSpace':'cog','orientTo':'cog'},
+         'head_settings_anim':{'visRoot':True},
+         
+         'L_UPR_whisker_root_anim':{'scaleSpace':'head_root'},
+         'L_LWR_whisker_root_anim':{'scaleSpace':'head_root'},
+         'L_UPR_whisker_settings_anim':{'visRoot':False},
+         'L_LWR_whisker_settings_anim':{'visRoot':False},         
+         
+         'L_ear_root_anim':{'scaleSpace':'head_root'},
+         'L_ear_settings_anim':{'visRoot':False},         
+         'L_arm_root_anim':{'scaleSpace':'cog'},
+         'L_leg_root_anim':{'scaleSpace':'cog'},
+         
+         'L_arm_settings_anim':{'shoulder_seg_0_factor_0':.6,
+                                'shoulder_seg_0_factor_1':.6,
+                                'elbow_seg_1_factor_0':0,
+                                'elbow_seg_1_factor_1':0,
+                                'visRoot':False},
+         'L_leg_settings_anim':{'hip_seg_0_factor_0':.6,
+                                'hip_seg_0_factor_1':.6,
+                                'knee_seg_1_factor_0':0,
+                                'knee_seg_1_factor_1':0,
+                                'visRoot':False},
+         
+         'R_UPR_whisker_root_anim':{'scaleSpace':'head_root'},
+         'R_LWR_whisker_root_anim':{'scaleSpace':'head_root'},
+         'whisker_settings_anim':{'visRoot':False},
+         'R_LWR_whisker_settings_anim':{'visRoot':False},    
+         
+         'R_ear_root_anim':{'scaleSpace':'head_root'},
+         'R_ear_settings_anim':{'visRoot':False},                  
+         'R_arm_root_anim':{'scaleSpace':'cog'},
+         'R_leg_root_anim':{'scaleSpace':'cog'},
+         
+         'R_arm_settings_anim':{'shoulder_seg_0_factor_0':.6,
+                                'shoulder_seg_0_factor_1':.6,
+                                'elbow_seg_1_factor_0':0,
+                                'elbow_seg_1_factor_1':0,
+                                'visRoot':False},
+         'R_leg_settings_anim':{'hip_seg_0_factor_0':.6,
+                                'hip_seg_0_factor_1':.6,
+                                'knee_seg_1_factor_0':0,
+                                'knee_seg_1_factor_1':0,
+                                'visRoot':False},              
+              }
+```
+It's pretty much a object>dict of defaults setup. This is a bit cumbersome for now but it works.
+Then to apply it...
+
+```python
+import cgm.core.lib.attribute_utils as ATTR
+
+for o,d in d_example.iteritems():
+    for a,v in d.iteritems():
+        ATTR.set_default(o,a,v)
+        ATTR.set(o,a,v)
 
 
-
+```
 
 
 # SDKS
