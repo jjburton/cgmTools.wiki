@@ -70,6 +70,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 * [CG Monastery](http://www.cgmonastery.com/)
 * [Patreon](https://www.patreon.com/mrsmakers/)
 * [Github](https://github.com/jjburton/cgmTools/)
+* [Discord](https://discordapp.com/invite/bwzg7aV) | Our preferred chatting site
+* [Twitter](https://twitter.com/CgMonastery) | Posting snippets of what we're working on
 
 ## Contributors
 
