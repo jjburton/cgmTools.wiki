@@ -43,7 +43,7 @@ The **cgmToolbox** is free to use for both commercial and personal projects. For
 We chose not to put a license on it because we wanted others to be able to experiment and collaborate with us to make it better. However, development takes time and resources so we will offer ways to use donate or support the platform more as the system expands.
 
 * We currently have video [on demand class with our friends at Rigging Dojo available here.](https://ondemand.riggingdojo.com/offers/kh2JuFCw/checkout). 
-* [If you just want to donate](https://www.paypal.com/donate/?hosted_button_id=Q6WHGSEZWP7W4)
+* [If you just want to donate](https://www.paypal.com/donate/?hosted_button_id=UGSHVZA6STJ52)
 * If you like our tools, please consider supporting us on [Patreon.](https://www.patreon.com/mrsmakers/)
 
 
