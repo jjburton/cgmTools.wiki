@@ -40,11 +40,12 @@ Here's some work examples. These are a couple of full rigs made by one of our ta
     
 The **cgmToolbox** is free to use for both commercial and personal projects. For now consider it as attribution share alike. You can't resell our code nor call any of it your own. You're free to modify it however you like.
 
-We chose not to put a license on it because we wanted others to be able to experiment and collaborate with us to make it better. However, development takes time and resources so we will offer ways to use donate or support the platform more as the sytem expands.
+We chose not to put a license on it because we wanted others to be able to experiment and collaborate with us to make it better. However, development takes time and resources so we will offer ways to use donate or support the platform more as the system expands.
 
 * We currently have video [on demand class with our friends at Rigging Dojo available here.](https://ondemand.riggingdojo.com/offers/kh2JuFCw/checkout). 
+* [If you just want to donate](https://www.paypal.com/donate/?hosted_button_id=Q6WHGSEZWP7W4)
 * If you like our tools, `please consider supporting us on [Patreon.](https://www.patreon.com/mrsmakers/)
-https://www.paypal.com/donate/?hosted_button_id=Q6WHGSEZWP7W4
+
 
 ----------
 > ℹ️  | A discount on the class is available to patrons on [Patron](https://www.patreon.com/mrsmakers).
