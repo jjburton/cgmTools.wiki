@@ -44,7 +44,7 @@ We chose not to put a license on it because we wanted others to be able to exper
 
 * We currently have video [on demand class with our friends at Rigging Dojo available here.](https://ondemand.riggingdojo.com/offers/kh2JuFCw/checkout). 
 * [If you just want to donate](https://www.paypal.com/donate/?hosted_button_id=Q6WHGSEZWP7W4)
-* If you like our tools, `please consider supporting us on [Patreon.](https://www.patreon.com/mrsmakers/)
+* If you like our tools, please consider supporting us on [Patreon.](https://www.patreon.com/mrsmakers/)
 
 
 ----------
