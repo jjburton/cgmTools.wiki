@@ -1,14 +1,111 @@
 
 Welcome to cgmTools User Guide!
 
-![](http://mrsdocs.cgmonastery.com/_images/mrs_indexArt.png)
-
 The cgmToolbox is a collection of tools we write, share, and use to do our work. Because we don't charge for the toolbox, others allow us to share their work as well.
 
-The **Morpheus Rigging System (MRS)** is a core part of a open content development platform for Autodesk Maya. These docs are for the core of the content development system. Other tools in the cgm library may be found here.
+---------------
+# Installation
+
+Grab the cgmToolbox
+
+##From Maya
+https://www.youtube.com/watch?v=zyW1pVz_4V8&
+![image](https://user-images.githubusercontent.com/48218358/197538775-183ba2bc-3f33-4fd8-823b-8e5f9701dafb.png)
+
+[cgmUpdate_10092020](http://www.cgmonastery.com/wp-content/uploads/2020/10/cgmUpdate_10092020.zip)
+
+1. Download this file and put it it in your scripts folder.
+2. Open maya
+3. In a python
+`import cgmUpdate`
+…then…
+`cgmUpdate.here('MRSDEV')` or another branch name if you know one.
+
+When you do this, you’ll get a confirm dialog showing you where it’s detected the install location. You can change if you like.  Confirm.
+As long as you have a net connection, this should:
+
+* Grab the latest build from one of our branches
+* Download it
+* Unzip it
+* Move everything to the scripts folder as needed
+* Delete the zip stuff.
+* Load the toolbox
+
+
+##Via Repos
+https://www.youtube.com/watch?v=rQ8brs5rdEA
+
+Maya Env
+PC Example
+```
+REPOSPATH = D:/repos/
+MAYA_SCRIPT_PATH = %REPOSPATH%/cgmtools/mayaTools;%REPOSPATH%/zootoolbox;%REPOSPATH%/morpheusrig2;%REPOSPATH%/pyunify;
+PYTHONPATH = %REPOSPATH%/cgmtools/mayaTools;%REPOSPATH%/zootoolbox;%REPOSPATH%/morpheusrig2;%REPOSPATH%;
+MAYA_PLUG_IN_PATH=J:\repos\pyunify\plugins;
+```
+
+Mac Example
+```
+#MacOS guidelines
+#Do not use ";" at the end of a line
+#For variable substitution "$variable" instead of "*variable"
+#Variable path must end with "/"
+#To troubleshoot paths
+#Use mel cmd for getter
+#$s=`getenv "PATH"`;
+#Replace "PATH" with path name
+REPOSPATH=/Users/"UserName"/cgmTools/
+MAYA_SCRIPT_PATH=$REPOSPATH/mayaTools
+PYTHONPATH=$REPOSPATH/mayaTools
+```
+
+##Just give me a zip
+[cgmTools-stable-2020.4](http://www.cgmonastery.com/wp-content/uploads/2020/12/cgmTools-stable-2020.4.zip)
+[cgmTools-stable-2020.3](http://www.cgmonastery.com/wp-content/uploads/2020/12/cgmTools-stable-2020.3.zip)
+[cgmTools-stable-2020.2](http://www.cgmonastery.com/wp-content/uploads/2020/12/cgmTools-stable-2020.2.zip)
+
+##Identifying Your Version
+You can go to CGM>Help>About CGM to see. Note – older releases will not have the branch tag on them. Only builds after 21.4.0.2 have this. If you don’t have the option in your ui, your version is quite old and you should update.
+
+
+##Updating Builds
+There’s two ways to get new builds of the tools
+
+* **In Maya**. CGM>Dev>Git>Pull, then whatever branch you want. Not all branches represented here
+This method has been hit and miss with some users
+You may need to reload core after doing this action or just restart maya
+* **Git UI** | Using SourceTree or another WYSIWYG git app is our preferred method
+
+##Branches
+You can change your active branch via the Update Tool you can find the docs for in the expanded details link above.
+
+Current recommended branch: MRSDEV
+
+* main| This will be where we keep our most stable build of tools. Last merged at the beginning of May 2020
+* master | We’ll be depreciating this branch
+* MRSDEV | Our active dev branch we’re working on most of the time for dev work
+* MRSWORKSHOP | Snapshot of the tools each time I update the stand alone workshop docs
+* MRSDAILY | Our daily branch with the most up to date (and buggy) bits
+
+## Autoloading cgmToolbox
+The next time you open maya if cgmTools don’t show up, you can enable that by:
+
+* Typing cgmToolbox in a mel command line OR cgmToolbox.ui() in a python command line
+* Opening the toolbox if it doesn’t open cgm > Open Toolbox UI
+* Top right menu there – Setup > Autoload on maya start.
+![image](https://user-images.githubusercontent.com/48218358/197539643-0865dfd8-6eb2-4954-98a3-50216b98ca35.png)
+
+
+Other bits
+* [How to update a forked repos from the web ui on Github](https://adrientorris.github.io/github/how-to-update-a-forked-repository-from-the-ui-on-github)
+
 
 ---------------
 # MRS in Production
+
+![](http://mrsdocs.cgmonastery.com/_images/mrs_indexArt.png)
+
+The **Morpheus Rigging System (MRS)** is a core part of a open content development platform for Autodesk Maya. These docs are for the core of the content development system. Other tools in the cgm library may be found here.
 
 * Phaser Lock
 * [Other studio] 
