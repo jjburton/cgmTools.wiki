@@ -10,10 +10,10 @@ Grab the cgmToolbox
 
 ---------------
 ## From Maya
-https://www.youtube.com/watch?v=zyW1pVz_4V8&
-![image](https://user-images.githubusercontent.com/48218358/197538775-183ba2bc-3f33-4fd8-823b-8e5f9701dafb.png)
 
-[cgmUpdate_10092020](http://www.cgmonastery.com/wp-content/uploads/2020/10/cgmUpdate_10092020.zip)
+[![cgmTools Install from Maya](https://user-images.githubusercontent.com/48218358/197632478-76f21684-2645-4090-ae45-c2e6de7e15c9.png)](https://www.youtube.com/watch?v=zyW1pVz_4V8& "cgmTools Install from Maya")
+
+[cgmUpdate File](https://www.dropbox.com/s/xprhivkbwwhfl93/cgmUpdate.py?dl=0)
 
 1. Download this file and put it it in your scripts folder.
 2. Open maya
@@ -34,11 +34,12 @@ As long as you have a net connection, this should:
 
 ---------------
 ## Via Repos
-https://www.youtube.com/watch?v=rQ8brs5rdEA
+[![cgmTools Install from ScoureTree](https://user-images.githubusercontent.com/48218358/197633054-0a30fa02-02c9-4cf5-8f3c-ee12570db921.png)](https://www.youtube.com/watch?v=rQ8brs5rdEA "cgmTools Install from ScoureTree")
 
 Maya Env
 PC Example
-```
+
+```mel
 REPOSPATH = D:/repos/
 MAYA_SCRIPT_PATH = %REPOSPATH%/cgmtools/mayaTools;%REPOSPATH%/zootoolbox;%REPOSPATH%/morpheusrig2;%REPOSPATH%/pyunify;
 PYTHONPATH = %REPOSPATH%/cgmtools/mayaTools;%REPOSPATH%/zootoolbox;%REPOSPATH%/morpheusrig2;%REPOSPATH%;
@@ -46,7 +47,7 @@ MAYA_PLUG_IN_PATH=J:\repos\pyunify\plugins;
 ```
 
 Mac Example
-```
+```mel
 #MacOS guidelines
 #Do not use ";" at the end of a line
 #For variable substitution "$variable" instead of "*variable"
@@ -59,15 +60,12 @@ REPOSPATH=/Users/"UserName"/cgmTools/
 MAYA_SCRIPT_PATH=$REPOSPATH/mayaTools
 PYTHONPATH=$REPOSPATH/mayaTools
 ```
----------------
-## Just give me a zip
-[cgmTools-stable-2020.4](http://www.cgmonastery.com/wp-content/uploads/2020/12/cgmTools-stable-2020.4.zip)
-[cgmTools-stable-2020.3](http://www.cgmonastery.com/wp-content/uploads/2020/12/cgmTools-stable-2020.3.zip)
-[cgmTools-stable-2020.2](http://www.cgmonastery.com/wp-content/uploads/2020/12/cgmTools-stable-2020.2.zip)
 
 ---------------
 ## Identifying Your Version
 You can go to CGM>Help>About CGM to see. Note – older releases will not have the branch tag on them. Only builds after 21.4.0.2 have this. If you don’t have the option in your ui, your version is quite old and you should update.
+
+![image](https://user-images.githubusercontent.com/48218358/197633273-fff2ed53-c987-4ba4-a1fb-c04a1fbaa13f.png)
 
 ---------------
 ## Updating Builds
@@ -94,9 +92,9 @@ Current recommended branch: MRSDEV
 ## Autoloading cgmToolbox
 The next time you open maya if cgmTools don’t show up, you can enable that by:
 
-* Typing cgmToolbox in a mel command line OR cgmToolbox.ui() in a python command line
-* Opening the toolbox if it doesn’t open cgm > Open Toolbox UI
-* Top right menu there – Setup > Autoload on maya start.
+* Typing `cgmToolbox` in a mel command line OR `cgmToolbox.ui()` in a python command line
+* Opening the toolbox if it doesn’t open `cgm > Open Toolbox UI`
+* Top right menu there – `Setup > Autoload on maya start`.
 ![image](https://user-images.githubusercontent.com/48218358/197539643-0865dfd8-6eb2-4954-98a3-50216b98ca35.png)
 
 
