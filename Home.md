@@ -6,8 +6,6 @@ The cgmToolbox is a collection of tools we write, share, and use to do our work.
 ---------------
 # Installation
 
-Grab the cgmToolbox
-
 ---------------
 ## From Maya
 
