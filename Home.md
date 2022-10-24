@@ -33,7 +33,7 @@ As long as you have a net connection, this should:
 * Load the toolbox
 
 ---------------
-##Via Repos
+## Via Repos
 https://www.youtube.com/watch?v=rQ8brs5rdEA
 
 Maya Env
@@ -59,18 +59,18 @@ REPOSPATH=/Users/"UserName"/cgmTools/
 MAYA_SCRIPT_PATH=$REPOSPATH/mayaTools
 PYTHONPATH=$REPOSPATH/mayaTools
 ```
-
-##Just give me a zip
+---------------
+## Just give me a zip
 [cgmTools-stable-2020.4](http://www.cgmonastery.com/wp-content/uploads/2020/12/cgmTools-stable-2020.4.zip)
 [cgmTools-stable-2020.3](http://www.cgmonastery.com/wp-content/uploads/2020/12/cgmTools-stable-2020.3.zip)
 [cgmTools-stable-2020.2](http://www.cgmonastery.com/wp-content/uploads/2020/12/cgmTools-stable-2020.2.zip)
 
 ---------------
-##Identifying Your Version
+## Identifying Your Version
 You can go to CGM>Help>About CGM to see. Note – older releases will not have the branch tag on them. Only builds after 21.4.0.2 have this. If you don’t have the option in your ui, your version is quite old and you should update.
 
 ---------------
-##Updating Builds
+## Updating Builds
 There’s two ways to get new builds of the tools
 
 * **In Maya**. CGM>Dev>Git>Pull, then whatever branch you want. Not all branches represented here
@@ -79,7 +79,7 @@ You may need to reload core after doing this action or just restart maya
 * **Git UI** | Using SourceTree or another WYSIWYG git app is our preferred method
 
 ---------------
-##Branches
+## Branches
 You can change your active branch via the Update Tool you can find the docs for in the expanded details link above.
 
 Current recommended branch: MRSDEV
