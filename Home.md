@@ -8,6 +8,7 @@ The cgmToolbox is a collection of tools we write, share, and use to do our work.
 
 Grab the cgmToolbox
 
+---------------
 ##From Maya
 https://www.youtube.com/watch?v=zyW1pVz_4V8&
 ![image](https://user-images.githubusercontent.com/48218358/197538775-183ba2bc-3f33-4fd8-823b-8e5f9701dafb.png)
@@ -31,7 +32,7 @@ As long as you have a net connection, this should:
 * Delete the zip stuff.
 * Load the toolbox
 
-
+---------------
 ##Via Repos
 https://www.youtube.com/watch?v=rQ8brs5rdEA
 
@@ -64,10 +65,11 @@ PYTHONPATH=$REPOSPATH/mayaTools
 [cgmTools-stable-2020.3](http://www.cgmonastery.com/wp-content/uploads/2020/12/cgmTools-stable-2020.3.zip)
 [cgmTools-stable-2020.2](http://www.cgmonastery.com/wp-content/uploads/2020/12/cgmTools-stable-2020.2.zip)
 
+---------------
 ##Identifying Your Version
 You can go to CGM>Help>About CGM to see. Note – older releases will not have the branch tag on them. Only builds after 21.4.0.2 have this. If you don’t have the option in your ui, your version is quite old and you should update.
 
-
+---------------
 ##Updating Builds
 There’s two ways to get new builds of the tools
 
@@ -76,6 +78,7 @@ This method has been hit and miss with some users
 You may need to reload core after doing this action or just restart maya
 * **Git UI** | Using SourceTree or another WYSIWYG git app is our preferred method
 
+---------------
 ##Branches
 You can change your active branch via the Update Tool you can find the docs for in the expanded details link above.
 
@@ -87,6 +90,7 @@ Current recommended branch: MRSDEV
 * MRSWORKSHOP | Snapshot of the tools each time I update the stand alone workshop docs
 * MRSDAILY | Our daily branch with the most up to date (and buggy) bits
 
+---------------
 ## Autoloading cgmToolbox
 The next time you open maya if cgmTools don’t show up, you can enable that by:
 
