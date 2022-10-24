@@ -1,7 +1,9 @@
 
-Welcome to cgmTools User Guide!
-
 The cgmToolbox is a collection of tools we write, share, and use to do our work. Because we don't charge for the toolbox, others allow us to share their work as well.
+
+Notes:
+* These are tools for Autodesk Maya
+* Maya 2020 and below. We've not migrated to python 3 yet but plan on doing so soon
 
 ---------------
 # Installation
