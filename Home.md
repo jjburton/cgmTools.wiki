@@ -5,7 +5,7 @@ Notes:
 * These are tools for Autodesk Maya
 * **Maya 2020 and below**. We've not migrated to python 3 yet but plan on doing so soon
 
-
+# Important links
 * [Get started with cgmTools](https://bit.ly/cgmToolsWiki)
 * [CGM Production Docs](https://bit.ly/cgmProductionDocs)
 * [MRS Docs](https://bit.ly/MRSDocs)
