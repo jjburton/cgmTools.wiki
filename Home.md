@@ -152,11 +152,11 @@ We chose not to put a license on it because we wanted others to be able to exper
 
 * We currently have video [on demand class with our friends at Rigging Dojo available here.](https://ondemand.riggingdojo.com/offers/kh2JuFCw/checkout). 
 * [If you just want to donate](https://www.paypal.com/donate/?hosted_button_id=UGSHVZA6STJ52)
-* If you like our tools, please consider supporting us on [Patreon.](https://www.patreon.com/mrsmakers/)
+* If you like our tools, please consider supporting us on [Discord.](https://discordapp.com/invite/bwzg7aV)
 
 
 ----------
-> ℹ️  | A discount on the class is available to patrons on [Patron](https://www.patreon.com/mrsmakers).
+> ℹ️  | A discount on the class is available to patrons on [Discord](https://discordapp.com/invite/bwzg7aV).
 ----------
 
 # License
@@ -178,7 +178,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 ## Connect
 
 * [CG Monastery](http://www.cgmonastery.com/)
-* [Patreon](https://www.patreon.com/mrsmakers/)
 * [Github](https://github.com/jjburton/cgmTools/)
 * [Discord](https://discordapp.com/invite/bwzg7aV) | Our preferred chatting site
 * [Twitter](https://twitter.com/CgMonastery) | Posting snippets of what we're working on
