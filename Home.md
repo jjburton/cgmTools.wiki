@@ -8,6 +8,7 @@ Notes:
 # Important links
 * [Get started with cgmTools](https://bit.ly/cgmToolsWiki)
 * [CGM Production Docs](https://bit.ly/cgmProductionDocs)
+* [CGM Tools Docs](https://bit.ly/cgmToolsDocs)
 * [MRS Docs](https://bit.ly/MRSDocs)
 * [Find cgmRigs here](https://bit.ly/cgmRigsDoc)
 
