@@ -3,7 +3,7 @@ The cgmToolbox is a collection of tools we write, share, and use to do our work.
 
 Notes:
 * These are tools for Autodesk Maya
-* **Maya 2020 and below**. We've not migrated to python 3 yet but plan on doing so soon
+* Our python 3 branch is in testing: https://github.com/jjburton/cgmToolsPy3
 
 # Important links
 * [Get started with cgmTools](https://bit.ly/cgmToolsWiki)
