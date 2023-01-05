@@ -141,37 +141,4 @@ Rig builder UI
 
 Looking into implementing soft ik to the different modules.
 
-----------
-
-### Getting Started
-
-### Requirements
-
-* Maya 2016+
-* OS - Windows, Mac, Linux
-
-> **⚠ WARNING: If you connect to cgmTools via our github repos with sourceTree or something like that, don't use this method. It'll overwrite it depending on where your repos is. If you don't, ignore this.**  
-
-
-<img src="https://camo.githubusercontent.com/56c274388c590d088b9a46232418771cb0bf01b58ac630bda83e362047a6f157/687474703a2f2f6d7273646f63732e63676d6f6e6173746572792e636f6d2f5f696d616765732f686572655f636f6e6669726d2e706e67">
-
-1. [``Download this file``](https://www.cgmonastery.com/wp-content/uploads/2020/10/cgmUpdate_10092020.zip) and put it it in your scripts folder.
-2. Open maya
-3. In a python command line: ``import cgmUpdate`` then ``cgmUpdate.here('main')``. When you do this, you'll get a confirm dialog showing you where it's detected the install location. You can change if you like.See image above. You can specify a particular branch via this method - ``MRS`` , ``MRSDEV`` , etc.
-
-As long as you have a net connection this should:
-
-* Grab the latest build from one of our branches
-* Download it
-* Unzip it
-* Move everything to the scripts folder as needed
-* Delete the zip stuff.
-* Load the toolbox
-
-### Tip
-1. Windows - ``c:\Users\<USERNAME>\My Documents\maya\<version>\scripts``
-2. Mac - ``/Users/<USERNAME>/Library/Preferences/Autodesk/maya/<version>/scripts``
-
-If you're having issues, check .. `Support`
-
 
