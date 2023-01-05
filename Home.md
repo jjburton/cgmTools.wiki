@@ -6,7 +6,6 @@ Notes:
 * Our python 3 branch is in testing: https://github.com/jjburton/cgmToolsPy3
 
 # Important links
-* [Get started with cgmTools](https://bit.ly/cgmToolsWiki)
 * [CGM Production Docs](https://bit.ly/cgmProductionDocs)
 * [CGM Tools Docs](https://bit.ly/cgmToolsDocs)
 * [MRS Docs](https://bit.ly/MRSDocs)
