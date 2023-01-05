@@ -11,7 +11,26 @@ Notes:
 * [MRS Docs](https://bit.ly/MRSDocs)
 * [Find cgmRigs here](https://bit.ly/cgmRigsDoc)
 
----------------
+--------------------
+# User Supported
+
+<img src="http://mrsdocs.cgmonastery.com/_images/mrs_patron_x400.png" alt="drawing" align="right" width = 200>
+
+    
+The **cgmToolbox** is free to use for both commercial and personal projects. For now consider it as attribution share alike. You can't resell our code nor call any of it your own. You're free to modify it however you like.
+
+We chose not to put a license on it because we wanted others to be able to experiment and collaborate with us to make it better. However, development takes time and resources so we will offer ways to use donate or support the platform more as the system expands.
+
+* We currently have video [on demand class with our friends at Rigging Dojo available here.](https://ondemand.riggingdojo.com/offers/kh2JuFCw/checkout). 
+* [If you just want to donate](https://www.paypal.com/donate/?hosted_button_id=UGSHVZA6STJ52)
+* If you like our tools, please consider supporting us on [Discord.](https://discordapp.com/invite/bwzg7aV)
+
+
+----------
+> ℹ️  | A discount on the class is available to patrons on [Discord](https://discordapp.com/invite/bwzg7aV).
+----------
+
+----------------------
 # Maya Compatibility
 
 Some versions of maya play better than others. Here's our current list.
@@ -154,25 +173,6 @@ Here's some work examples. These are a couple of full rigs made by one of our ta
 <img src="http://mrsdocs.cgmonastery.com/_images/mHorseTest_gallop.gif" alt="drawing">
 
 ![](https://www.cgmonastery.com/wp-content/uploads/2020/11/dragon_fly_01.png)
-
-
-# User Supported
-
-<img src="http://mrsdocs.cgmonastery.com/_images/mrs_patron_x400.png" alt="drawing" align="right" width = 200>
-
-    
-The **cgmToolbox** is free to use for both commercial and personal projects. For now consider it as attribution share alike. You can't resell our code nor call any of it your own. You're free to modify it however you like.
-
-We chose not to put a license on it because we wanted others to be able to experiment and collaborate with us to make it better. However, development takes time and resources so we will offer ways to use donate or support the platform more as the system expands.
-
-* We currently have video [on demand class with our friends at Rigging Dojo available here.](https://ondemand.riggingdojo.com/offers/kh2JuFCw/checkout). 
-* [If you just want to donate](https://www.paypal.com/donate/?hosted_button_id=UGSHVZA6STJ52)
-* If you like our tools, please consider supporting us on [Discord.](https://discordapp.com/invite/bwzg7aV)
-
-
-----------
-> ℹ️  | A discount on the class is available to patrons on [Discord](https://discordapp.com/invite/bwzg7aV).
-----------
 
 # License
 
