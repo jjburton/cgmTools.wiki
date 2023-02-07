@@ -38,7 +38,7 @@ Some versions of maya play better than others. Here's our current list.
 |Version|Status|Notes|
 |-|-|-|
 |2022-23|Evaluating| Have python 3 build of tools
-|2020.4|Usable| Have users actively using this version
+|2020.4|Solid| Have users actively using this version
 |2019.3.1|Solid|Active production|
 |2018.7|Solid|Active production|
 |2017|Usable|Limited MRS features. Controllers not available|
@@ -84,9 +84,8 @@ PC Example
 
 ```mel
 REPOSPATH = D:/repos/
-MAYA_SCRIPT_PATH = %REPOSPATH%/cgmtools/mayaTools;%REPOSPATH%/zootoolbox;%REPOSPATH%/morpheusrig2;%REPOSPATH%/pyunify;
-PYTHONPATH = %REPOSPATH%/cgmtools/mayaTools;%REPOSPATH%/zootoolbox;%REPOSPATH%/morpheusrig2;%REPOSPATH%;
-MAYA_PLUG_IN_PATH=J:\repos\pyunify\plugins;
+MAYA_SCRIPT_PATH = %REPOSPATH%/;
+PYTHONPATH = %REPOSPATH%;
 ```
 
 Mac Example
@@ -130,6 +129,7 @@ Current recommended branch: MRSDEV
 * MRSDEV | Our active dev branch we’re working on most of the time for dev work
 * MRSWORKSHOP | Snapshot of the tools each time I update the stand alone workshop docs
 * MRSDAILY | Our daily branch with the most up to date (and buggy) bits
+* PY3 Repos | there is a separate py3 repos
 
 ---------------
 ## Autoloading cgmToolbox
