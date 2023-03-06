@@ -1,4 +1,4 @@
-cgmTools is an out-of-the-box rigging and animation pipeline solution for Autodesk Maya. It has hundreds of tools, the biggest being MRS - a modular rigging system with tons of features to rig anything your production needs, and CGMProject/Scene - a project and file management utility that eases the process of file organization and export of assets to other software or game engines.
+cgmTools is an out-of-the-box rigging and animation pipeline solution for Autodesk Maya. It has dozens of tools, the biggest being MRS - a modular rigging system with tons of features to rig anything your production needs, and CGMProject/Scene - a project and file management utility that eases the process of file organization and export of assets to other software or game engines.
 
 Because we don't charge for the toolbox, others allow us to share their work as well.
 
