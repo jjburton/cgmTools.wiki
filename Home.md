@@ -57,7 +57,7 @@ Some versions of maya play better than others. Here's our current list.
 
 ![image](https://user-images.githubusercontent.com/48218358/197633567-7a326841-d5da-4bf3-bac4-2721f9ee6c69.png)
 
-[cgmUpdate File](https://www.dropbox.com/s/xprhivkbwwhfl93/cgmUpdate.py?dl=0)
+# This is the standalone installer script: [cgmUpdate File](https://www.dropbox.com/s/xprhivkbwwhfl93/cgmUpdate.py?dl=0)
 
 1. Download this file and put it it in your scripts folder.
 2. Open maya
