@@ -64,7 +64,8 @@ Some versions of maya play better than others. Here's our current list.
 3. In a python
 `import cgmUpdate`
 …then…
-`cgmUpdate.here('MRSDEV')` or another branch name if you know one.
+* Maya 20 and below: `cgmUpdate.here('MRSDEV')` or another branch name if you know one.
+* Maya 22 and above: `cgmUpdate.here()`
 
 Note - `cgmUpdate` will detect your maya version and pull from the py3 repos if 22 or above and this repos if not.
 
