@@ -66,6 +66,8 @@ Some versions of maya play better than others. Here's our current list.
 …then…
 `cgmUpdate.here('MRSDEV')` or another branch name if you know one.
 
+Note - `cgmUpdate` will detect your maya version and pull from the py3 repos if 22 or above and this repos if not.
+
 When you do this, you’ll get a confirm dialog showing you where it’s detected the install location. You can change if you like.  Confirm.
 As long as you have a net connection, this should:
 
@@ -78,6 +80,8 @@ As long as you have a net connection, this should:
 
 ---------------
 ## Via Repos
+* Maya 2020 and below - use this repos
+* Maya 22 and above - https://github.com/jjburton/cgmToolsPy3
 [![cgmTools Install from ScoureTree](https://user-images.githubusercontent.com/48218358/197633054-0a30fa02-02c9-4cf5-8f3c-ee12570db921.png)](https://www.youtube.com/watch?v=rQ8brs5rdEA "cgmTools Install from ScoureTree")
 
 Maya Env
