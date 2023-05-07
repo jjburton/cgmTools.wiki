@@ -54,7 +54,7 @@ Some versions of maya play better than others. Here's our current list.
 ## From Maya
 ###  Use this standalone installer script, need to update the video: [cgmUpdate File](https://www.dropbox.com/s/xprhivkbwwhfl93/cgmUpdate.py?dl=0)
 
-[![cgmTools Install from Maya](https://user-images.githubusercontent.com/48218358/197632478-76f21684-2645-4090-ae45-c2e6de7e15c9.png)](https://www.youtube.com/watch?v=zyW1pVz_4V8& "cgmTools Install from Maya")
+[![cgmTools Install from Maya](https://user-images.githubusercontent.com/48218358/197632478-76f21684-2645-4090-ae45-c2e6de7e15c9.png)](https://youtu.be/-dJTk46tz8g "cgmTools Install from Maya")
 
 ![image](https://user-images.githubusercontent.com/48218358/197633567-7a326841-d5da-4bf3-bac4-2721f9ee6c69.png)
 
