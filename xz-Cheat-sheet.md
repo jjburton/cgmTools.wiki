@@ -35,6 +35,7 @@ Version | Status | Notes
 > 🆕  | A discount on the class is available to patrons on [Patron](https://www.patreon.com/mrsmakers).
 ----------
 
+# Header
 ## Options
 
 * **``Item1``** | asdfasdfasdf
