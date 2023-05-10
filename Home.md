@@ -123,6 +123,9 @@ There’s two ways to get new builds of the tools
 This method has been hit and miss with some users
 You may need to reload core after doing this action or just restart maya
 * **Git UI** | Using SourceTree or another WYSIWYG git app is our preferred method
+   * After you pull you'll need to run `cgm > dev > [Reload Core]` to reload your modules
+
+**Note - You should NOT use both methods together. Pick one. Things will get funky otherwise.**
 
 ---------------
 ## Branches
