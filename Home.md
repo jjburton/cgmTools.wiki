@@ -59,7 +59,7 @@ Some versions of maya play better than others. Here's our current list.
 ![image](https://user-images.githubusercontent.com/48218358/197633567-7a326841-d5da-4bf3-bac4-2721f9ee6c69.png)
 
 
-1. Download this file and put it it in your scripts folder.
+1. Download this file and put it it in your scripts folder. (Typically `C:\Users\[user]\Documents\maya\[version]\scripts` )
 2. Open maya
 3. In a python
 `import cgmUpdate`
