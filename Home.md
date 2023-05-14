@@ -64,10 +64,12 @@ Some versions of maya play better than others. Here's our current list.
 3. In a python
 `import cgmUpdate`
 …then…
-* Maya 20 and below: `cgmUpdate.here('MRSDEV')` or another branch name if you know one.
+* Maya 20 and below: `cgmUpdate.here('MRSDAILY')` or another branch name if you know one.
 * Maya 22 and above: `cgmUpdate.here()`
 
 Note - `cgmUpdate` will detect your maya version and pull from the py3 repos if 22 or above and this repos if not.
+
+If you pull an older branch of py2 it may have extra directories at the root, you'll need to pull the the stuff out of mayaTools and put that in your scripts folder manually. Easier to just pull `MRSDAILY` unless you know what you're doing.
 
 When you do this, you’ll get a confirm dialog showing you where it’s detected the install location. You can change if you like.  Confirm.
 As long as you have a net connection, this should:
