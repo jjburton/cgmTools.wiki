@@ -81,6 +81,12 @@ As long as you have a net connection, this should:
 * Delete the zip stuff.
 * Load the toolbox
 
+Mac users. One user had issue on Mac for 2023 and running this got around an SSL issue before the regular method would work:
+```
+import ssl
+ssl._create_default_https_context = ssl._create_unverified_context
+```
+
 ---------------
 ## Via Repos
 * Maya 2020 and below - use this repos
