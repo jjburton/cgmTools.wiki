@@ -65,7 +65,7 @@ Some versions of maya play better than others. Here's our current list.
 `import cgmUpdate`
 …then…
 * Maya 20 and below OR Maya 22 in py2 mode: `cgmUpdate.here('MRSDAILY')` or another branch name if you know one.
-* Maya 22 and above: `cgmUpdate.here()`
+* Maya 22 and above: `cgmUpdate.here('main')`
 
 Note - `cgmUpdate` will detect your maya version and pull from the py3 repos if 22 or above and this repos if not.
 
