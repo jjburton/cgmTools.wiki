@@ -38,7 +38,7 @@ Some versions of maya play better than others. Here's our current list.
 
 |Version|Status|Notes|
 |-|-|-|
-|2022-23|Evaluating| Have python 3 build of tools
+|2022-23|Solid| Have python 3 build of tools
 |2020.4|Solid| Have users actively using this version
 |2019.3.1|Solid|Active production|
 |2018.7|Solid|Active production|
